@@ -1,10 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection } from "../lib/content-kompatibilitaet";
 import ExpertBox from "../components/ExpertBox.astro";
 import { createSupabaseServerClient } from "../lib/supabase-server";
 
 export const prerender = false;
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "private, no-store"
+);
+
+Astro.response.headers.append("Vary", "Cookie");
+
+const guestCheckoutEnabled =
+  import.meta.env.PREMIUM_GUEST_CHECKOUT_ENABLED === "true";
 
 const ebooks = await getCollection("ebooks");
 const lernskripte = await getCollection("lernskripte");
@@ -20,6 +30,7 @@ const {
 } = await supabase.auth.getUser();
 
 let hasPremiumAzubi = false;
+let hasPremiumPraxisanleiter = false;
 
 if (!userError && user) {
   const {
@@ -27,7 +38,7 @@ if (!userError && user) {
     error: profileError,
   } = await supabase
     .from("profiles")
-    .select("premium, premium_azubi")
+    .select("premium, premium_azubi, premium_praxisanleiter")
     .eq("id", user.id)
     .single();
 
@@ -35,8 +46,14 @@ if (!userError && user) {
     hasPremiumAzubi =
       profile.premium === true ||
       profile.premium_azubi === true;
+
+    hasPremiumPraxisanleiter =
+      profile.premium_praxisanleiter === true;
   }
 }
+
+const hasAnyPremium =
+  hasPremiumAzubi || hasPremiumPraxisanleiter;
 
 /* Nur index.md zählen = echte E-Books */
 const premiumEbooks = ebooks.filter(
@@ -75,35 +92,42 @@ const premiumExamQuizCount = premiumExamQuiz.length;
     </nav>
 
     <header class="premium-hero">
-      {hasPremiumAzubi ? (
+      {hasAnyPremium ? (
         <div class="premium-active-box">
-          <strong>Premium ist bereits aktiv.</strong>
+          <strong>
+      {hasPremiumAzubi && hasPremiumPraxisanleiter
+        ? "Azubi Premium und Praxisanleiter Premium sind aktiv."
+        : hasPremiumAzubi
+          ? "Dein Azubi Premium ist aktiv."
+          : "Dein Praxisanleiter Premium ist aktiv."}
+    </strong>
           <span>Willkommen zurück. Wähle direkt den Bereich, in dem du heute weiterlernen möchtest.</span>
 
           <div class="premium-dashboard-split">
-            <div class="premium-dashboard-group">
-              <h2>Für Pflegeazubis</h2>
+            {hasPremiumAzubi && (
+<div class="premium-dashboard-group">
+              <h2>Dein Azubi-Premiumbereich</h2>
               <p>Sicherer lernen, Fälle verstehen und gezielt für Praxisbesuche und Abschlussprüfung trainieren.</p>
 
               <div class="premium-dashboard-grid">
                 <a href="/lernskripte/" class="premium-dashboard-card">
                   <strong>📖 Lernskripte</strong>
-                  <span>Über 240 Themen gezielt wiederholen →</span>
+                  <span>{premiumLernskriptCount} Premium-Lernskripte öffnen →</span>
                 </a>
 
                 <a href="/pruefung/" class="premium-dashboard-card">
                   <strong>🩺 Prüfungsfälle</strong>
-                  <span>Fallsituationen mit Lösungen trainieren →</span>
+                  <span>{premiumPruefungsfallCount} Prüfungsfälle mit Lösungen →</span>
                 </a>
 
                 <a href="/quiz-exam" class="premium-dashboard-card">
                   <strong>🎓 Examensquiz</strong>
-                  <span>Fragen im Examensmodus bearbeiten →</span>
+                  <span>{premiumExamQuizCount} Examensfragen trainieren →</span>
                 </a>
 
                 <a href="/ebooks/" class="premium-dashboard-card">
                   <strong>📚 Pflege-E-Books</strong>
-                  <span>Pflegeprozess, Prüfungsfälle und Vorbehaltsaufgaben öffnen →</span>
+                  <span>{premiumEbookCount} Premium-E-Books öffnen →</span>
                 </a>
 
                 <a href="/visuelle-lernkarten" class="premium-dashboard-card">
@@ -112,9 +136,11 @@ const premiumExamQuizCount = premiumExamQuiz.length;
 </a>
               </div>
             </div>
+)}
 
-            <div class="premium-dashboard-group">
-              <h2>Für Praxisanleiter</h2>
+            {hasPremiumPraxisanleiter && (
+<div class="premium-dashboard-group">
+              <h2>Dein Praxisanleiter-Premiumbereich</h2>
               <p>Erstgespräche, Feedback, Beurteilungen und Anleitungssituationen professioneller gestalten.</p>
 
               <div class="premium-dashboard-grid">
@@ -129,49 +155,42 @@ const premiumExamQuizCount = premiumExamQuiz.length;
                 </a>
               </div>
             </div>
+)}
           </div>
         </div>
       ) : (
         <>
         <div class="premium-eyebrow">
-  Für Pflegeazubis • Praxisbesuch • Abschlussprüfung • Klinisches Denken
+  Für die generalistische Pflegeausbildung
 </div>
 
 <h1>
-  Sicherer durch Praxisbesuche und Pflegeexamen – weil du verstehst, was du tust.
+  Sicherer durch deine Pflegeausbildung und Abschlussprüfung
 </h1>
 
-<p class="premium-brand-statement">
-  Gute Pflege beginnt nicht mit auswendig gelerntem Wissen.
-  Gute Pflege beginnt mit dem richtigen Denken.
-</p>
+
 
 <p class="premium-lead">
-  Lerne, Pflegesituationen richtig einzuschätzen, Prioritäten zu setzen
-  und deine Entscheidungen fachlich zu begründen. Mit verständlichen Lernskripten,
-  realistischen Prüfungsfällen und gezieltem Training für deine Abschlussprüfung.
+  Verstehe pflegerische Zusammenhänge, trainiere realistische
+  Fallsituationen und lerne, deine Entscheidungen fachlich
+  zu begründen. Vom ersten Ausbildungsjahr bis zum Examen.
 </p>
 
-<div class="premium-hero-trust">
-  <div class="premium-hero-trust-item">
-    <strong>👨‍⚕️ 27 Jahre</strong>
-    <span>Erfahrung in der Pflege</span>
-  </div>
+<div class="premium-included-box">
+  <strong>Das bekommst du mit PraxisMaik Premium:</strong>
 
-  <div class="premium-hero-trust-item">
-    <strong>🩺 21 Jahre</strong>
-    <span>Pflegefachkraft</span>
-  </div>
+  <ul>
+    <li>{premiumLernskriptCount} Premium-Lernskripte</li>
+    <li>{premiumPruefungsfallCount} Prüfungsfälle mit Lösungen</li>
+    <li>{premiumExamQuizCount} Examensfragen</li>
+    <li>{premiumEbookCount} Premium-E-Books</li>
+    <li>Visuelle Premium-Lernkarten</li>
+  </ul>
+</div>
 
-  <div class="premium-hero-trust-item">
-    <strong>🎓 5 Jahre</strong>
-    <span>Praxisanleiter</span>
-  </div>
-
-  <div class="premium-hero-trust-item">
-    <strong>▶️ 300.000+</strong>
-    <span>TikTok-Aufrufe</span>
-  </div>
+<div class="premium-price-inline">
+  <strong>39,00 €</strong>
+  <span>Einmalzahlung. Dauerhafter Zugang. Kein Abo.</span>
 </div>
 
 <div class="premium-above-fold-cta">
@@ -180,38 +199,113 @@ const premiumExamQuizCount = premiumExamQuiz.length;
     class="btn premium-main-btn"
     data-ga-event="premium_above_fold_cta_click"
   >
-    Jetzt Premium dauerhaft freischalten
+    Premium für 39 € freischalten
   </a>
 
   <p class="premium-subtitle">
-    Der komplette Lernweg für Pflegeazubis · 39 € einmalig · Kein Abo · Lebenslanger Zugriff
+    {guestCheckoutEnabled
+      ? "Keine Registrierung vor dem Kauf erforderlich."
+      : "Dein Zugang wird mit deinem PraxisMaik-Konto verknüpft."}
   </p>
 </div>
 
 <p class="premium-risk-free">
-  ✓ Einmal bezahlen · Sofort freigeschaltet · Dauerhaft nutzen
+  ✓ Sichere Zahlung über Stripe
 </p>
 
-<div class="premium-time-saving">
-  <div class="premium-time-saving-icon">⏰</div>
 
-  <div class="premium-time-saving-content">
-    <strong>Spare wertvolle Lernzeit.</strong>
 
-    <p>
-      Konzentriere dich auf genau die Inhalte, die dich in
-      Praxisbesuchen und der Abschlussprüfung wirklich weiterbringen.
+ <section class="premium-section premium-real-case-preview">
+
+  <div class="section-headline">
+    <h2>So lernst du, pflegerische Entscheidungen zu begründen.</h2>
+    <p class="section-intro">
+      Ein kostenloser Einblick in das fallorientierte Lernen mit PraxisMaik.
+      Hier geht es nicht darum, Antworten auswendig zu lernen,
+      sondern eine Pflegesituation zu verstehen.
     </p>
   </div>
-</div>
 
-<div class="premium-expert-proof">
-  <strong>⭐ Entwickelt von einem Praxisanleiter mit 27 Jahren Berufserfahrung.</strong>
+  <div class="premium-overview-card">
+    <span>Einblick in dein Premium-Training</span>
 
-  <span>
-    Alle Inhalte basieren auf echten Praxisbesuchen, Abschlussprüfungen und typischen Situationen aus der generalistischen Pflegeausbildung.
-  </span>
-</div>
+    <h3>Schlaganfall: Selbstständigkeit und emotionale Belastung</h3>
+
+    <p>
+      Die 82-jährige Frau König wird nach einem Schlaganfall
+      zu Hause versorgt. Ihre rechte Körperhälfte ist in der
+      Beweglichkeit eingeschränkt. Sie benötigt Unterstützung
+      bei der Körperpflege.
+    </p>
+
+    <p>
+      Beim Verabschieden beginnt sie zu weinen und sagt:
+      <strong>„Ich kann nichts mehr alleine … ich fühle mich wie ein Kind.“</strong>
+    </p>
+
+    <h3>Jetzt bist du gefragt:</h3>
+
+    <p>
+      Wie kannst du Frau Königs Selbstständigkeit fördern
+      und gleichzeitig ihre emotionale Belastung
+      professionell berücksichtigen?
+    </p>
+
+    <details class="premium-faq-item">
+      <summary>Musterantwort und fachliche Begründung anzeigen</summary>
+
+      <p>
+        <strong>1. Emotionale Belastung wahrnehmen:</strong>
+        &nbsp;Ich nehme Frau Königs Aussage ernst, höre ihr zu
+        und gebe ihr Raum, über ihre Gefühle zu sprechen.
+        Ich vermeide es, ihre Sorgen herunterzuspielen.
+      </p>
+
+      <p>
+        <strong>2. Ressourcen erkennen:</strong>
+        &nbsp;Ich kläre gemeinsam mit Frau König, welche
+        Tätigkeiten der Körperpflege sie selbstständig
+        oder mit geringer Unterstützung durchführen kann.
+      </p>
+
+      <p>
+        <strong>3. Selbstständigkeit fördern:</strong>
+        &nbsp;Ich stelle benötigte Materialien erreichbar
+        bereit, gebe ausreichend Zeit und unterstütze nur
+        dort, wo Hilfe erforderlich ist. Dabei beachte ich
+        ihre individuellen Fähigkeiten und die Sicherheit.
+      </p>
+
+      <p>
+        <strong>4. Selbstbestimmung erhalten:</strong>
+        &nbsp;Ich lasse Frau König über den Ablauf ihrer
+        Körperpflege mitentscheiden und respektiere ihre
+        Wünsche und persönlichen Grenzen.
+      </p>
+
+      <p>
+        <strong>Fachliche Begründung:</strong>
+        &nbsp;Ressourcenorientierte Pflege unterstützt
+        vorhandene Fähigkeiten, fördert Selbstwirksamkeit
+        und berücksichtigt die psychosozialen Folgen
+        eines Schlaganfalls. Bei anhaltender emotionaler
+        Belastung bespreche ich weitere Unterstützung
+        mit Frau König und dem Behandlungsteam.
+      </p>
+    </details>
+
+    <p>
+      Im Premiumbereich trainierst du weitere komplexe
+      Fallsituationen mit Aufgaben, Lösungen und
+      fachlichen Begründungen.
+    </p>
+
+    <p>
+      <strong>{premiumPruefungsfallCount} ausführliche Prüfungsfälle sind im Azubi-Premium enthalten.</strong>
+    </p>
+  </div>
+
+</section>
 
 <section class="premium-learning-path">
 
@@ -265,61 +359,11 @@ const premiumExamQuizCount = premiumExamQuiz.length;
 </div>
 </section>
 
- <section class="premium-section premium-real-case-preview">
-
-  <div class="section-headline">
-    <h2>So lernst du, pflegerische Entscheidungen zu begründen.</h2>
-    <p class="section-intro">
-      Ein echter Einblick in einen unserer Premium-Prüfungsfälle.
-      Hier geht es nicht darum, Antworten auswendig zu lernen,
-      sondern eine Pflegesituation zu verstehen.
-    </p>
-  </div>
-
-  <div class="premium-overview-card">
-    <span>Einblick in dein Premium-Training</span>
-
-    <h3>Schlaganfall – Selbstständigkeit und emotionale Belastung</h3>
-
-    <p>
-      Die 82-jährige Frau König wird nach einem Schlaganfall
-      zu Hause versorgt. Ihre rechte Körperhälfte ist in der
-      Beweglichkeit eingeschränkt. Sie benötigt Unterstützung
-      bei der Körperpflege.
-    </p>
-
-    <p>
-      Beim Verabschieden beginnt sie zu weinen und sagt:
-      <strong>„Ich kann nichts mehr alleine … ich fühle mich wie ein Kind.“</strong>
-    </p>
-
-    <h3>Jetzt bist du gefragt:</h3>
-
-    <p>
-      Wie kannst du Frau Königs Selbstständigkeit fördern
-      und gleichzeitig ihre emotionale Belastung
-      professionell berücksichtigen?
-    </p>
-
-    <p>
-      Im vollständigen Premium-Prüfungsfall lernst du,
-      Ressourcen zu erkennen, Pflegeprioritäten festzulegen,
-      geeignete Maßnahmen abzuleiten und deine Entscheidungen
-      fachlich zu begründen.
-    </p>
-
-    <p>
-      <strong>34 ausführliche Prüfungsfälle sind im Azubi-Premium enthalten.</strong>
-    </p>
-  </div>
-
-</section>
-
 <section class="premium-section premium-showcase-compact">
           <div class="section-headline">
-            <h2>Du bekommst sofort Zugriff auf die wichtigsten Premium-Inhalte</h2>
+            <h2>Entdecke deine Premium-E-Books</h2>
             <p class="section-intro">
-              E-Books, Lernskripte, Prüfungsfälle und Examensfragen, alles in einem Zugang.
+              Vier E-Books für Pflegeprozess, Pflegeplanung, Prüfungsfälle und deinen Ausbildungsalltag.
             </p>
           </div>
 
@@ -342,7 +386,7 @@ const premiumExamQuizCount = premiumExamQuiz.length;
           </div>
 
           <div class="premium-after-showcase-cta">
-            <h3>4 E-Books, 240 Lernskripte, 34 Prüfungsfälle und 61 Examensfragen in einem Zugang.</h3>
+            <h3>Dein Lernmaterial in einem gemeinsamen Zugang.</h3>
             <p>
               Wenn du für Ausbildung, Praxis oder Examen lernst, bekommst du hier einen klaren Lernweg statt einzelner Sucherei.
             </p>
@@ -353,42 +397,19 @@ const premiumExamQuizCount = premiumExamQuiz.length;
       )}
     </header>
 
-    {!hasPremiumAzubi && (
+    {!hasAnyPremium && (
       <>
         <ExpertBox
   title="Ich bin Maik Hain."
   showStarterGuideButton={false}
 />
 
-        <section class="premium-section premium-transformation">
-  <h2>Stell dir vor, du gehst in deinen nächsten Praxisbesuch und …</h2>
 
-  <p class="premium-transformation-intro">
-    Du bist nicht mehr unsicher, sondern weißt, worauf es ankommt.
-  </p>
-
-  <div class="premium-transformation-grid">
-    <div class="premium-transformation-item">
-      ✅ Du erkennst, was in einer Fallsituation Priorität hat.
-    </div>
-
-    <div class="premium-transformation-item">
-      ✅ Du begründest deine Entscheidungen sicher und fachlich korrekt.
-    </div>
-
-    <div class="premium-transformation-item">
-      ✅ Du gehst sicherer in Praxisbesuche und deine Abschlussprüfung.
-    </div>
-  </div>
-
-</section>
 
 <section class="premium-section premium-overview-section">
   <div class="section-headline">
     <h2>Dein Lernbereich für Praxisbesuche und die Abschlussprüfung.</h2>
   </div>
-
-</div>
 
           <div class="premium-overview-grid premium-overview-grid-top">
             <a href="/ebooks/" class="premium-overview-card">
@@ -446,6 +467,37 @@ const premiumExamQuizCount = premiumExamQuiz.length;
           </div>
 
           <div class="premium-faq-accordion">
+
+            <details class="premium-faq-item">
+              <summary>Wie funktioniert der Kauf?</summary>
+              <p>
+                {guestCheckoutEnabled
+                  ? "Du bestätigst deine Bestellung und bezahlst sicher über Stripe. Anschließend erhältst du deinen persönlichen Aktivierungslink per E-Mail."
+                  : "Du bestätigst deine Bestellung, meldest dich mit deinem PraxisMaik-Konto an und bezahlst sicher über Stripe."}
+              </p>
+            </details>
+
+            <details class="premium-faq-item">
+              <summary>Kann ich Premium auf mehreren Geräten nutzen?</summary>
+              <p>
+                Ja. Dein Premium-Zugang ist mit deinem
+                PraxisMaik-Konto verbunden. Melde dich
+                auf deinem Smartphone, Tablet oder
+                Computer mit demselben Konto an.
+              </p>
+            </details>
+
+            <details class="premium-faq-item">
+              <summary>Sind Praxisanleiter-Premium und das Masterkit enthalten?</summary>
+              <p>
+                Nein. Dieses Angebot umfasst den
+                Premiumbereich für Pflegeazubis.
+                Praxisanleiter-Premium und das
+                Medikamentenlehre-Masterkit sind
+                separate Produkte.
+              </p>
+            </details>
+
             <details class="premium-faq-item">
               <summary>Ist Premium auch geeignet, wenn ich noch am Anfang der Ausbildung bin?</summary>
               <p>
@@ -500,7 +552,7 @@ const premiumExamQuizCount = premiumExamQuiz.length;
 
   <div class="premium-final-price">
     39 € einmalig
-    <span>lebenslanger Zugriff · kein Abo · sofort freigeschaltet</span>
+    <span>Dauerhafter Zugang · Kein Abo</span>
   </div>
 
   <a

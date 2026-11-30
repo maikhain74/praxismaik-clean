@@ -12,6 +12,16 @@ const {
   error: userError,
 } = await supabase.auth.getUser();
 
+Astro.response.headers.set(
+  "Cache-Control",
+  "private, no-store"
+);
+
+Astro.response.headers.append("Vary", "Cookie");
+
+const guestCheckoutEnabled =
+  import.meta.env.PREMIUM_GUEST_CHECKOUT_ENABLED === "true";
+
 let hasPremiumAzubi = false;
 
 if (!userError && user) {
@@ -34,7 +44,7 @@ if (!userError && user) {
 
 <BaseLayout
   title="Premium freischalten"
-  description="Schalte PraxisMaik Premium frei und erhalte sofort Zugriff auf alle Premium-Inhalte."
+  description="Deine Bestellung für PraxisMaik Premium. Einmalig 39 Euro."
 >
   <section class="premium-interest-page">
     <div class="premium-interest-box">
@@ -79,111 +89,52 @@ if (!userError && user) {
         <>
           <span class="premium-label">PraxisMaik Premium</span>
 
-          <div class="premium-alert">
-            Du siehst aktuell nur Vorschauen und abgeschnittene Inhalte.
-          </div>
-
-          <h1>Premium jetzt freischalten und sicherer lernen</h1>
+          <h1>Deine Premium-Bestellung</h1>
 
           <p class="premium-lead">
-            Du lernst wahrscheinlich nicht zu wenig, sondern oft ohne klare
-            Struktur. Genau das macht Prüfungen unnötig schwer.
+            Dein vollständiger Premium-Zugang für die
+            generalistische Pflegeausbildung.
           </p>
-
-          <p class="premium-loss">
-            Ohne klare Denklogik verlierst du Zeit, wiederholst unnötig und
-            gehst unsicher in Prüfungen.
-          </p>
-
-          <div class="premium-price-box">
-            <strong>39 € einmalig</strong>
-            <span>entspricht weniger als 1 € pro Lerntag</span>
-            <span>kein Abo, keine laufenden Kosten</span>
-
-            <p class="premium-value">
-              Du investierst einmal und hast Zugriff auf deinen gesamten
-              Lernweg durch die Ausbildung.
-            </p>
-
-            <p class="premium-risk">
-              Du kannst sofort starten und direkt prüfen, ob es dir hilft.
-            </p>
-          </div>
-
-          <div class="premium-compare">
-            <div class="compare-box">
-              <h2>Ohne Premium</h2>
-
-              <ul>
-                <li>nur Vorschauen statt kompletter Inhalte</li>
-                <li>keine vollständigen Falllösungen</li>
-                <li>mehr Unsicherheit in Prüfungen</li>
-              </ul>
-            </div>
-
-            <div class="compare-box highlight">
-              <h2>Mit Premium</h2>
-
-              <ul>
-                <li>komplette Lernskripte und E-Books</li>
-                <li>vollständige Prüfungsfälle mit Denklogik</li>
-                <li>mehr Sicherheit für Ausbildung und Examen</li>
-              </ul>
-            </div>
-          </div>
 
           <h2 class="benefits-title">
-            Was du sofort bekommst
+            Das ist in deinem Zugang enthalten
           </h2>
 
           <ul class="premium-list">
-            <li>Zugriff auf alle Premium-Lernskripte</li>
-            <li>Zugriff auf alle Premium-E-Books</li>
-            <li>Zugriff auf den Premium-Examensbereich</li>
-            <li>Sofort freischalten nach Zahlung</li>
+            <li>Alle Premium-Lernskripte</li>
+            <li>Prüfungsfälle mit vollständigen Lösungen</li>
+            <li>Examensfragen und Prüfungstraining</li>
+            <li>Premium-E-Books</li>
+            <li>Visuelle Premium-Lernkarten</li>
+            <li>Dauerhafter Zugang zum Azubi-Premiumbereich</li>
           </ul>
 
-          <div class="premium-proof">
-            <strong>Wichtiger Punkt:</strong>
-            Viele merken erst kurz vor der Prüfung, dass ihnen Struktur,
-            Falllogik und klare Antworten fehlen.
+          <div class="premium-price-box">
+            <span>Einmaliger Gesamtpreis</span>
+            <strong>39,00 €</strong>
+            <span>Kein Abo. Keine monatlichen Kosten.</span>
           </div>
 
-          <section class="objection-box">
-            <h2>Falls du dir noch unsicher bist</h2>
-
-            <div class="objection-grid">
-              <div class="objection-card">
-                <h3>„Brauche ich das wirklich?“</h3>
-
-                <p>
-                  Wenn du planlos lernst, verlierst du Zeit. Premium gibt dir
-                  Struktur, Fälle und klare Denklogik.
-                </p>
-              </div>
-
-              <div class="objection-card">
-                <h3>„Ich bin noch nicht kurz vor der Prüfung.“</h3>
-
-                <p>
-                  Genau deshalb lohnt es sich. Du baust Verständnis früh auf,
-                  statt erst kurz vor dem Examen zu kämpfen.
-                </p>
-              </div>
-
-              <div class="objection-card">
-                <h3>„Reichen kostenlose Inhalte nicht?“</h3>
-
-                <p>
-                  Für den Einstieg ja. Für vollständige Fälle, Lösungen und
-                  Prüfungstraining brauchst du Premium.
-                </p>
-              </div>
+          {guestCheckoutEnabled ? (
+            <div class="premium-proof">
+              <strong>Keine Registrierung vor dem Kauf erforderlich.</strong>
+              <p>
+                Nach bestätigter Zahlung erhältst du deinen
+                persönlichen Aktivierungslink per E-Mail.
+                Ein bestehendes PraxisMaik-Konto kannst du
+                weiterhin verwenden.
+              </p>
             </div>
-          </section>
+          ) : (
+            <p class="premium-note">
+              Für den Kauf benötigst du aktuell ein
+              kostenloses PraxisMaik-Konto.
+            </p>
+          )}
 
           <form
             id="premium-checkout-form"
+            data-guest-checkout={guestCheckoutEnabled ? "true" : "false"}
             class="premium-checkout-form"
           >
             <label class="withdrawal-consent">
@@ -194,9 +145,7 @@ if (!userError && user) {
               />
 
               <span>
-                Ich stimme zu, dass der Zugriff auf die digitalen
-                Premium-Inhalte sofort nach dem Kauf beginnt. Mir ist
-                bekannt, dass mein Widerrufsrecht dadurch erlischt.
+                Ich stimme ausdrücklich zu, dass vor Ablauf der Widerrufsfrist mit der Bereitstellung der digitalen Premium-Inhalte begonnen wird. Ich bestätige meine Kenntnis davon, dass ich dadurch mit Beginn der Vertragserfüllung mein Widerrufsrecht verliere.
               </span>
             </label>
 
@@ -207,7 +156,7 @@ if (!userError && user) {
                 class="btn premium-buy-btn"
                 data-ga-event="premium_interest_checkout_click"
               >
-                Jetzt sicher durch die Prüfung lernen
+                Weiter zur sicheren Zahlung
               </button>
 
               <a href="/premium" class="btn secondary">
@@ -222,7 +171,7 @@ if (!userError && user) {
             ></p>
 
             <p class="cta-sub">
-              Sofort freigeschaltet, kein Abo.
+              Einmalzahlung von 39,00 €. Kein Abonnement.
             </p>
           </form>
 
@@ -231,7 +180,7 @@ if (!userError && user) {
           </p>
 
           <p class="premium-note">
-            Einmal zahlen, sofort Zugriff. Kein Abo, kein Warten.
+            Dein Premium-Zugang wird dauerhaft mit deinem Konto verknüpft.
           </p>
         </>
       )}
@@ -240,180 +189,200 @@ if (!userError && user) {
 </BaseLayout>
 
 <script>
-  import { createSupabaseBrowserClient } from "../lib/supabase-browser";
+  import {
+    createSupabaseBrowserClient,
+  } from "../lib/supabase-browser";
 
-  const supabase = createSupabaseBrowserClient();
+  const form = document.getElementById(
+    "premium-checkout-form"
+  );
 
-  const form =
-    document.getElementById("premium-checkout-form");
+  const button = document.getElementById(
+    "premium-checkout-button"
+  );
 
-  const button =
-    document.getElementById("premium-checkout-button");
+  const message = document.getElementById(
+    "checkout-message"
+  );
 
-  const message =
-    document.getElementById("checkout-message");
+  const consent = document.getElementById(
+    "withdrawal-consent"
+  );
 
-  function setMessage(text) {
+  function setMessage(text: string) {
     if (message instanceof HTMLElement) {
       message.textContent = text;
     }
   }
 
-  function resetButton() {
-    if (button instanceof HTMLButtonElement) {
-      button.disabled = false;
-      button.textContent =
-        "Jetzt sicher durch die Prüfung lernen";
-    }
-  }
+  if (
+    form instanceof HTMLFormElement &&
+    button instanceof HTMLButtonElement &&
+    consent instanceof HTMLInputElement
+  ) {
+    const guestCheckoutEnabled =
+      form.dataset.guestCheckout === "true";
 
-  if (button) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            console.log("[premium button visible]");
-          }
-        });
-      }
-    );
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-    observer.observe(button);
-  }
-
-  form?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    console.log("[premium checkout clicked]");
-
-    if (!(button instanceof HTMLButtonElement)) {
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent =
-      "Anmeldung wird geprüft ...";
-
-    setMessage(
-      "Dein PraxisMaik-Konto wird geprüft ..."
-    );
-
-    try {
-      const {
-        data: { session },
-        error: sessionError,
-      } = await supabase.auth.getSession();
-
-      if (
-        sessionError ||
-        !session ||
-        !session.access_token
-      ) {
-        window.location.href =
-          "/login?redirect=%2Fpremium-interesse";
+      if (button.disabled) {
         return;
       }
 
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
-
-      if (userError || !user) {
-        await supabase.auth.signOut({
-          scope: "local",
-        });
-
-        window.location.href =
-          "/login?redirect=%2Fpremium-interesse";
+      if (!consent.checked) {
+        setMessage(
+          "Bitte bestätige zunächst die erforderliche Zustimmung."
+        );
         return;
       }
 
-      button.textContent =
-        "Stripe wird geöffnet ...";
+      button.disabled = true;
+      button.textContent = "Zahlung wird vorbereitet ...";
 
-      setMessage(
-        "Alles geprüft. Du wirst jetzt sicher zu Stripe weitergeleitet."
-      );
+      setMessage("");
 
-      const response = await fetch(
-        "/api/checkout",
-        {
-          method: "POST",
-
-          headers: {
-            Authorization:
-              `Bearer ${session.access_token}`,
-            "Content-Type":
-              "application/json",
-          },
-        }
-      );
-
-      let result = {};
+      let redirecting = false;
 
       try {
-        result = await response.json();
-      } catch {
-        result = {};
-      }
+        const supabase = createSupabaseBrowserClient();
 
-      if (response.status === 401) {
-        await supabase.auth.signOut({
-          scope: "local",
+        const {
+          data: { session },
+          error: sessionError,
+        } = await supabase.auth.getSession();
+
+        if (sessionError) {
+          throw new Error(
+            "Dein Anmeldestatus konnte nicht geprüft werden. Bitte versuche es erneut."
+          );
+        }
+
+        const headers: Record<string, string> = {
+          "Content-Type": "application/json",
+        };
+
+        if (session?.access_token) {
+          const {
+            data: { user },
+            error: userError,
+          } = await supabase.auth.getUser();
+
+          if (userError || !user) {
+            throw new Error(
+              "Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an."
+            );
+          }
+
+          headers.Authorization =
+            `Bearer ${session.access_token}`;
+        }
+
+        if (
+          !guestCheckoutEnabled &&
+          !session?.access_token
+        ) {
+          redirecting = true;
+
+          window.location.href =
+            "/login?redirect=%2Fpremium-interesse";
+
+          return;
+        }
+
+        const endpoint = guestCheckoutEnabled
+          ? "/api/checkout-premium-guest"
+          : "/api/checkout";
+
+        const response = await fetch(endpoint, {
+          method: "POST",
+          credentials: "same-origin",
+          headers,
+          body: JSON.stringify({
+            withdrawal_consent: true,
+            withdrawal_consent_version:
+              "premium-azubi-v1",
+          }),
         });
 
-        window.location.href =
-          "/login?redirect=%2Fpremium-interesse";
-        return;
-      }
+        const result = await response.json();
 
-      if (!response.ok) {
-        const errorMessage =
-          typeof result.error === "string"
-            ? result.error
-            : "Der Bezahlvorgang konnte nicht gestartet werden.";
+        if (!response.ok) {
+          throw new Error(
+            typeof result.error === "string"
+              ? result.error
+              : "Der Bezahlvorgang konnte nicht gestartet werden."
+          );
+        }
 
-        setMessage(errorMessage);
-        resetButton();
+        if (typeof result.url !== "string") {
+          throw new Error(
+            "Die Zahlungsseite konnte nicht geöffnet werden."
+          );
+        }
 
-        return;
-      }
+        const checkoutUrl = new URL(result.url);
 
-      if (
-        typeof result.url !== "string" ||
-        !result.url.startsWith("https://")
-      ) {
+        if (
+          checkoutUrl.protocol !== "https:" ||
+          checkoutUrl.hostname !== "checkout.stripe.com"
+        ) {
+          throw new Error(
+            "Die Zahlungsadresse konnte nicht bestätigt werden."
+          );
+        }
+
+        const trackingWindow = window as Window & {
+          trackPraxisMaikEvent?: (
+            name: string,
+            params: Record<string, string>
+          ) => void;
+        };
+
+        try {
+          if (
+            typeof trackingWindow.trackPraxisMaikEvent ===
+            "function"
+          ) {
+            trackingWindow.trackPraxisMaikEvent(
+              "premium_checkout_redirect",
+              {
+                premium_type: "azubi",
+                checkout_flow: guestCheckoutEnabled
+                  ? "premium_guest_v1"
+                  : "legacy",
+              }
+            );
+          }
+        } catch {
+          // Trackingfehler dürfen den Kauf nicht verhindern.
+        }
+
+        button.textContent = "Stripe wird geöffnet ...";
+
         setMessage(
-          "Stripe konnte nicht geöffnet werden. Bitte versuche es erneut."
+          "Du wirst jetzt zur sicheren Zahlung weitergeleitet."
         );
 
-        resetButton();
+        redirecting = true;
+        window.location.href = checkoutUrl.href;
 
-        return;
+      } catch (error) {
+        setMessage(
+          error instanceof Error
+            ? error.message
+            : "Der Bezahlvorgang konnte nicht gestartet werden."
+        );
+
+      } finally {
+        if (!redirecting) {
+          button.disabled = false;
+          button.textContent =
+            "Weiter zur sicheren Zahlung";
+        }
       }
-
-      // GA4: Stripe-Checkout wurde erfolgreich vorbereitet.
-      if (typeof window.trackPraxisMaikEvent === "function") {
-        window.trackPraxisMaikEvent("premium_checkout_redirect", {
-          premium_type: "azubi",
-        });
-      }
-
-      window.location.href = result.url;
-    } catch (error) {
-      console.error(
-        "Premium Checkout Fehler:",
-        error
-      );
-
-      setMessage(
-        "Der Bezahlvorgang konnte nicht gestartet werden. Bitte versuche es erneut."
-      );
-
-      resetButton();
-    }
-  });
+    });
+  }
 </script>
 
 <style>

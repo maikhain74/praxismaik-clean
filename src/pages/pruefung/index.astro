@@ -1,7 +1,10 @@
 ---
 export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.append("Vary", "Cookie");
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection } from "../../lib/content-kompatibilitaet";
 import { createSupabaseServerClient } from "../../lib/supabase-server";
 
 const pruefungen = await getCollection("pruefung");
@@ -111,7 +114,9 @@ function formatTopicLabel(topic) {
     >
       Jetzt mit dem ersten Fall starten
     </a>
-    <a href="/premium/" class="btn secondary">Premium ansehen</a>
+    {!hasPremiumAzubi && (
+      <a href="/premium/" class="btn secondary">Premium ansehen</a>
+    )}
   </div>
 
   <div class="overview-stats">
@@ -203,11 +208,12 @@ function formatTopicLabel(topic) {
             <div class="exam-grid">
               {group.items.map((item, index) => {
                 const isPremium = item.data.premium === true;
+                const isLocked = isPremium && !hasPremiumAzubi;
 
                 return (
 
                 <a
-                    class={`exam-card ${isPremium ? "exam-card-premium" : "exam-card-free"}`}
+                    class={`exam-card ${isLocked ? "exam-card-premium" : "exam-card-free"}`}
                     href={`/pruefung/${item.slug}/`}
                     data-case-card
                     data-case-slug={item.slug}
@@ -215,7 +221,11 @@ function formatTopicLabel(topic) {
                       <div class="exam-card-top">
                       <div class="exam-card-badges">
                         {isPremium ? (
-                          <span class="card-badge card-badge-premium">🔒 Premium</span>
+                          <span class={hasPremiumAzubi
+                            ? "card-badge card-badge-free"
+                            : "card-badge card-badge-premium"}>
+                            {hasPremiumAzubi ? "🔓 Premium aktiv" : "🔒 Premium"}
+                          </span>
                         ) : (
                           <span class="card-badge card-badge-free">Kostenlos</span>
                         )}
@@ -238,20 +248,24 @@ function formatTopicLabel(topic) {
                       <p>Kein Beschreibungstext vorhanden.</p>
                     )}
 
-                    {isPremium ? (
+                    {isLocked ? (
                       <div class="premium-hint">
                         <strong>Die Lösung ist gesperrt</strong>
                         <span>Komplette Denkstruktur und Prüfungsantwort nur mit Premium</span>
                       </div>
                     ) : (
                       <div class="free-hint">
-                        <strong>Direkt verfügbar</strong>
-                        <span>Ohne Freischaltung lesbar</span>
+                        <strong>{isPremium
+                          ? "Vollständiger Zugriff"
+                          : "Direkt verfügbar"}</strong>
+                        <span>{isPremium
+                          ? "Inklusive vollständiger Lösung und Denkstruktur"
+                          : "Ohne Freischaltung lesbar"}</span>
                       </div>
                     )}
 
                     <span class="exam-link">
-                      {isPremium ? "Vorschau öffnen" : "Prüfungsfall öffnen"}
+                      {isLocked ? "Vorschau öffnen" : "Prüfungsfall öffnen"}
                     </span>
                   </a>
                 );
@@ -260,7 +274,8 @@ function formatTopicLabel(topic) {
           </section>
         ))}
 
-        <section class="exam-premium-box">
+        {!hasPremiumAzubi && (
+<section class="exam-premium-box">
           <div class="exam-premium-inner">
             <div>
               <span class="exam-premium-kicker">PraxisMaik Premium</span>
@@ -282,6 +297,7 @@ function formatTopicLabel(topic) {
             </div>
           </div>
         </section>
+        )}
       </>
     )}
   </section>

@@ -1,14 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSafeRedirect } from '../lib/safe-redirect';
 
 const redirectParam = Astro.url.searchParams.get('redirect');
 
-const safeRedirect =
-  redirectParam &&
-  redirectParam.startsWith('/') &&
-  !redirectParam.startsWith('//')
-    ? redirectParam
-    : '/';
+const safeRedirect = getSafeRedirect(redirectParam);
 ---
 
 <BaseLayout
@@ -91,17 +87,13 @@ const safeRedirect =
 
 <script>
   import { createSupabaseBrowserClient } from '../lib/supabase-browser';
+  import { getSafeRedirect } from '../lib/safe-redirect';
 
   const redirectParam = new URLSearchParams(
     window.location.search
   ).get('redirect');
 
-  const safeRedirect =
-    redirectParam &&
-    redirectParam.startsWith('/') &&
-    !redirectParam.startsWith('//')
-      ? redirectParam
-      : '/';
+  const safeRedirect = getSafeRedirect(redirectParam);
 
   const supabase =
     createSupabaseBrowserClient();

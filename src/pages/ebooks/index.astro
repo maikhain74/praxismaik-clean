@@ -1,6 +1,47 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection } from "../../lib/content-kompatibilitaet";
+import { createSupabaseServerClient } from "../../lib/supabase-server";
+
+export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.append("Vary", "Cookie");
+
+const supabase = createSupabaseServerClient(Astro.cookies);
+
+const {
+  data: { user },
+  error: userError,
+} = await supabase.auth.getUser();
+
+let hasAzubiPremium = false;
+let hasPraxisanleiterPremium = false;
+
+if (!userError && user) {
+  const {
+    data: profile,
+    error: profileError,
+  } = await supabase
+    .from("profiles")
+    .select("premium, premium_azubi, premium_praxisanleiter")
+    .eq("id", user.id)
+    .single();
+
+  if (!profileError && profile) {
+    hasAzubiPremium =
+      profile.premium === true ||
+      profile.premium_azubi === true;
+
+    hasPraxisanleiterPremium =
+      profile.premium_praxisanleiter === true;
+  }
+}
+
+const praxisanleiterEbookSlugs = [
+  "praxisanleitung",
+  "formulierungen-praxisanleitung",
+];
 
 const allEntries = await getCollection("ebooks");
 
@@ -40,6 +81,23 @@ const sortedBooks = books.sort(
       <div class="ebooks-grid">
         {sortedBooks.map((book) => {
           const slug = book.id.replace("/index.md", "");
+          const isPremium = book.data.premium === true;
+
+          const isPraxisanleiterEbook =
+            praxisanleiterEbookSlugs.includes(slug);
+
+          const hasRequiredPremium =
+            isPraxisanleiterEbook
+              ? hasPraxisanleiterPremium
+              : hasAzubiPremium;
+
+          const isLocked =
+            isPremium && !hasRequiredPremium;
+
+          const premiumLabel =
+            isPraxisanleiterEbook
+              ? "Praxisanleiter Premium"
+              : "Azubi Premium";
 
           return (
             <a class="ebook-card" href={`/ebooks/${slug}/`}>
@@ -54,6 +112,18 @@ const sortedBooks = books.sort(
               )}
 
               <div class="ebook-card-top">
+                <span
+                  class="ebook-order"
+                  style={isLocked
+                    ? "background:#fff4e8;color:#9a3412;"
+                    : "background:#ecfdf5;color:#166534;"}
+                >
+                  {isPremium
+                    ? isLocked
+                      ? "🔒 " + premiumLabel
+                      : "🔓 Premium aktiv"
+                    : "Kostenlos"}
+                </span>
                 {typeof book.data.order === "number" && (
                   <span class="ebook-order">
                     E-Book {book.data.order}
@@ -69,8 +139,29 @@ const sortedBooks = books.sort(
                 <p>Kein Beschreibungstext vorhanden.</p>
               )}
 
+              <div
+                style={isLocked
+                  ? "background:#fff4e8;border:1px solid rgba(154,52,18,0.14);padding:0.8rem 0.9rem;border-radius:14px;"
+                  : "background:#ecfdf5;border:1px solid rgba(22,101,52,0.12);padding:0.8rem 0.9rem;border-radius:14px;"}
+              >
+                <strong>
+                  {isLocked
+                    ? "Kostenlose Vorschau"
+                    : isPremium
+                      ? "Vollständiger Zugriff"
+                      : "Direkt verfügbar"}
+                </strong>
+                <p style="font-size:0.88rem;">
+                  {isLocked
+                    ? "Vollständige Kapitel mit " + premiumLabel
+                    : isPremium
+                      ? "In deinem " + premiumLabel + " enthalten"
+                      : "Ohne Freischaltung lesbar"}
+                </p>
+              </div>
+
               <span class="ebook-link">
-                E-Book öffnen
+                {isLocked ? "Vorschau öffnen" : "E-Book öffnen"}
               </span>
             </a>
           );

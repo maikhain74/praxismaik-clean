@@ -1,6 +1,38 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection } from "../lib/content-kompatibilitaet";
+import { createSupabaseServerClient } from "../lib/supabase-server";
+
+export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.append("Vary", "Cookie");
+
+const supabase = createSupabaseServerClient(Astro.cookies);
+
+const {
+  data: { user },
+  error: userError,
+} = await supabase.auth.getUser();
+
+let hasPremiumAzubi = false;
+
+if (!userError && user) {
+  const {
+    data: profile,
+    error: profileError,
+  } = await supabase
+    .from("profiles")
+    .select("premium, premium_azubi")
+    .eq("id", user.id)
+    .single();
+
+  if (!profileError && profile) {
+    hasPremiumAzubi =
+      profile.premium === true ||
+      profile.premium_azubi === true;
+  }
+}
 
 const lernskripte = await getCollection("lernskripte");
 const themen = await getCollection("themen");
@@ -152,6 +184,7 @@ const freeCount = lernskripte.filter((item) => item.data.premium !== true).lengt
       <div class="lernskript-grid">
         {group.items.map((item) => {
           const isPremium = item.data.premium === true;
+            const isLocked = isPremium && !hasPremiumAzubi;
           const tags = Array.isArray(item.data.tags)
             ? item.data.tags.map(String).join(" ")
             : "";
@@ -170,14 +203,18 @@ const freeCount = lernskripte.filter((item) => item.data.premium !== true).lengt
 
           return (
             <a
-              class={`lernskript-card ${isPremium ? "lernskript-card-premium" : "lernskript-card-free"}`}
+              class={`lernskript-card ${isLocked ? "lernskript-card-premium" : "lernskript-card-free"}`}
               href={`/lernskripte/${item.slug}/`}
               data-card
               data-search={searchText}
             >
               <div class="lernskript-card-top">
                 {isPremium ? (
-                  <span class="card-badge card-badge-premium">🔒 Premium</span>
+                  <span class={hasPremiumAzubi
+                      ? "card-badge card-badge-free"
+                      : "card-badge card-badge-premium"}>
+                      {hasPremiumAzubi ? "🔓 Premium aktiv" : "🔒 Premium"}
+                    </span>
                 ) : (
                   <span class="card-badge card-badge-free">Kostenlos</span>
                 )}
@@ -197,20 +234,24 @@ const freeCount = lernskripte.filter((item) => item.data.premium !== true).lengt
                 <p>Kein Beschreibungstext vorhanden.</p>
               )}
 
-              {isPremium ? (
-                <div class="premium-hint">
+              {isLocked ? (
+                  <div class="premium-hint">
                   <strong>Nur Vorschau frei</strong>
                   <span>Kompletter Inhalt nur mit Premium</span>
                 </div>
               ) : (
                 <div class="free-hint">
-                  <strong>Direkt verfügbar</strong>
-                  <span>Ohne Freischaltung lesbar</span>
+                  <strong>{isPremium
+                      ? "Vollständiger Zugriff"
+                      : "Direkt verfügbar"}</strong>
+                  <span>{isPremium
+                      ? "In deinem Premium-Zugang enthalten"
+                      : "Ohne Freischaltung lesbar"}</span>
                 </div>
               )}
 
               <span class="lernskript-link">
-                {isPremium ? "Vorschau öffnen" : "Lernskript öffnen"}
+                {isLocked ? "Vorschau öffnen" : "Lernskript öffnen"}
               </span>
             </a>
           );
@@ -242,6 +283,7 @@ const freeCount = lernskripte.filter((item) => item.data.premium !== true).lengt
         <div class="lernskript-grid">
           {ohneThema.map((item) => {
             const isPremium = item.data.premium === true;
+            const isLocked = isPremium && !hasPremiumAzubi;
             const tags = Array.isArray(item.data.tags) ? item.data.tags.join(" ") : "";
 
             const searchText = [
@@ -258,14 +300,18 @@ const freeCount = lernskripte.filter((item) => item.data.premium !== true).lengt
 
             return (
               <a
-                class={`lernskript-card ${isPremium ? "lernskript-card-premium" : "lernskript-card-free"}`}
+                class={`lernskript-card ${isLocked ? "lernskript-card-premium" : "lernskript-card-free"}`}
                 href={`/lernskripte/${item.slug}/`}
                 data-card
                 data-search={searchText}
               >
                 <div class="lernskript-card-top">
                   {isPremium ? (
-                    <span class="card-badge card-badge-premium">🔒 Premium</span>
+                    <span class={hasPremiumAzubi
+                      ? "card-badge card-badge-free"
+                      : "card-badge card-badge-premium"}>
+                      {hasPremiumAzubi ? "🔓 Premium aktiv" : "🔒 Premium"}
+                    </span>
                   ) : (
                     <span class="card-badge card-badge-free">Kostenlos</span>
                   )}
@@ -285,20 +331,24 @@ const freeCount = lernskripte.filter((item) => item.data.premium !== true).lengt
                   <p>Kein Beschreibungstext vorhanden.</p>
                 )}
 
-                {isPremium ? (
+                {isLocked ? (
                   <div class="premium-hint">
                     <strong>Nur Vorschau frei</strong>
                     <span>Kompletter Inhalt nur mit Premium</span>
                   </div>
                 ) : (
                   <div class="free-hint">
-                    <strong>Direkt verfügbar</strong>
-                    <span>Ohne Freischaltung lesbar</span>
+                    <strong>{isPremium
+                      ? "Vollständiger Zugriff"
+                      : "Direkt verfügbar"}</strong>
+                    <span>{isPremium
+                      ? "In deinem Premium-Zugang enthalten"
+                      : "Ohne Freischaltung lesbar"}</span>
                   </div>
                 )}
 
                 <span class="lernskript-link">
-                  {isPremium ? "Vorschau öffnen" : "Lernskript öffnen"}
+                  {isLocked ? "Vorschau öffnen" : "Lernskript öffnen"}
                 </span>
               </a>
             );

@@ -1,6 +1,9 @@
 ---
 export const prerender = false;
 
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.append("Vary", "Cookie");
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PremiumGate from '../components/PremiumGate.astro';
 import { createSupabaseServerClient } from '../lib/supabase-server';
@@ -40,6 +43,15 @@ if (!userError && user) {
 
 <BaseLayout title={title} description={description}>
   <main class="page">
+    {hasPremiumAzubi && (
+      <div
+        role="status"
+        style="margin-bottom:1.5rem;padding:0.9rem 1rem;border:1px solid #d1fae5;background:#ecfdf5;color:#065f46;border-radius:12px;font-weight:700;"
+      >
+        Premium ist aktiv. Alle visuellen Lernkarten sind freigeschaltet.
+      </div>
+    )}
+
     <section class="lernkarten-hero">
       <p class="badge">Pflegeausbildung • Visuelles Lernen</p>
 
@@ -144,7 +156,7 @@ if (!userError && user) {
       </div>
 
 <a
-  href="/visuelle-lernkarten#135-grad-positionierung "
+  href="/visuelle-lernkarten#135-grad-positionierung"
   class="card-anchor-link"
 >
   Direktlink zur Lernkarte
@@ -171,7 +183,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
         class="zoomable-image"
-          src="/images/lernkarten/insulininjektion.webp"
+          src="/api/premium-lernkarte?datei=insulininjektion.webp"
           alt="Insulininjektion mit richtiger Einstichstelle und Injektionstechnik"
           loading="lazy"
           width="1400"
@@ -216,7 +228,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
     class="zoomable-image"
-      src="/images/lernkarten/blutzuckermessung.webp"
+      src="/api/premium-lernkarte?datei=blutzuckermessung.webp"
       alt="Blutzuckermessung mit Lanzette, Teststreifen und Messgerät"
       loading="lazy"
       width="1400"
@@ -249,7 +261,7 @@ if (!userError && user) {
     </div>
 
     <a
-  href="/visuelle-lernkarten#blutzuckerung"
+  href="/visuelle-lernkarten#blutzuckermessung"
   class="card-anchor-link"
 >
   Direktlink zur Lernkarte
@@ -261,7 +273,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
     class="zoomable-image"
-      src="/images/lernkarten/heparininjektion.webp"
+      src="/api/premium-lernkarte?datei=heparininjektion.webp"
       alt="Heparininjektion zur Thromboseprophylaxe mit subkutaner Injektionstechnik"
       loading="lazy"
       width="1400"
@@ -306,7 +318,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/6-r-regel.webp"
+      src="/api/premium-lernkarte?datei=6-r-regel.webp"
       alt="6-R-Regel zur sicheren Medikamentenverabreichung"
       loading="lazy"
       width="1400"
@@ -351,7 +363,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/10-r-regel-pflege.webp"
+      src="/api/premium-lernkarte?datei=10-r-regel-pflege.webp"
       alt="10-R-Regel in der Pflege zur sicheren Medikamentengabe"
       loading="lazy"
       width="1400"
@@ -384,7 +396,7 @@ if (!userError && user) {
     </div>
 
     <a
-  href="/visuelle-lernkarten#10-r-regel"
+  href="/visuelle-lernkarten#10-r-regel-pflege"
   class="card-anchor-link"
 >
   Direktlink zur Lernkarte
@@ -396,7 +408,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/medikamente-stellen.webp"
+      src="/api/premium-lernkarte?datei=medikamente-stellen.webp"
       alt="Medikamente stellen Lernkarte"
       loading="lazy"
       width="1400"
@@ -439,7 +451,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/augentropfen-verabreichen.webp"
+      src="/api/premium-lernkarte?datei=augentropfen-verabreichen.webp"
       alt="Augentropfen verabreichen Lernkarte"
       loading="lazy"
       width="1400"
@@ -498,7 +510,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
         class="zoomable-image"
-          src="/images/lernkarten/haendedesinfektion.webp"
+          src="/api/premium-lernkarte?datei=haendedesinfektion.webp"
           alt="Händedesinfektion mit hygienischer Einreibetechnik"
           loading="lazy"
           width="1400"
@@ -544,7 +556,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/sterile-handschuhe.webp"
+      src="/api/premium-lernkarte?datei=sterile-handschuhe.webp"
       alt="Sterile Handschuhe korrekt anziehen und aseptisch arbeiten"
       loading="lazy"
       width="1400"
@@ -589,7 +601,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/haendewaschung.webp"
+      src="/api/premium-lernkarte?datei=haendewaschung.webp"
       alt="Hygienische Händewaschung mit den wichtigsten Waschschritten"
       loading="lazy"
       width="1400"
@@ -634,7 +646,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/flaechendesinfektion.webp"
+      src="/api/premium-lernkarte?datei=flaechendesinfektion.webp"
       alt="Flächendesinfektion Lernkarte"
       loading="lazy"
       width="1400"
@@ -677,7 +689,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/infektioeses-material.webp"
+      src="/api/premium-lernkarte?datei=infektioeses-material.webp"
       alt="Umgang mit infektiösem Material Lernkarte"
       loading="lazy"
       width="1400"
@@ -734,7 +746,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/wundarten.webp"
+      src="/api/premium-lernkarte?datei=wundarten.webp"
       alt="Wundarten Lernkarte"
       loading="lazy"
       width="1400"
@@ -777,7 +789,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/wundheilung.webp"
+      src="/api/premium-lernkarte?datei=wundheilung.webp"
       alt="Wundheilung Lernkarte"
       loading="lazy"
       width="1400"
@@ -820,7 +832,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/verbandwechsel.webp"
+      src="/api/premium-lernkarte?datei=verbandwechsel.webp"
       alt="Verbandwechsel Lernkarte"
       loading="lazy"
       width="1400"
@@ -863,7 +875,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/infektionszeichen-wunden.webp"
+      src="/api/premium-lernkarte?datei=infektionszeichen-wunden.webp"
       alt="Infektionszeichen bei Wunden Lernkarte"
       loading="lazy"
       width="1400"
@@ -906,7 +918,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/schmerzen-demenz.webp"
+      src="/api/premium-lernkarte?datei=schmerzen-demenz.webp"
       alt="Schmerzen beobachten bei Demenz Lernkarte"
       loading="lazy"
       width="1400"
@@ -963,7 +975,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/ganzkoerperwaschung.webp"
+      src="/api/premium-lernkarte?datei=ganzkoerperwaschung.webp"
       alt="Ganzkörperwaschung Lernkarte"
       loading="lazy"
       width="1400"
@@ -1006,7 +1018,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/mundpflege.webp"
+      src="/api/premium-lernkarte?datei=mundpflege.webp"
       alt="Mundpflege Lernkarte"
       loading="lazy"
       width="1400"
@@ -1049,7 +1061,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/intimpflege.webp"
+      src="/api/premium-lernkarte?datei=intimpflege.webp"
       alt="Intimpflege Lernkarte"
       loading="lazy"
       width="1400"
@@ -1092,7 +1104,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/zahnpflege-pflegebeduerftige.webp"
+      src="/api/premium-lernkarte?datei=zahnpflege-pflegebeduerftige.webp"
       alt="Zahnpflege bei Pflegebedürftigen Lernkarte"
       loading="lazy"
       width="1400"
@@ -1135,7 +1147,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/haarpflege-im-bett.webp"
+      src="/api/premium-lernkarte?datei=haarpflege-im-bett.webp"
       alt="Haarpflege im Bett Lernkarte"
       loading="lazy"
       width="1400"
@@ -1196,7 +1208,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
         class="zoomable-image"
-          src="/images/lernkarten/transfer-bett-rollstuhl.webp"
+          src="/api/premium-lernkarte?datei=transfer-bett-rollstuhl.webp"
           alt="Transfer vom Bett in den Rollstuhl mit sicherer Mobilisationstechnik"
           loading="lazy"
           width="1400"
@@ -1241,7 +1253,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/sturzprophylaxe.webp"
+      src="/api/premium-lernkarte?datei=sturzprophylaxe.webp"
       alt="Sturzprophylaxe mit Rollator, sicherer Umgebung und geeigneten Hilfsmitteln"
       loading="lazy"
       width="1400"
@@ -1286,7 +1298,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/mobilisation-rollator.webp"
+      src="/api/premium-lernkarte?datei=mobilisation-rollator.webp"
       alt="Mobilisation mit Rollator und sichere Nutzung im Pflegealltag"
       loading="lazy"
       width="1400"
@@ -1331,7 +1343,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/bobath-grundlagen.webp"
+      src="/api/premium-lernkarte?datei=bobath-grundlagen.webp"
       alt="Bobath Grundlagen Lernkarte"
       loading="lazy"
       width="1400"
@@ -1374,7 +1386,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/kinaesthetik-grundlagen.webp"
+      src="/api/premium-lernkarte?datei=kinaesthetik-grundlagen.webp"
       alt="Kinästhetik Grundlagen Lernkarte"
       loading="lazy"
       width="1400"
@@ -1417,7 +1429,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/gehtraining.webp"
+      src="/api/premium-lernkarte?datei=gehtraining.webp"
       alt="Gehtraining Lernkarte"
       loading="lazy"
       width="1400"
@@ -1460,7 +1472,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/mobilisation-im-bett.webp"
+      src="/api/premium-lernkarte?datei=mobilisation-im-bett.webp"
       alt="Mobilisation im Bett Lernkarte"
       loading="lazy"
       width="1400"
@@ -1517,7 +1529,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/pflegebericht-schreiben.webp"
+      src="/api/premium-lernkarte?datei=pflegebericht-schreiben.webp"
       alt="Pflegebericht schreiben Lernkarte"
       loading="lazy"
       width="1400"
@@ -1560,7 +1572,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/uebergabe-sbar.webp"
+      src="/api/premium-lernkarte?datei=uebergabe-sbar.webp"
       alt="Übergabe nach SBAR Lernkarte"
       loading="lazy"
       width="1400"
@@ -1603,7 +1615,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/validation-demenz.webp"
+      src="/api/premium-lernkarte?datei=validation-demenz.webp"
       alt="Validation bei Demenz Lernkarte"
       loading="lazy"
       width="1400"
@@ -1646,7 +1658,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/kommunikation-angehoerige.webp"
+      src="/api/premium-lernkarte?datei=kommunikation-angehoerige.webp"
       alt="Kommunikation mit Angehörigen Lernkarte"
       loading="lazy"
       width="1400"
@@ -1689,7 +1701,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/schwierige-gespraeche.webp"
+      src="/api/premium-lernkarte?datei=schwierige-gespraeche.webp"
       alt="Schwierige Gespräche Lernkarte"
       loading="lazy"
       width="1400"
@@ -1732,7 +1744,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/aktives-zuhoeren.webp"
+      src="/api/premium-lernkarte?datei=aktives-zuhoeren.webp"
       alt="Aktives Zuhören Lernkarte"
       loading="lazy"
       width="1400"
@@ -1792,7 +1804,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
         class="zoomable-image"
-          src="/images/lernkarten/dekubitus-erkennen.webp"
+          src="/api/premium-lernkarte?datei=dekubitus-erkennen.webp"
           alt="Dekubitus erkennen mit Risikostellen, Hautrötung und Dekubitusstadien"
           loading="lazy"
           width="1400"
@@ -1836,7 +1848,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/dehydration-erkennen.webp"
+      src="/api/premium-lernkarte?datei=dehydration-erkennen.webp"
       alt="Dehydration erkennen mit typischen Symptomen und Flüssigkeitsmangel"
       loading="lazy"
       width="1400"
@@ -1881,7 +1893,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/dyspnoe-erkennen.webp"
+      src="/api/premium-lernkarte?datei=dyspnoe-erkennen.webp"
       alt="Dyspnoe erkennen mit typischen Anzeichen und Sofortmaßnahmen"
       loading="lazy"
       width="1400"
@@ -1926,7 +1938,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/bewusstseinsstoerungen.webp"
+      src="/api/premium-lernkarte?datei=bewusstseinsstoerungen.webp"
       alt="Bewusstseinsstörungen Lernkarte"
       loading="lazy"
       width="1400"
@@ -1986,7 +1998,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
         class="zoomable-image"
-          src="/images/lernkarten/blutdruck-messen.webp"
+          src="/api/premium-lernkarte?datei=blutdruck-messen.webp"
           alt="Blutdruck messen mit korrekter Armposition und Blutdruckmanschette"
           loading="lazy"
           width="1400"
@@ -2031,7 +2043,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
     class="zoomable-image"
-      src="/images/lernkarten/puls-messen.webp"
+      src="/api/premium-lernkarte?datei=puls-messen.webp"
       alt="Pulsmessung am Handgelenk mit verschiedenen Pulsstellen"
       loading="lazy"
       width="1400"
@@ -2076,7 +2088,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
     class="zoomable-image"
-      src="/images/lernkarten/atemfrequenz-messen.webp"
+      src="/api/premium-lernkarte?datei=atemfrequenz-messen.webp"
       alt="Atemfrequenz messen durch Beobachtung der Brustkorbbewegung"
       loading="lazy"
       width="1400"
@@ -2121,7 +2133,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/sauerstoffsaettigung-messen.webp"
+      src="/api/premium-lernkarte?datei=sauerstoffsaettigung-messen.webp"
       alt="Sauerstoffsättigung messen mit Pulsoxymeter"
       loading="lazy"
       width="1400"
@@ -2166,7 +2178,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/bewusstseinskontrolle.webp"
+      src="/api/premium-lernkarte?datei=bewusstseinskontrolle.webp"
       alt="Bewusstseinskontrolle Lernkarte"
       loading="lazy"
       width="1400"
@@ -2209,7 +2221,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/exsikkose-erkennen.webp"
+      src="/api/premium-lernkarte?datei=exsikkose-erkennen.webp"
       alt="Exsikkose erkennen Lernkarte"
       loading="lazy"
       width="1400"
@@ -2269,7 +2281,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
           class="zoomable-image"
-          src="/images/lernkarten/schmerzskala-nrs.webp"
+          src="/api/premium-lernkarte?datei=schmerzskala-nrs.webp"
           alt="Schmerzskala NRS zur Einschätzung von Schmerzen"
           loading="lazy"
           width="1400"
@@ -2314,7 +2326,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/nichtmedikamentoese-schmerzmassnahmen.webp"
+      src="/api/premium-lernkarte?datei=nichtmedikamentoese-schmerzmassnahmen.webp"
       alt="Nichtmedikamentöse Schmerzmaßnahmen zur Unterstützung der Schmerztherapie"
       loading="lazy"
       width="1400"
@@ -2359,7 +2371,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/schmerzbeobachtung-demenz.webp"
+      src="/api/premium-lernkarte?datei=schmerzbeobachtung-demenz.webp"
       alt="Schmerzbeobachtung bei Demenz mit typischen Verhaltensanzeichen"
       loading="lazy"
       width="1400"
@@ -2421,7 +2433,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
         class="zoomable-image"
-          src="/images/lernkarten/reanimation.webp"
+          src="/api/premium-lernkarte?datei=reanimation.webp"
           alt="Reanimation mit Herzdruckmassage und AED"
           loading="lazy"
           width="1400"
@@ -2466,7 +2478,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/schlaganfall-erkennen.webp"
+      src="/api/premium-lernkarte?datei=schlaganfall-erkennen.webp"
       alt="Schlaganfall erkennen mit FAST-Regel und typischen Symptomen"
       loading="lazy"
       width="1400"
@@ -2511,7 +2523,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/hypoglykaemie-erkennen.webp"
+      src="/api/premium-lernkarte?datei=hypoglykaemie-erkennen.webp"
       alt="Hypoglykämie erkennen Lernkarte"
       loading="lazy"
       width="1400"
@@ -2554,7 +2566,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/hyperglykaemie-erkennen.webp"
+      src="/api/premium-lernkarte?datei=hyperglykaemie-erkennen.webp"
       alt="Hyperglykämie erkennen Lernkarte"
       loading="lazy"
       width="1400"
@@ -2597,7 +2609,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/stabile-seitenlage.webp"
+      src="/api/premium-lernkarte?datei=stabile-seitenlage.webp"
       alt="Stabile Seitenlage Lernkarte"
       loading="lazy"
       width="1400"
@@ -2640,7 +2652,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/herzinfarkt-erkennen.webp"
+      src="/api/premium-lernkarte?datei=herzinfarkt-erkennen.webp"
       alt="Herzinfarkt erkennen Lernkarte"
       loading="lazy"
       width="1400"
@@ -2701,7 +2713,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
           class="zoomable-image"
-          src="/images/lernkarten/thromboseprophylaxe.webp"
+          src="/api/premium-lernkarte?datei=thromboseprophylaxe.webp"
           alt="Thromboseprophylaxe mit Mobilisation, Beinübungen und Kompressionsmaßnahmen"
           loading="lazy"
           width="1400"
@@ -2749,7 +2761,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/pneumonieprophylaxe.webp"
+      src="/api/premium-lernkarte?datei=pneumonieprophylaxe.webp"
       alt="Pneumonieprophylaxe mit Atemübungen, Mobilisation und Positionierung"
       loading="lazy"
       width="1400"
@@ -2794,7 +2806,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/intertrigoprophylaxe.webp"
+      src="/api/premium-lernkarte?datei=intertrigoprophylaxe.webp"
       alt="Intertrigoprophylaxe Lernkarte"
       loading="lazy"
       width="1400"
@@ -2837,7 +2849,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/aspirationsprophylaxe.webp"
+      src="/api/premium-lernkarte?datei=aspirationsprophylaxe.webp"
       alt="Aspirationsprophylaxe zur Vermeidung von Verschlucken und Pneumonie"
       loading="lazy"
       width="1400"
@@ -2898,7 +2910,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/isolation-mrsa.webp"
+      src="/api/premium-lernkarte?datei=isolation-mrsa.webp"
       alt="Isolation und MRSA Lernkarte"
       loading="lazy"
       width="1400"
@@ -2941,7 +2953,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/schutzkleidung-anlegen.webp"
+      src="/api/premium-lernkarte?datei=schutzkleidung-anlegen.webp"
       alt="Schutzkleidung anlegen Lernkarte"
       loading="lazy"
       width="1400"
@@ -2984,7 +2996,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/sterile-arbeitsweise.webp"
+      src="/api/premium-lernkarte?datei=sterile-arbeitsweise.webp"
       alt="Sterile Arbeitsweise Lernkarte"
       loading="lazy"
       width="1400"
@@ -3038,7 +3050,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
           class="zoomable-image"
-          src="/images/lernkarten/fluessigkeitsbilanz.webp"
+          src="/api/premium-lernkarte?datei=fluessigkeitsbilanz.webp"
           alt="Flüssigkeitsbilanz Lernkarte"
           loading="lazy"
           width="1400"
@@ -3081,7 +3093,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/peg-sonde.webp"
+      src="/api/premium-lernkarte?datei=peg-sonde.webp"
       alt="PEG-Sonde Lernkarte"
       loading="lazy"
       width="1400"
@@ -3124,7 +3136,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/dysphagie-erkennen.webp"
+      src="/api/premium-lernkarte?datei=dysphagie-erkennen.webp"
       alt="Dysphagie erkennen Lernkarte"
       loading="lazy"
       width="1400"
@@ -3167,7 +3179,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/mangelernaehrung-erkennen.webp"
+      src="/api/premium-lernkarte?datei=mangelernaehrung-erkennen.webp"
       alt="Mangelernährung erkennen Lernkarte"
       loading="lazy"
       width="1400"
@@ -3210,7 +3222,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/kostformen.webp"
+      src="/api/premium-lernkarte?datei=kostformen.webp"
       alt="Kostformen Lernkarte"
       loading="lazy"
       width="1400"
@@ -3271,7 +3283,7 @@ if (!userError && user) {
       <div class="learning-card-image">
         <img
           class="zoomable-image"
-          src="/images/lernkarten/who-stufenschema.webp"
+          src="/api/premium-lernkarte?datei=who-stufenschema.webp"
           alt="WHO-Stufenschema zur Schmerztherapie in der Palliative Care"
           loading="lazy"
           width="1400"
@@ -3316,7 +3328,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/dyspnoe-palliativpflege.webp"
+      src="/api/premium-lernkarte?datei=dyspnoe-palliativpflege.webp"
       alt="Dyspnoe in der Palliativpflege mit Ursachen, Symptomen und pflegerischen Maßnahmen"
       loading="lazy"
       width="1400"
@@ -3364,7 +3376,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/rasselatmung-palliativpflege.webp"
+      src="/api/premium-lernkarte?datei=rasselatmung-palliativpflege.webp"
       alt="Rasselatmung in der Palliativpflege mit Ursachen, Symptomen und pflegerischen Maßnahmen"
       loading="lazy"
       width="1400"
@@ -3412,7 +3424,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/angst-und-unruhe-palliativpflege.webp"
+      src="/api/premium-lernkarte?datei=angst-und-unruhe-palliativpflege.webp"
       alt="Angst und Unruhe in der Palliativpflege mit Ursachen, Symptomen und pflegerischen Maßnahmen"
       loading="lazy"
       width="1400"
@@ -3459,7 +3471,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/uebelkeit-und-erbrechen-palliativpflege.webp"
+      src="/api/premium-lernkarte?datei=uebelkeit-und-erbrechen-palliativpflege.webp"
       alt="Übelkeit und Erbrechen in der Palliativpflege mit Ursachen, Symptomen und pflegerischen Maßnahmen"
       loading="lazy"
       width="1400"
@@ -3507,7 +3519,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/terminale-symptome-erkennen.webp"
+      src="/api/premium-lernkarte?datei=terminale-symptome-erkennen.webp"
       alt="Terminale Symptome erkennen mit Anzeichen der Sterbephase und pflegerischen Maßnahmen"
       loading="lazy"
       width="1400"
@@ -3555,7 +3567,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/kuenstliche-ernaehrung-in-der-palliativpflege.webp"
+      src="/api/premium-lernkarte?datei=kuenstliche-ernaehrung-in-der-palliativpflege.webp"
       alt="Künstliche Ernährung in der Palliativpflege mit Formen, Zielen, Belastungen und pflegerischen Aufgaben"
       loading="lazy"
       width="1400"
@@ -3603,7 +3615,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/fluessigkeitsgabe-in-der-palliativpflege.webp"
+      src="/api/premium-lernkarte?datei=fluessigkeitsgabe-in-der-palliativpflege.webp"
       alt="Flüssigkeitsgabe in der Palliativpflege mit Vorteilen, Risiken und pflegerischen Maßnahmen"
       loading="lazy"
       width="1400"
@@ -3650,7 +3662,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/mundpflege-in-der-palliativpflege.webp"
+      src="/api/premium-lernkarte?datei=mundpflege-in-der-palliativpflege.webp"
       alt="Mundpflege in der Palliativpflege mit Beschwerden, Ursachen und pflegerischen Maßnahmen"
       loading="lazy"
       width="1400"
@@ -3697,7 +3709,7 @@ if (!userError && user) {
   <div class="learning-card-image">
     <img
       class="zoomable-image"
-      src="/images/lernkarten/ethische-fragestellungen-in-der-palliativpflege.webp"
+      src="/api/premium-lernkarte?datei=ethische-fragestellungen-in-der-palliativpflege.webp"
       alt="Ethische Fragestellungen in der Palliativpflege mit Selbstbestimmung, Patientenwillen und Therapiebegrenzung"
       loading="lazy"
       width="1400"
@@ -3743,13 +3755,7 @@ if (!userError && user) {
   </div>
 </section>
 
-<div class="image-lightbox" id="image-lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightbox-close" type="button">
-    ×
-  </button>
 
-  <img id="lightbox-image" src="" alt="" />
-</div>
 </>
 
 ) : (
@@ -3760,32 +3766,75 @@ if (!userError && user) {
     buttonHref="/premium"
   />
 )}
+<div class="image-lightbox" id="image-lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Lernkarte schliessen">
+    ×
+  </button>
+
+  <img
+    id="lightbox-image"
+    src=""
+    alt=""
+    title="Zum Vergrößern oder Verkleinern anklicken"
+  />
+</div>
   </main>
 </BaseLayout>
 
 <script>
-
- const lightbox = document.getElementById('image-lightbox');
+const lightbox = document.getElementById('image-lightbox');
 const lightboxImage = document.getElementById('lightbox-image');
 const closeButton = document.getElementById('lightbox-close');
 const zoomableImages = document.querySelectorAll('.zoomable-image');
 
-if (lightbox && lightboxImage instanceof HTMLImageElement && closeButton) {
+if (
+  lightbox &&
+  lightboxImage instanceof HTMLImageElement &&
+  closeButton
+) {
+  let previousOverflow = '';
+  let previousFocus: HTMLElement | null = null;
 
   zoomableImages.forEach((image) => {
+    if (!(image instanceof HTMLImageElement)) return;
+
     image.addEventListener('click', () => {
-      lightboxImage.src = image.src;
+      previousOverflow = document.body.style.overflow;
+      previousFocus = document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+      lightboxImage.src = image.currentSrc || image.src;
       lightboxImage.alt = image.alt;
+
+      lightbox.classList.remove('is-zoomed');
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
+      lightbox.scrollTop = 0;
+      lightbox.scrollLeft = 0;
+
+      document.body.style.overflow = 'hidden';
+      closeButton.focus();
     });
   });
 
+  lightboxImage.addEventListener('click', () => {
+    lightbox.classList.toggle('is-zoomed');
+    lightbox.scrollTop = 0;
+    lightbox.scrollLeft = 0;
+  });
+
   function closeLightbox() {
-    lightbox.classList.remove('is-open');
+    if (!lightbox.classList.contains('is-open')) return;
+
+    lightbox.classList.remove('is-open', 'is-zoomed');
     lightbox.setAttribute('aria-hidden', 'true');
-    lightboxImage.src = '';
+
+    lightboxImage.removeAttribute('src');
     lightboxImage.alt = '';
+
+    document.body.style.overflow = previousOverflow;
+    previousFocus?.focus();
   }
 
   closeButton.addEventListener('click', closeLightbox);
@@ -3801,8 +3850,7 @@ if (lightbox && lightboxImage instanceof HTMLImageElement && closeButton) {
       closeLightbox();
     }
   });
-  }
-
+}
 </script>
 <style>
   .page {
@@ -3980,9 +4028,28 @@ if (lightbox && lightboxImage instanceof HTMLImageElement && closeButton) {
 
 .image-lightbox.is-open {
   display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.image-lightbox.is-open.is-zoomed {
+  display: block;
+  padding: 4.5rem 1rem 2rem;
+  text-align: center;
+}
+
+.image-lightbox.is-zoomed img {
+  display: block;
+  width: min(1200px, 100%);
+  max-width: none;
+  max-height: none;
+  height: auto;
+  margin: 0 auto;
+  cursor: zoom-out;
 }
 
 .image-lightbox img {
+  cursor: zoom-in;
   max-width: 96vw;
   max-height: 92vh;
   width: auto;
@@ -3993,6 +4060,7 @@ if (lightbox && lightboxImage instanceof HTMLImageElement && closeButton) {
 
 .lightbox-close {
   position: fixed;
+  z-index: 10001;
   top: 1rem;
   right: 1rem;
   width: 44px;

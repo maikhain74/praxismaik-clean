@@ -1,4 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
 
 const baseSchema = z.object({
   title: z.string(),
@@ -10,6 +12,7 @@ const baseSchema = z.object({
 });
 
 const lernskripte = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/lernskripte' }),
   schema: baseSchema.extend({
     topic: z.string().optional(),
     premium: z.boolean().default(true),
@@ -17,10 +20,12 @@ const lernskripte = defineCollection({
 });
 
 const themen = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/themen' }),
   schema: baseSchema,
 });
 
 const pruefung = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/pruefung' }),
   schema: baseSchema.extend({
     topic: z.string().optional(),
     premium: z.boolean().default(true),
@@ -28,12 +33,14 @@ const pruefung = defineCollection({
 });
 
 const ebooks = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/ebooks' }),
   schema: baseSchema.extend({
     premium: z.boolean().default(true),
   }),
 });
 
 const examQuiz = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/examQuiz' }),
   schema: z.object({
     question: z.string(),
     answers: z.array(z.string()).min(2),
@@ -46,10 +53,12 @@ const examQuiz = defineCollection({
 });
 
 const faelle = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/faelle' }),
   schema: baseSchema,
 });
 
 const quiz = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/quiz' }),
   schema: z.object({
     question: z.string(),
     answer: z.string(),
@@ -60,10 +69,12 @@ const quiz = defineCollection({
 });
 
 const vorlagen = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/vorlagen' }),
   schema: baseSchema,
 });
 
 const lernpfade = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/lernpfade' }),
   schema: baseSchema.extend({
     bereich: z.string().optional(),
     premium: z.boolean().default(false),
@@ -71,6 +82,7 @@ const lernpfade = defineCollection({
 });
 
 const anleitungsaufgaben = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/anleitungsaufgaben' }),
   schema: z.object({
     title: z.string(),
     beschreibung: z.string(),

@@ -1,8 +1,11 @@
 ---
 export const prerender = false;
 
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.append("Vary", "Cookie");
+
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection } from "../lib/content-kompatibilitaet";
 import PremiumGate from "../components/PremiumGate.astro";
 import { createSupabaseServerClient } from "../lib/supabase-server";
 
@@ -119,7 +122,7 @@ const hasEnoughForExam = availableModes.length > 0;
           Für den Examensmodus brauchst du mindestens 20 Fragen.
         </p>
 
-        {!devUnlock && premiumQuestionCount > 0 && (
+        {!devUnlock && !hasPremiumAzubi && premiumQuestionCount > 0 && (
           <PremiumGate
             title="Mehr Examensfragen mit Premium"
             text={`Du hast aktuell ${freeQuestionCount} kostenlose Frage${freeQuestionCount === 1 ? "" : "n"} sichtbar. Mit Premium werden weitere Fragen freigeschaltet.`}

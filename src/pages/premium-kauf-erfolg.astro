@@ -1,0 +1,509 @@
+---
+export const prerender = false;
+
+import Stripe from "stripe";
+import { createClient } from "@supabase/supabase-js";
+import "../styles/global.css";
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "private, no-store"
+);
+
+Astro.response.headers.set(
+  "Referrer-Policy",
+  "no-referrer"
+);
+
+Astro.response.headers.set(
+  "X-Robots-Tag",
+  "noindex, nofollow"
+);
+
+const sessionId =
+  Astro.url.searchParams.get("session_id");
+
+let paymentVerified = false;
+let paymentPending = false;
+let emailSent = false;
+let activated = false;
+
+if (
+  sessionId &&
+  /^cs_live_[a-zA-Z0-9]+$/.test(sessionId)
+) {
+  try {
+    const stripe = new Stripe(
+      import.meta.env.STRIPE_SECRET_KEY,
+      {
+        apiVersion: "2024-06-20",
+      }
+    );
+
+    const session =
+      await stripe.checkout.sessions.retrieve(
+        sessionId,
+        {
+          expand: ["line_items"],
+        }
+      );
+
+    const lineItems = session.line_items;
+
+    const correctProduct =
+      session.livemode === true &&
+      session.mode === "payment" &&
+      session.metadata?.checkout_flow ===
+        "premium_guest_v1" &&
+      session.metadata?.premium_type === "azubi" &&
+      session.metadata?.withdrawal_consent === "true" &&
+      session.metadata?.withdrawal_consent_version ===
+        "premium-azubi-v1" &&
+      session.amount_total === 3900 &&
+      session.currency === "eur" &&
+      Boolean(lineItems) &&
+      lineItems?.has_more === false &&
+      lineItems?.data.length === 1 &&
+      lineItems?.data[0]?.quantity === 1 &&
+      lineItems?.data[0]?.price?.id ===
+        import.meta.env.STRIPE_PRICE_ID;
+
+    paymentVerified =
+      correctProduct &&
+      session.status === "complete" &&
+      session.payment_status === "paid";
+
+    paymentPending =
+      correctProduct &&
+      session.status === "complete" &&
+      session.payment_status === "unpaid";
+
+    if (paymentVerified) {
+      const supabase = createClient(
+        import.meta.env.PUBLIC_SUPABASE_URL,
+        import.meta.env.SUPABASE_SERVICE_ROLE_KEY
+      );
+
+      const { data: order, error } = await supabase
+        .from("premium_orders")
+        .select(
+          "payment_status, email_sent_at, delivery_status, activated_at"
+        )
+        .eq("stripe_session_id", session.id)
+        .maybeSingle();
+
+      if (error) {
+        console.error(
+          "Premium-Bestellstatus konnte nicht geladen werden."
+        );
+      }
+
+      if (order) {
+        if (order.payment_status !== "paid") {
+          paymentVerified = false;
+        } else {
+          emailSent =
+            order.delivery_status === "sent" &&
+            Boolean(order.email_sent_at);
+
+          activated = Boolean(order.activated_at);
+        }
+      }
+    }
+
+  } catch {
+    paymentVerified = false;
+    paymentPending = false;
+
+    console.error(
+      "Premium-Zahlungsbestätigung konnte nicht geprüft werden."
+    );
+  }
+}
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+    <title>
+      Deine Premium-Bestellung | PraxisMaik
+    </title>
+  </head>
+
+  <body>
+    <main class="purchase-wrapper">
+      <div class="purchase-card">
+
+        <div class="purchase-brand">
+          <img
+            src="/favicon.svg"
+            alt=""
+            width="48"
+            height="48"
+          />
+
+          <span>PraxisMaik</span>
+        </div>
+
+        {paymentVerified ? (
+          <>
+            <span class="purchase-badge confirmed">
+              Zahlung bestätigt
+            </span>
+
+            <h1>Vielen Dank für deinen Kauf!</h1>
+
+            <p class="purchase-lead">
+              Deine Zahlung für PraxisMaik Premium
+              wurde erfolgreich bestätigt.
+            </p>
+
+            <div class="order-summary">
+              <span>PraxisMaik Premium für Pflegeazubis</span>
+
+              <strong class="purchase-price">
+                39,00 €
+              </strong>
+
+              <span class="purchase-detail">
+                Einmalig bezahlt. Kein Abonnement.
+              </span>
+            </div>
+
+            {activated ? (
+              <div class="next-step">
+                <h2>Dein Zugang ist bereits aktiviert</h2>
+
+                <p>
+                  Melde dich mit deinem PraxisMaik-Konto an,
+                  um deine Premium-Inhalte zu nutzen.
+                </p>
+
+                <a class="purchase-button" href="/login">
+                  Jetzt anmelden
+                </a>
+              </div>
+            ) : (
+              <>
+                <div class="next-step">
+                  <h2>So geht es jetzt weiter</h2>
+
+                  {emailSent ? (
+                    <p>
+                      Deine persönliche Zugangsmail wurde
+                      zum Versand angenommen.
+                      Bitte prüfe dein E-Mail-Postfach.
+                    </p>
+                  ) : (
+                    <p>
+                      Deine persönliche Zugangsmail wird
+                      vorbereitet. Die Verarbeitung kann
+                      einige Minuten dauern.
+                    </p>
+                  )}
+
+                  <ol class="purchase-steps">
+                    <li>
+                      Öffne deine persönliche Zugangsmail.
+                    </li>
+
+                    <li>
+                      Klicke auf den Aktivierungslink.
+                    </li>
+
+                    <li>
+                      Erstelle dein kostenloses Konto
+                      oder melde dich mit deinem
+                      bestehenden Konto an.
+                    </li>
+
+                    <li>
+                      Aktiviere deinen Premium-Zugang
+                      und beginne mit dem Lernen.
+                    </li>
+                  </ol>
+
+                  <p>
+                    Verwende dieselbe E-Mail-Adresse,
+                    die du beim Kauf angegeben hast.
+                  </p>
+
+                  <button
+                    class="purchase-button"
+                    type="button"
+                    onclick="window.location.reload()"
+                  >
+                    Versandstatus aktualisieren
+                  </button>
+                </div>
+
+                <div class="mail-notice">
+                  <strong>Keine E-Mail erhalten?</strong>
+
+                  <p>
+                    Prüfe bitte auch deinen Spam- oder
+                    Junk-Ordner. Sollte nach 15 Minuten
+                    keine Nachricht angekommen sein,
+                    kontaktiere uns.
+                  </p>
+                </div>
+              </>
+            )}
+          </>
+        ) : paymentPending ? (
+          <>
+            <span class="purchase-badge pending">
+              Zahlung ausstehend
+            </span>
+
+            <h1>Deine Zahlung wird verarbeitet</h1>
+
+            <p>
+              Stripe hat den Zahlungseingang noch nicht
+              endgültig bestätigt. Sobald deine Zahlung
+              bestätigt wurde, wird deine persönliche
+              Zugangsmail vorbereitet.
+            </p>
+
+            <button
+              class="purchase-button"
+              type="button"
+              onclick="window.location.reload()"
+            >
+              Zahlungsstatus aktualisieren
+            </button>
+          </>
+        ) : (
+          <>
+            <span class="purchase-badge pending">
+              Bestätigung ausstehend
+            </span>
+
+            <h1>Zahlung noch nicht überprüfbar</h1>
+
+            <p>
+              Deine Zahlung konnte auf dieser Seite
+              momentan nicht eindeutig bestätigt werden.
+              Das bedeutet nicht automatisch, dass deine
+              Zahlung fehlgeschlagen ist.
+            </p>
+
+            <p>
+              Prüfe deine Zahlungsbestätigung und
+              kontaktiere uns bei Unklarheiten.
+            </p>
+
+            <button
+              class="purchase-button"
+              type="button"
+              onclick="window.location.reload()"
+            >
+              Erneut prüfen
+            </button>
+          </>
+        )}
+
+        <div class="payment-notice">
+          <strong>Bitte nicht erneut bezahlen.</strong>
+
+          <p>
+            Bei Fragen zu deiner Bestellung helfen
+            wir dir gerne weiter.
+          </p>
+        </div>
+
+        <div class="purchase-help">
+          <p>
+            Kontakt:
+            <a href="mailto:kontakt@praxismaik.de">
+              kontakt@praxismaik.de
+            </a>
+          </p>
+
+          <a class="home-link" href="/">
+            Zur PraxisMaik-Startseite
+          </a>
+        </div>
+
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    background: #f7efe5;
+  }
+
+  .purchase-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 16px 60px;
+  }
+
+  .purchase-card {
+    background: #ffffff;
+    border: 1px solid #eadccd;
+    border-radius: 22px;
+    padding: clamp(22px, 5vw, 40px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .purchase-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 28px;
+  }
+
+  .purchase-brand img {
+    display: block;
+    object-fit: contain;
+  }
+
+  .purchase-badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .confirmed {
+    background: #f0fdf4;
+    color: #166534;
+  }
+
+  .pending {
+    background: #fff8ef;
+    color: #92400e;
+  }
+
+  .purchase-card h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .purchase-card h2 {
+    font-size: 1.3rem;
+    margin: 0 0 14px;
+    padding: 0;
+    border: none;
+  }
+
+  .purchase-lead {
+    color: #4b5563;
+  }
+
+  .order-summary {
+    display: grid;
+    gap: 8px;
+    background: #fff8ef;
+    border: 1px solid #f0d5b5;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 24px 0;
+  }
+
+  .purchase-price {
+    font-size: 1.8rem;
+    color: #9a4b0d;
+  }
+
+  .purchase-detail {
+    font-size: 0.9rem;
+    color: #4b5563;
+  }
+
+  .next-step {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 24px 0;
+  }
+
+  .purchase-steps {
+    padding-left: 22px;
+    margin: 20px 0;
+  }
+
+  .purchase-steps li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .purchase-button {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    background: #b45309;
+    color: #ffffff;
+    border: 1px solid #b45309;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  a.purchase-button:link,
+  a.purchase-button:visited {
+    color: #ffffff;
+  }
+
+  .purchase-button:hover {
+    background: #92400e;
+  }
+
+  .mail-notice,
+  .payment-notice {
+    background: #fff8ef;
+    border: 1px solid #f0d5b5;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 20px;
+  }
+
+  .mail-notice p,
+  .payment-notice p {
+    margin: 6px 0 0;
+  }
+
+  .purchase-help {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 28px;
+    padding-top: 20px;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .purchase-help a {
+    color: #9a4b0d;
+    text-decoration: underline;
+  }
+
+  .home-link {
+    display: inline-block;
+    margin-top: 8px;
+  }
+</style>

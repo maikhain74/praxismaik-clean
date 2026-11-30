@@ -1,6 +1,25 @@
 export const prerender = false;
 
 import Stripe from "stripe";
+
+import {
+  verifyPremiumPayment,
+} from "../../lib/premium-zahlungspruefung";
+
+
+import {
+  processPremiumPaymentChange,
+  synchronizePremiumPayment,
+} from "../../lib/premium-zahlungsaenderungen";
+
+
+import {
+  processPremiumGuestPurchase,
+} from "../../lib/premium-bestellungen";
+
+import {
+  sendPremiumActivation,
+} from "../../lib/premium-versand";
 import { createClient } from "@supabase/supabase-js";
 import { sendMasterkitDownload } from "../../lib/masterkit-versand";
 import {
@@ -181,37 +200,25 @@ function verifyStripeEvent(
   const liveSecret =
     import.meta.env.STRIPE_WEBHOOK_SECRET;
 
-  const testSecret =
-    import.meta.env.STRIPE_WEBHOOK_SECRET_TEST;
-
-  if (liveSecret) {
-    try {
-      return stripe.webhooks.constructEvent(
-        body,
-        signature,
-        liveSecret
-      );
-    } catch {
-      // Kein gültiges Live-Ereignis.
-      // Anschließend wird das Sandbox-Geheimnis geprüft.
-    }
+  if (!liveSecret) {
+    throw new Error(
+      "Stripe-Live-Signaturgeheimnis fehlt."
+    );
   }
 
-  if (testSecret) {
-    try {
-      return stripe.webhooks.constructEvent(
-        body,
-        signature,
-        testSecret
-      );
-    } catch {
-      // Auch die Sandbox-Signatur ist ungültig.
-    }
-  }
-
-  throw new Error(
-    "Stripe-Signatur konnte nicht verifiziert werden."
+  const event = stripe.webhooks.constructEvent(
+    body,
+    signature,
+    liveSecret
   );
+
+  if (event.livemode !== true) {
+    throw new Error(
+      "Testereignisse sind nicht zugelassen."
+    );
+  }
+
+  return event;
 }
 
 export async function POST({
@@ -284,6 +291,131 @@ export async function POST({
    * Für PraxisMaik interessiert uns hier nur
    * ein erfolgreich abgeschlossener Checkout.
    */
+  /*
+   * Nachtraegliche Zahlungsaenderungen fuer
+   * Premium-Gastbestellungen verarbeiten.
+   */
+
+  if (
+    event.type === "charge.refunded" ||
+    event.type === "refund.created" ||
+    event.type === "refund.updated" ||
+    event.type === "refund.failed" ||
+    event.type === "charge.dispute.created" ||
+    event.type === "charge.dispute.updated" ||
+    event.type === "charge.dispute.closed"
+  ) {
+    try {
+
+      await processPremiumPaymentChange(event);
+
+      if (
+        event.type === "charge.dispute.closed" ||
+        event.type === "charge.dispute.updated"
+      ) {
+        const dispute = event.data.object as Stripe.Dispute;
+
+        if (
+          dispute.status === "won" ||
+          dispute.status === "warning_closed"
+        ) {
+          let paymentIntentId =
+            typeof dispute.payment_intent === "string"
+              ? dispute.payment_intent
+              : dispute.payment_intent?.id ?? null;
+
+          if (!paymentIntentId) {
+            const chargeId =
+              typeof dispute.charge === "string"
+                ? dispute.charge
+                : dispute.charge?.id;
+
+            if (chargeId) {
+              const charge =
+                await stripe.charges.retrieve(chargeId);
+
+              paymentIntentId =
+                typeof charge.payment_intent === "string"
+                  ? charge.payment_intent
+                  : charge.payment_intent?.id ?? null;
+            }
+          }
+
+          if (!paymentIntentId) {
+            throw new Error(
+              "Stripe-Zahlungsreferenz fehlt."
+            );
+          }
+
+          const {
+            data: recoveredOrder,
+            error: recoveredOrderError,
+          } = await supabase
+            .from("premium_orders")
+            .select("*")
+            .eq("stripe_payment_intent_id", paymentIntentId)
+            .maybeSingle();
+
+          if (recoveredOrderError) {
+            throw new Error(
+              "Premium-Bestellung konnte nicht geladen werden."
+            );
+          }
+
+          if (
+            recoveredOrder &&
+            recoveredOrder.payment_status === "paid" &&
+            recoveredOrder.payment_review_required === false &&
+            recoveredOrder.refunded_amount === 0 &&
+            recoveredOrder.premium_type === "azubi" &&
+            !recoveredOrder.activated_at &&
+            !recoveredOrder.activation_token_used_at &&
+            !recoveredOrder.email_sent_at &&
+            (
+              recoveredOrder.delivery_status === "pending" ||
+              recoveredOrder.delivery_status === "failed"
+            )
+          ) {
+            await verifyPremiumPayment(recoveredOrder);
+
+            await sendPremiumActivation(
+              recoveredOrder.stripe_session_id
+            );
+
+            console.log(
+              "Premium-Versand nach gewonnenem Streitfall fortgesetzt:",
+              {
+                orderId: recoveredOrder.id,
+                eventId: event.id,
+              }
+            );
+          }
+        }
+      }
+
+      return new Response("OK", {
+        status: 200,
+      });
+
+    } catch {
+
+      console.error(
+        "Premium-Zahlungsaenderung fehlgeschlagen:",
+        {
+          eventId: event.id,
+          eventType: event.type,
+        }
+      );
+
+      return new Response(
+        "Zahlungsaenderung konnte nicht verarbeitet werden.",
+        {
+          status: 500,
+        }
+      );
+    }
+  }
+
   if (
     event.type !== "checkout.session.completed" &&
     event.type !== "checkout.session.async_payment_succeeded"
@@ -310,6 +442,96 @@ export async function POST({
   /*
    * Masterkit-Käufe getrennt von Premium verarbeiten.
    */
+  /*
+   * Neuer Premium-Gastcheckout.
+   * Verarbeitung getrennt von bestehenden Kaufprozessen.
+   */
+
+  if (
+    session.metadata?.checkout_flow ===
+    "premium_guest_v1"
+  ) {
+    try {
+      const order =
+        await processPremiumGuestPurchase(session);
+
+      if (!order) {
+        throw new Error(
+          "Premium-Gastbestellung konnte nicht verarbeitet werden."
+        );
+      }
+
+      await synchronizePremiumPayment(
+        order.stripe_payment_intent_id,
+        event.id
+      );
+
+      const {
+        data: currentOrder,
+        error: currentOrderError,
+      } = await supabase
+        .from("premium_orders")
+        .select("*")
+        .eq("stripe_session_id", session.id)
+        .single();
+
+      if (currentOrderError || !currentOrder) {
+        throw new Error(
+          "Aktueller Premium-Bestellstatus konnte nicht geladen werden."
+        );
+      }
+
+      if (
+        currentOrder.payment_status !== "paid" ||
+        currentOrder.payment_review_required
+      ) {
+        console.log(
+          "Premium-Bestellung wartet auf manuelle Zahlungspruefung:",
+          {
+            sessionId: session.id,
+            paymentStatus: currentOrder.payment_status,
+          }
+        );
+
+        return new Response("OK", { status: 200 });
+      }
+
+      await verifyPremiumPayment(currentOrder);
+
+      await sendPremiumActivation(session.id);
+
+      console.log(
+        "Premium-Gastbestellung verarbeitet:",
+        {
+          sessionId: session.id,
+        }
+      );
+
+      return new Response("OK", {
+        status: 200,
+      });
+
+    } catch {
+      console.error(
+        "Premium-Gastbestellung fehlgeschlagen:",
+        {
+          sessionId: session.id,
+        }
+      );
+
+      return new Response(
+        "Premium-Gastbestellung konnte nicht vollständig verarbeitet werden.",
+        {
+          status: 500,
+        }
+      );
+    }
+  }
+
+  /*
+   * Bestehende Masterkit-Kaufverarbeitung.
+   */
+
   const masterkitResponse =
     await processMasterkitPurchase(session);
 
@@ -368,6 +590,7 @@ export async function POST({
   if (premiumType === "azubi") {
     const updateData = {
       premium_azubi: true,
+      premium_azubi_legacy: true,
 
       stripe_customer_id:
         String(session.customer ?? ""),

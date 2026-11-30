@@ -7,6 +7,20 @@ import Footer from "../components/Footer.astro";
 const { title, description } = Astro.props;
 
 const pathname = Astro.url.pathname;
+
+const sensitivePaths = [
+  "/premium-aktivieren",
+  "/passwort-neu",
+  "/login",
+  "/register",
+  "/passwort-vergessen",
+];
+
+const normalizedPath =
+  pathname.replace(/\/+$/, "") || "/";
+
+const disableAnalytics =
+  sensitivePaths.includes(normalizedPath);
 const canonicalUrl = new URL(pathname, "https://www.praxismaik.de");
 
 const navItems = [
@@ -70,7 +84,9 @@ const navItems = [
       content="https://www.praxismaik.de/og-image.jpg"
     />
 
-    <!-- Google Analytics -->
+    {!disableAnalytics && (
+      <>
+<!-- Google Analytics -->
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-56E225FCSC"
@@ -116,6 +132,8 @@ const navItems = [
     });
   });
 </script>
+      </>
+    )}
 
     <!-- Structured Data -->
     <script type="application/ld+json" is:inline>

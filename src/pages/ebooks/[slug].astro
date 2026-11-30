@@ -2,7 +2,7 @@
 export const prerender = false;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection } from "../../lib/content-kompatibilitaet";
 import PremiumGate from "../../components/PremiumGate.astro";
 import { createSupabaseServerClient } from "../../lib/supabase-server";
 

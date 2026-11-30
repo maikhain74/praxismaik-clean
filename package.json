@@ -10,16 +10,20 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "astro": "^5.17.3",
+    "astro": "7.4.13",
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@astrojs/node": "^9.5.5",
-    "@astrojs/sitemap": "^3.7.0",
-    "@astrojs/vercel": "^9.0.5",
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.105.4",
     "marked": "^18.0.7",
     "stripe": "^22.0.1"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    }
   }
 }

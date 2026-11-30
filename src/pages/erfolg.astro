@@ -45,6 +45,22 @@ if (!sessionId) {
       expand: ["line_items"],
     });
 
+    /*
+     * Gastcheckout-Bestellungen ausschließlich über
+     * die neue Kaufbestätigungsseite verarbeiten.
+     */
+
+    if (
+      session.metadata?.checkout_flow ===
+      "premium_guest_v1"
+    ) {
+      return Astro.redirect(
+        "/premium-kauf-erfolg?session_id=" +
+          encodeURIComponent(session.id),
+        303
+      );
+    }
+
     const purchasedPriceId = session.line_items?.data[0]?.price?.id;
     const premiumType = session.metadata?.premium_type;
     const userId = session.metadata?.user_id;
@@ -112,6 +128,7 @@ if (!sessionId) {
           .from("profiles")
           .update({
             premium_azubi: true,
+            premium_azubi_legacy: true,
             stripe_customer_id: String(session.customer ?? ""),
             stripe_checkout_session_id: session.id,
           })

@@ -1,0 +1,588 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { createSupabaseServerClient } from "../lib/supabase-server";
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "private, no-store"
+);
+
+Astro.response.headers.set(
+  "Referrer-Policy",
+  "no-referrer"
+);
+
+Astro.response.headers.set(
+  "X-Robots-Tag",
+  "noindex, nofollow"
+);
+
+const cookieName = "praxismaik_premium_activation";
+if (Astro.url.searchParams.has("token")) {
+  return Astro.redirect("/premium-aktivieren", 303);
+}
+
+const storedToken = Astro.cookies.get(cookieName)?.value;
+
+const hasToken =
+  typeof storedToken === "string" &&
+  /^[a-f0-9]{64}$/.test(storedToken);
+
+const supabase = createSupabaseServerClient(Astro.cookies);
+
+const {
+  data: { user },
+} = await supabase.auth.getUser();
+
+const isLoggedIn = Boolean(user);
+const redirectPath = encodeURIComponent("/premium-aktivieren");
+---
+
+<BaseLayout
+  title="Premium-Zugang aktivieren | PraxisMaik"
+  description="Aktiviere deinen persönlichen PraxisMaik Premium-Zugang."
+>
+  <section class="activation-wrapper">
+    <div class="activation-card">
+
+      <span class="activation-label">
+        PraxisMaik Premium
+      </span>
+
+      <h1>Dein persönlicher Premium-Zugang</h1>
+
+      <div
+        id="token-preparation"
+        class="activation-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <h2>Dein Aktivierungslink</h2>
+
+        <p id="token-preparation-status">
+          Dein Aktivierungslink wird geprüft.
+        </p>
+
+        <button
+          id="prepare-activation-token"
+          class="activation-button"
+          type="button"
+          hidden
+        >
+          Aktivierung vorbereiten
+        </button>
+      </div>
+
+
+      {!hasToken ? (
+        <div id="activation-link-required" class="activation-notice">
+          <h2>Aktivierungslink benötigt</h2>
+
+          <p>
+            Bitte öffne den persönlichen Aktivierungslink
+            aus deiner Kaufbestätigung.
+          </p>
+
+          <p>
+            Falls du deinen Zugang bereits aktiviert hast,
+            kannst du dich direkt anmelden.
+          </p>
+
+          <a class="activation-button" href="/login">
+            Jetzt anmelden
+          </a>
+        </div>
+      ) : (
+        <>
+          <p class="activation-intro">
+            Vielen Dank für deinen Einkauf!
+            Verknüpfe deinen bezahlten Premium-Zugang
+            jetzt mit deinem persönlichen PraxisMaik-Konto.
+          </p>
+
+          <div class="purchase-notice">
+            <strong>Keine weitere Zahlung erforderlich.</strong>
+            <p>
+              Die Aktivierung deines gekauften Zugangs
+              ist kostenlos.
+            </p>
+          </div>
+
+          {isLoggedIn ? (
+            <div class="activation-notice">
+              <h2>Premium freischalten</h2>
+
+              <p>Du bist aktuell angemeldet als:</p>
+
+              <p class="account-email">
+                {user?.email}
+              </p>
+
+              <p>
+                Bitte verwende dieselbe E-Mail-Adresse,
+                die du beim Kauf angegeben hast.
+              </p>
+
+              <button
+                id="activate-premium"
+                class="activation-button"
+                type="button"
+              >
+                Premium jetzt aktivieren
+              </button>
+
+              <a
+                class="activation-secondary"
+                href={"/login?redirect=" + redirectPath}
+              >
+                Mit einem anderen Konto anmelden
+              </a>
+
+              <p
+                id="activation-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+
+              <div id="activation-success" hidden>
+                <a
+                  class="activation-button"
+                  href="/lernskripte/"
+                >
+                  Jetzt mit Premium lernen
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div class="activation-options">
+              <div class="activation-option">
+                <h2>Du bist neu bei PraxisMaik?</h2>
+
+                <p>
+                  Erstelle dein kostenloses Benutzerkonto
+                  mit deiner Kauf-E-Mail-Adresse.
+                  Bestätige anschließend deine E-Mail-Adresse.
+                </p>
+
+                <a
+                  class="activation-button"
+                  href={"/register?redirect=" + redirectPath}
+                >
+                  Kostenloses Konto erstellen
+                </a>
+              </div>
+
+              <div class="activation-option">
+                <h2>Du hast bereits ein Konto?</h2>
+
+                <p>
+                  Melde dich mit deinem bestehenden Konto an,
+                  um deinen Premium-Zugang zu aktivieren.
+                </p>
+
+                <a
+                  class="activation-secondary"
+                  href={"/login?redirect=" + redirectPath}
+                >
+                  Mit bestehendem Konto anmelden
+                </a>
+              </div>
+            </div>
+          )}
+
+          <p class="activation-device-note">
+            Wenn du deine E-Mail-Adresse auf einem anderen
+            Gerät bestätigst, öffne dort anschließend erneut
+            deinen persönlichen Aktivierungslink.
+          </p>
+        </>
+      )}
+
+      <div class="activation-help">
+        <strong>Du benötigst Unterstützung?</strong>
+
+        <p>
+          Schreibe uns an
+          <a href="mailto:kontakt@praxismaik.de">
+            kontakt@praxismaik.de
+          </a>.
+          Bitte sende uns niemals dein Passwort
+          oder deinen persönlichen Aktivierungstoken.
+        </p>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    createSupabaseBrowserClient,
+  } from "../lib/supabase-browser";
+
+  const preparation = document.getElementById(
+    "token-preparation"
+  );
+
+  const preparationStatus = document.getElementById(
+    "token-preparation-status"
+  );
+
+  const preparationButton =
+    document.querySelector<HTMLButtonElement>(
+      "#prepare-activation-token"
+    );
+
+  const missingLink = document.getElementById(
+    "activation-link-required"
+  );
+
+  const fragment = new URLSearchParams(
+    window.location.hash.slice(1)
+  );
+
+  let incomingToken = fragment.get("token");
+
+  if (incomingToken !== null) {
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname
+    );
+
+    if (
+      preparation &&
+      preparationStatus &&
+      preparationButton
+    ) {
+      preparation.hidden = false;
+
+      if (missingLink) {
+        missingLink.hidden = true;
+      }
+
+      if (!/^[a-f0-9]{64}$/.test(incomingToken)) {
+        incomingToken = null;
+
+        preparationStatus.textContent =
+          "Dieser Aktivierungslink ist ungültig. Bitte öffne den Link aus deiner Kaufbestätigung erneut.";
+
+        preparationStatus.className = "status-error";
+
+      } else {
+        preparationStatus.textContent =
+          "Bestätige die Vorbereitung deines persönlichen Premium-Zugangs.";
+
+        preparationButton.hidden = false;
+
+        preparationButton.addEventListener(
+          "click",
+          async () => {
+            if (!incomingToken) {
+              return;
+            }
+
+            preparationButton.disabled = true;
+
+            preparationButton.textContent =
+              "Aktivierungslink wird geprüft ...";
+
+            preparationStatus.className = "";
+
+            try {
+              const response = await fetch(
+                "/api/premium-aktivierung-vorbereiten",
+                {
+                  method: "POST",
+                  credentials: "same-origin",
+                  cache: "no-store",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({
+                    token: incomingToken,
+                  }),
+                }
+              );
+
+              const result = await response.json();
+
+              if (
+                !response.ok ||
+                result.success !== true
+              ) {
+                throw new Error(
+                  result.error ||
+                  "Der Aktivierungslink konnte nicht geprüft werden."
+                );
+              }
+
+              incomingToken = null;
+
+              preparationStatus.textContent =
+                "Dein Aktivierungslink wurde erfolgreich geprüft.";
+
+              window.location.replace(
+                "/premium-aktivieren"
+              );
+
+            } catch (error) {
+              preparationStatus.textContent =
+                error instanceof Error
+                  ? error.message
+                  : "Die Aktivierung ist momentan nicht möglich.";
+
+              preparationStatus.className =
+                "status-error";
+
+              preparationButton.disabled = false;
+
+              preparationButton.textContent =
+                "Erneut versuchen";
+            }
+          }
+        );
+      }
+    }
+  }
+
+  const button = document.querySelector<HTMLButtonElement>(
+    "#activate-premium"
+  );
+
+  const status = document.getElementById("activation-status");
+  const success = document.getElementById("activation-success");
+
+  if (button && status && success) {
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      button.textContent = "Zugang wird aktiviert ...";
+
+      status.hidden = true;
+      status.className = "";
+
+      let completed = false;
+
+      try {
+        const supabase = createSupabaseBrowserClient();
+
+        const {
+          data: { session },
+          error,
+        } = await supabase.auth.getSession();
+
+        if (error || !session?.access_token) {
+          throw new Error(
+            "Bitte melde dich erneut bei PraxisMaik an."
+          );
+        }
+
+        const response = await fetch(
+          "/api/premium-aktivieren",
+          {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+              Authorization: `Bearer ${session.access_token}`,
+            },
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== true) {
+          throw new Error(
+            result.error ||
+            "Dein Zugang konnte nicht aktiviert werden."
+          );
+        }
+
+        completed = true;
+
+        status.textContent =
+          "Dein Premium-Zugang wurde erfolgreich aktiviert.";
+
+        status.className = "status-success";
+        status.hidden = false;
+
+        button.hidden = true;
+        success.hidden = false;
+
+      } catch (error) {
+        status.textContent =
+          error instanceof Error
+            ? error.message
+            : "Die Aktivierung ist momentan nicht möglich.";
+
+        status.className = "status-error";
+        status.hidden = false;
+
+      } finally {
+        if (!completed) {
+          button.disabled = false;
+          button.textContent = "Premium jetzt aktivieren";
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .activation-wrapper {
+    max-width: 760px;
+    margin: 20px auto 40px;
+    padding: 0 16px;
+  }
+
+  .activation-card {
+    background: #ffffff;
+    border: 1px solid #eadccd;
+    border-radius: 22px;
+    padding: clamp(22px, 5vw, 40px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .activation-label {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: #fff0df;
+    color: #9a4b0d;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .activation-card h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    line-height: 1.2;
+    color: #1f2937;
+  }
+
+  .activation-card h2 {
+    font-size: 1.2rem;
+    margin: 0 0 12px;
+    padding: 0;
+    border: none;
+  }
+
+  .activation-intro {
+    color: #4b5563;
+  }
+
+  .purchase-notice {
+    background: #fff8ef;
+    border: 1px solid #f0d5b5;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 22px 0;
+  }
+
+  .purchase-notice p {
+    margin: 6px 0 0;
+  }
+
+  .activation-options {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .activation-option,
+  .activation-notice {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .activation-button,
+  .activation-secondary {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .activation-button {
+    background: #b45309;
+    border: 1px solid #b45309;
+    color: #ffffff;
+  }
+
+  .activation-button:hover {
+    background: #92400e;
+  }
+
+  .activation-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .activation-secondary {
+    background: #ffffff;
+    border: 1px solid #e67e22;
+    color: #9a4b0d;
+    margin-top: 12px;
+  }
+
+  .activation-secondary:hover {
+    background: #fff8ef;
+  }
+
+  .account-email {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .activation-device-note {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-top: 20px;
+  }
+
+  .activation-help {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 28px;
+    padding-top: 20px;
+    font-size: 0.9rem;
+    color: #4b5563;
+  }
+
+  .activation-help a {
+    color: #9a4b0d;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+
+  .status-success,
+  .status-error {
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 16px;
+    font-weight: 600;
+  }
+
+  .status-success {
+    background: #f0fdf4;
+    color: #166534;
+  }
+
+  .status-error {
+    background: #fef2f2;
+    color: #991b1b;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>

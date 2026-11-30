@@ -1,4 +1,4 @@
-import { getCollection } from "astro:content";
+import { getCollection } from "../lib/content-kompatibilitaet";
 
 export async function GET() {
   const entries = await getCollection("themen");
