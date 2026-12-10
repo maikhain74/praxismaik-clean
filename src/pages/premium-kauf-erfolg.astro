@@ -144,6 +144,7 @@ if (
     <title>
       Deine Premium-Bestellung | PraxisMaik
     </title>
+    <script is:inline src="/scripts/cookie-consent.js"></script>
   </head>
 
   <body>
@@ -343,6 +344,26 @@ if (
 
       </div>
     </main>
+      {paymentVerified && sessionId && (
+      <script is:inline define:vars={{ sessionId }}>
+        if (
+          typeof window.trackPraxisMaikPurchase === "function"
+        ) {
+          void window.trackPraxisMaikPurchase(sessionId, {
+            value: 39,
+            currency: "EUR",
+            items: [
+              {
+                item_id: "praxismaik-premium-azubi",
+                item_name: "PraxisMaik Premium",
+                price: 39,
+                quantity: 1
+              }
+            ]
+          });
+        }
+      </script>
+    )}
   </body>
 </html>
 

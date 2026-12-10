@@ -5,14 +5,26 @@ const { pathname, navItems } = Astro.props;
 <header class="site-header">
   <div class="topbar wrap">
     <a class="brand" href="/">
-      <img src="/PraxisMaik.jpg" alt="PraxisMaik Logo" />
+      <img src="/praxismaik-herz.svg" alt="PraxisMaik Logo" />
       <div class="brand-text">
-        <span class="brand-title">PraxisMaik</span>
+        <span class="brand-title">Praxis<span class="brand-accent">Maik</span></span>
         <span class="brand-subtitle">Lernplattform für Pflegeausbildung</span>
       </div>
     </a>
 
-    <nav class="nav">
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span aria-hidden="true">☰</span>
+      <span>Menü</span>
+    </button>
+
+    <nav class="nav" id="main-navigation" aria-label="Hauptnavigation">
       {navItems.map((item) => {
         const isActive =
           item.href === "/"
@@ -61,5 +73,47 @@ const { pathname, navItems } = Astro.props;
     }
   }
 
+
   updateAuthNavigation();
+
+  const menuToggle = document.getElementById("menu-toggle");
+  const navigation = document.getElementById("main-navigation");
+
+  function closeMenu() {
+    menuToggle?.setAttribute("aria-expanded", "false");
+    navigation?.classList.remove("is-open");
+  }
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen =
+      menuToggle.getAttribute("aria-expanded") === "true";
+
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    navigation?.classList.toggle("is-open", !isOpen);
+  });
+
+  navigation?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" &&
+        menuToggle?.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element &&
+        !event.target.closest(".site-header")) {
+      closeMenu();
+    }
+  });
+
+  window.matchMedia("(min-width: 1440px)")
+    .addEventListener("change", closeMenu);
+
 </script>

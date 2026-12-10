@@ -1,0 +1,823 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+const widerrufEnabled =
+  import.meta.env.PROD &&
+  import.meta.env.WIDERRUF_ENABLED === "true" &&
+  import.meta.env.SITE_URL ===
+    "https://www.praxismaik.de";
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "private, no-store"
+);
+
+Astro.response.headers.set(
+  "Referrer-Policy",
+  "no-referrer"
+);
+
+Astro.response.headers.set(
+  "X-Robots-Tag",
+  "noindex, nofollow"
+);
+---
+
+<BaseLayout
+  title="Vertrag widerrufen | PraxisMaik"
+  description="Elektronische Widerrufsfunktion von PraxisMaik."
+>
+  <main class="widerruf-page">
+    <section class="widerruf-container">
+
+      <div class="form-wrapper">
+
+        <span class="eyebrow">
+          PraxisMaik Kundenservice
+        </span>
+
+        <h1>Vertrag widerrufen</h1>
+
+        <p class="intro">
+          Hier kannst du einen mit PraxisMaik
+          abgeschlossenen Vertrag widerrufen.
+          Du benötigst dafür kein Benutzerkonto
+          und musst keinen Grund angeben.
+        </p>
+
+        {!widerrufEnabled && (
+          <div class="privacy-box">
+            <p>
+              Das elektronische Widerrufsformular
+              steht derzeit nicht zur Verfügung.
+            </p>
+            <p>
+              Du kannst deinen Widerruf weiterhin
+              per E-Mail an&nbsp;
+              <a href="mailto:kontakt@praxismaik.de">
+                kontakt@praxismaik.de
+              </a>
+              &nbsp;erklären.
+            </p>
+          </div>
+        )}
+
+        {widerrufEnabled && (
+          <>
+        <noscript>
+          <p>
+            Für dieses Formular muss JavaScript aktiviert sein.
+            Alternativ kannst du deinen Widerruf per E-Mail an&nbsp;
+            <a href="mailto:kontakt@praxismaik.de">
+              kontakt@praxismaik.de
+            </a>
+            erklären.
+          </p>
+        </noscript>
+
+        <form id="widerruf-form" method="post" hidden>
+
+          <div id="eingabe">
+
+            <span class="step-label">
+              Schritt 1 von 2
+            </span>
+
+            <h2>Deine Vertragsangaben</h2>
+
+            <div class="form-field">
+              <label for="name">
+                Vor- und Nachname
+              </label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                maxlength="200"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="email">
+                E-Mail-Adresse
+              </label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+              />
+
+              <small>
+                An diese Adresse senden wir
+                deine Eingangsbestätigung.
+              </small>
+            </div>
+
+            <div class="form-field">
+              <label for="vertragsangaben">
+                Welchen Vertrag möchtest du widerrufen?
+              </label>
+
+              <textarea
+                id="vertragsangaben"
+                name="vertragsangaben"
+                rows="5"
+                maxlength="2000"
+                required
+                placeholder="Zum Beispiel: Azubi-Premium, gekauft am 25.11.2026"
+              ></textarea>
+
+              <small>
+                Gib möglichst das gekaufte Produkt und,
+                falls bekannt, das Kaufdatum oder die
+                Bestellnummer an. Eine Bestellnummer
+                ist nicht zwingend erforderlich.
+              </small>
+            </div>
+
+            <div class="privacy-box">
+              Deine Angaben werden ausschließlich
+              zur Bearbeitung und Dokumentation
+              deines Widerrufs verarbeitet.
+
+              Weitere Informationen findest du in
+              unserer&nbsp;
+              <a href="/datenschutz">
+                Datenschutzerklärung.
+              </a>
+            </div>
+
+            <button
+              type="submit"
+              class="primary-button"
+            >
+              Weiter zur Bestätigung
+            </button>
+
+          </div>
+
+          <div id="pruefung" hidden>
+
+            <span class="step-label">
+              Schritt 2 von 2
+            </span>
+
+            <h2
+              id="pruefung-titel"
+              tabindex="-1"
+            >
+              Widerruf überprüfen
+            </h2>
+
+            <p>
+              Bitte überprüfe deine Angaben.
+              Mit der folgenden Bestätigung
+              erklärst du deinen Widerruf.
+            </p>
+
+            <div class="summary-box">
+
+              <dl>
+                <dt>Name</dt>
+                <dd id="summary-name"></dd>
+
+                <dt>E-Mail-Adresse</dt>
+                <dd id="summary-email"></dd>
+
+                <dt>Vertragsangaben</dt>
+                <dd id="summary-vertrag"></dd>
+              </dl>
+
+              <p class="declaration">
+                Hiermit widerrufe ich den von mir
+                abgeschlossenen Vertrag.
+              </p>
+
+            </div>
+
+            <button
+              type="button"
+              id="zurueck"
+              class="secondary-button"
+            >
+              Angaben bearbeiten
+            </button>
+
+            <button
+              type="submit"
+              id="widerruf-submit"
+              class="primary-button"
+            >
+              Widerruf bestätigen
+            </button>
+
+          </div>
+
+        </form>
+
+        <p
+          id="form-message"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <section id="erfolg" hidden>
+
+          <div class="success-box">
+
+            <h2
+              id="erfolg-titel"
+              tabindex="-1"
+            >
+              Dein Widerruf ist eingegangen
+            </h2>
+
+            <p>
+              Deine Widerrufserklärung wurde
+              erfolgreich gespeichert.
+            </p>
+
+            <dl>
+              <dt>Vorgangsnummer</dt>
+              <dd id="erfolg-id"></dd>
+
+              <dt>Eingangsdatum und Uhrzeit</dt>
+              <dd id="erfolg-datum"></dd>
+
+              <dt>Name</dt>
+              <dd id="erfolg-name"></dd>
+
+              <dt>E-Mail-Adresse</dt>
+              <dd id="erfolg-email"></dd>
+
+              <dt>Vertragsangaben</dt>
+              <dd id="erfolg-vertrag"></dd>
+
+              <dt>Widerrufserklärung</dt>
+              <dd id="erfolg-erklaerung"></dd>
+            </dl>
+
+            <p id="erfolg-email-status"></p>
+
+            <p>
+              Bitte bewahre deine Vorgangsnummer auf.
+            </p>
+
+            <button
+              type="button"
+              id="bestaetigung-drucken"
+              class="secondary-button"
+            >
+              Bestätigung drucken oder als PDF speichern
+            </button>
+
+          </div>
+
+        </section>
+
+          </>
+        )}
+
+        <div class="contact-note">
+          Bei Fragen erreichst du uns unter&nbsp;
+          <a href="mailto:kontakt@praxismaik.de">
+            kontakt@praxismaik.de
+          </a>.
+
+          <p>
+            <a href="/widerruf">
+              Zur Widerrufsbelehrung
+            </a>
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const form =
+    document.querySelector<HTMLFormElement>(
+      "#widerruf-form"
+    );
+
+  const eingabe =
+    document.getElementById("eingabe");
+
+  const pruefung =
+    document.getElementById("pruefung");
+
+  const erfolg =
+    document.getElementById("erfolg");
+
+  const message =
+    document.getElementById("form-message");
+
+  const submit =
+    document.querySelector<HTMLButtonElement>(
+      "#widerruf-submit"
+    );
+
+  const zurueck =
+    document.querySelector<HTMLButtonElement>(
+      "#zurueck"
+    );
+
+  let step = 1;
+  let sending = false;
+
+  let uebermittlungId = "";
+  let letzteUebermittlung = "";
+
+  let payload = {
+    name: "",
+    email: "",
+    vertragsangaben: "",
+    bestaetigt: true,
+  };
+
+  function setText(id: string, value: string) {
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.textContent = value;
+    }
+  }
+
+  function setMessage(value: string) {
+    if (message) {
+      message.textContent = value;
+    }
+  }
+
+  if (
+    form &&
+    eingabe &&
+    pruefung &&
+    erfolg &&
+    submit &&
+    zurueck
+  ) {
+
+    form.hidden = false;
+
+    zurueck.addEventListener("click", () => {
+
+      if (sending) return;
+
+      step = 1;
+
+      pruefung.hidden = true;
+      eingabe.hidden = false;
+
+      setMessage("");
+
+      document.getElementById("name")?.focus();
+    });
+
+    form.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      if (sending || step === 3) return;
+
+      if (step === 1) {
+
+        if (!form.reportValidity()) return;
+
+        const data = new FormData(form);
+
+        payload = {
+          name: String(
+            data.get("name") ?? ""
+          ).trim(),
+
+          email: String(
+            data.get("email") ?? ""
+          ).trim(),
+
+          vertragsangaben: String(
+            data.get("vertragsangaben") ?? ""
+          ).trim(),
+
+          bestaetigt: true,
+        };
+
+        if (
+          !payload.name ||
+          !payload.email ||
+          !payload.vertragsangaben
+        ) {
+          setMessage(
+            "Bitte fülle alle erforderlichen Felder aus."
+          );
+          return;
+        }
+
+        setText("summary-name", payload.name);
+        setText("summary-email", payload.email);
+
+        setText(
+          "summary-vertrag",
+          payload.vertragsangaben
+        );
+
+        step = 2;
+
+        eingabe.hidden = true;
+        pruefung.hidden = false;
+
+        setMessage("");
+
+        document
+          .getElementById("pruefung-titel")
+          ?.focus();
+
+        return;
+      }
+
+      const aktuelleUebermittlung =
+        JSON.stringify(payload);
+
+      if (
+        !uebermittlungId ||
+        letzteUebermittlung !== aktuelleUebermittlung
+      ) {
+
+        if (
+          typeof window.crypto?.randomUUID !== "function"
+        ) {
+          setMessage(
+            "Eine sichere Übermittlung ist in diesem Browser nicht möglich. Bitte nutze alternativ kontakt@praxismaik.de."
+          );
+          return;
+        }
+
+        uebermittlungId =
+          window.crypto.randomUUID();
+
+        letzteUebermittlung =
+          aktuelleUebermittlung;
+      }
+
+      sending = true;
+
+      submit.disabled = true;
+      zurueck.disabled = true;
+
+      submit.textContent =
+        "Widerruf wird übermittelt ...";
+
+      setMessage(
+        "Deine Widerrufserklärung wird gespeichert."
+      );
+
+      try {
+
+        const response = await fetch(
+          "/api/widerruf",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              ...payload,
+              uebermittlung_id: uebermittlungId,
+            }),
+          }
+        );
+
+        const result = await response.json();
+
+        if (
+          !response.ok ||
+          result.success !== true ||
+          typeof result.vorgangsnummer !== "string"
+        ) {
+
+          setMessage(
+            typeof result.error === "string"
+              ? result.error
+              : "Der Widerruf konnte nicht bestätigt werden."
+          );
+
+          return;
+        }
+
+        step = 3;
+
+        setText(
+          "erfolg-id",
+          result.vorgangsnummer
+        );
+
+        setText(
+          "erfolg-datum",
+          new Intl.DateTimeFormat("de-DE", {
+            dateStyle: "long",
+            timeStyle: "long",
+            timeZone: "Europe/Berlin",
+          }).format(
+            new Date(result.eingegangen_am)
+          )
+        );
+
+        setText("erfolg-name", payload.name);
+        setText("erfolg-email", payload.email);
+
+        setText(
+          "erfolg-vertrag",
+          payload.vertragsangaben
+        );
+
+        setText(
+          "erfolg-erklaerung",
+          result.erklaerung
+        );
+
+        setText(
+          "erfolg-email-status",
+          result.bestaetigung_versendet === true
+            ? "Die Eingangsbestätigung wurde zum E-Mail-Versand übergeben."
+            : "Dein Widerruf ist gespeichert. Der E-Mail-Versand konnte noch nicht bestätigt werden."
+        );
+
+        form.reset();
+        form.hidden = true;
+
+        uebermittlungId = "";
+        letzteUebermittlung = "";
+
+        payload = {
+          name: "",
+          email: "",
+          vertragsangaben: "",
+          bestaetigt: true,
+        };
+
+        setText("summary-name", "");
+        setText("summary-email", "");
+        setText("summary-vertrag", "");
+
+        erfolg.hidden = false;
+
+        setMessage("");
+
+        document
+          .getElementById("erfolg-titel")
+          ?.focus();
+
+      } catch {
+
+        setMessage(
+          "Der Eingang konnte nicht überprüft werden. Bitte kontaktiere kontakt@praxismaik.de, falls du keine Bestätigung erhältst."
+        );
+
+      } finally {
+
+        sending = false;
+
+        if (step !== 3) {
+
+          submit.disabled = false;
+          zurueck.disabled = false;
+
+          submit.textContent =
+            "Widerruf bestätigen";
+        }
+      }
+    });
+  }
+
+  document
+    .getElementById("bestaetigung-drucken")
+    ?.addEventListener("click", () => {
+      window.print();
+    });
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .widerruf-page {
+    background: #fffaf5;
+  }
+
+  .widerruf-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .form-wrapper {
+    padding: 2rem;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px
+      rgba(31, 41, 51, 0.05);
+  }
+
+  .eyebrow,
+  .step-label {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    color: #a64b00;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  h1,
+  h2 {
+    color: #1f2933;
+    line-height: 1.2;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+  }
+
+  p {
+    color: #52606d;
+    line-height: 1.7;
+  }
+
+  .intro {
+    margin-bottom: 2rem;
+  }
+
+  .form-field {
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .form-field label {
+    color: #1f2933;
+    font-weight: 800;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid #d9dfe5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1f2933;
+    font: inherit;
+  }
+
+  .form-field textarea {
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    outline: 2px solid #e67e22;
+    border-color: #e67e22;
+  }
+
+  small {
+    color: #52606d;
+    line-height: 1.5;
+  }
+
+  .privacy-box,
+  .summary-box {
+    padding: 1.1rem;
+    border: 1px solid #f5cda7;
+    border-radius: 14px;
+    background: #fffaf5;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  .primary-button,
+  .secondary-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 1rem;
+    padding: 0.95rem 1.35rem;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .primary-button {
+    border: 1px solid #b45309;
+    background: #b45309;
+    color: #ffffff;
+  }
+
+  .secondary-button {
+    border: 1px solid #d9dfe5;
+    background: #ffffff;
+    color: #1f2933;
+  }
+
+  button:focus-visible {
+    outline: 3px solid #1f2933;
+    outline-offset: 3px;
+  }
+
+  button:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  dt {
+    margin-top: 0.9rem;
+    color: #1f2933;
+    font-weight: 800;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+    color: #374151;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .declaration {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eadfd5;
+    font-weight: 700;
+  }
+
+  .form-message {
+    color: #9a3412;
+    font-weight: 700;
+  }
+
+  .success-box {
+    padding: 1.25rem;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    background: #f0fdf4;
+  }
+
+  .success-box h2 {
+    color: #166534;
+  }
+
+  .contact-note {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #eadfd5;
+    color: #52606d;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 760px) {
+    .widerruf-container {
+      padding: 1.5rem 1rem;
+    }
+
+    .form-wrapper {
+      padding: 1.25rem;
+    }
+  }
+
+  @media print {
+    .success-box button {
+      display: none;
+    }
+
+    .widerruf-page,
+    .success-box {
+      background: #ffffff;
+    }
+
+    .form-wrapper {
+      box-shadow: none;
+    }
+  }
+</style>

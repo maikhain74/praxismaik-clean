@@ -1,0 +1,164 @@
+---
+---
+
+<section
+  id="praxismaik-cookie-consent"
+  class="cookie-consent"
+  aria-labelledby="cookie-consent-title"
+  hidden
+>
+  <div class="cookie-consent-inner">
+
+    <h2 id="cookie-consent-title">
+      Deine Privatsphäre ist uns wichtig
+    </h2>
+
+    <p>
+      Wir verwenden notwendige Technologien, damit
+      PraxisMaik zuverlässig funktioniert.
+    </p>
+
+    <p>
+      Mit deiner Einwilligung nutzen wir Google Analytics,
+      um die Nutzung unserer Lernplattform auszuwerten
+      und unser Angebot zu verbessern. Dabei können
+      personenbezogene Daten verarbeitet und in die
+      USA übermittelt werden.
+    </p>
+
+    <p>
+      Deine Einwilligung ist freiwillig. Deine Entscheidung
+      hat keinen Einfluss auf deinen Zugang zu unseren
+      Lerninhalten. Du kannst sie jederzeit über die
+      Cookie-Einstellungen ändern oder widerrufen.
+    </p>
+
+    <div class="cookie-consent-actions">
+
+      <button
+        type="button"
+        id="cookie-consent-reject"
+        class="cookie-consent-button"
+      >
+        Nur notwendige
+      </button>
+
+      <button
+        type="button"
+        id="cookie-consent-accept"
+        class="cookie-consent-button"
+      >
+        Alle akzeptieren
+      </button>
+
+    </div>
+
+    <a
+      href="/datenschutz"
+      class="cookie-consent-privacy"
+    >
+      Datenschutzerklärung
+    </a>
+
+  </div>
+</section>
+
+<style>
+
+  .cookie-consent[hidden] {
+    display: none !important;
+  }
+
+  .cookie-consent {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 10000;
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fffaf5;
+    border: 1px solid #e8d5c2;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+
+  .cookie-consent-inner {
+    padding: 1.5rem;
+  }
+
+  .cookie-consent h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #292524;
+  }
+
+  .cookie-consent p {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #44403c;
+  }
+
+  .cookie-consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .cookie-consent .cookie-consent-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #b45309 !important;
+    border-radius: 8px;
+    background: #ffffff !important;
+    color: #92400e !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none !important;
+    text-align: center;
+  }
+
+  .cookie-consent .cookie-consent-button:hover {
+    background: #fff1e2 !important;
+  }
+
+  .cookie-consent .cookie-consent-button:focus-visible,
+  .cookie-consent-privacy:focus-visible {
+    outline: 3px solid #b45309;
+    outline-offset: 3px;
+  }
+
+  .cookie-consent-privacy {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #92400e;
+    font-size: 0.9rem;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 520px) {
+
+    .cookie-consent {
+      bottom: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+    }
+
+    .cookie-consent-inner {
+      padding: 1rem;
+    }
+
+    .cookie-consent-actions {
+      grid-template-columns: 1fr;
+    }
+
+  }
+
+</style>

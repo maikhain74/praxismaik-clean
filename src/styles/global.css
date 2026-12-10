@@ -3977,7 +3977,7 @@ main.wrap {
   background: transparent !important;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 10px 20px !important;
+  padding: 6px 20px !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3999,12 +3999,12 @@ main.wrap {
 
 .site-header .brand img {
   display: block;
-  width: 82px;
-  height: 82px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: #fff;
+  border-radius: 0;
+  border: none;
+  background: transparent;
 }
 
 .site-header .brand-text {
@@ -4015,15 +4015,15 @@ main.wrap {
 }
 
 .site-header .brand-title {
-  font-size: 1.7rem;
+  font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.08;
   color: #18324a !important;
 }
 
 .site-header .brand-subtitle {
-  margin-top: 4px;
-  font-size: 0.98rem;
+  margin-top: 2px;
+  font-size: 0.78rem;
   line-height: 1.3;
   color: #6b5b52 !important;
 }
@@ -5812,5 +5812,198 @@ span {
 
   .hero-figure {
     display: none !important;
+  }
+}
+
+/* PraxisMaik kompakter responsiver Header */
+
+.site-header .brand-accent {
+  color: #E67E22;
+  font-style: italic;
+}
+
+.site-header .menu-toggle {
+  display: none;
+}
+
+.site-header .topbar.wrap {
+  max-width: 1600px;
+  padding: 2px 16px !important;
+  gap: 12px !important;
+}
+
+.site-header .brand {
+  gap: 8px;
+}
+
+.site-header .brand img {
+  width: 34px !important;
+  height: 34px !important;
+  flex-shrink: 0;
+  background: transparent !important;
+  border: none !important;
+}
+
+.site-header .brand-title {
+  font-size: 1.15rem !important;
+  line-height: 1.1 !important;
+}
+
+.site-header .brand-subtitle {
+  font-size: 0.68rem !important;
+  line-height: 1.2 !important;
+  margin-top: 2px;
+}
+
+.site-header .nav {
+  gap: 5px;
+}
+
+.site-header .nav a {
+  padding: 6px 8px !important;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1439px) {
+
+  .site-header .topbar.wrap {
+    position: relative;
+    flex-wrap: nowrap !important;
+    justify-content: space-between;
+  }
+
+  .site-header .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 1px solid #d9c6b2;
+    border-radius: 8px;
+    background: #fffaf5;
+    color: #18324a;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .site-header .menu-toggle:focus-visible {
+    outline: 2px solid #18324a;
+    outline-offset: 2px;
+  }
+
+  .site-header .nav {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    width: min(320px, calc(100vw - 24px)) !important;
+    box-sizing: border-box;
+    max-height: calc(100vh - 65px);
+    overflow-y: auto;
+    padding: 12px;
+    margin: 0;
+    background: #f2e6d8 !important;
+    border: 1px solid #d9c6b2;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  .site-header .nav.is-open {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .site-header .nav a {
+    display: flex;
+    justify-content: flex-start;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 8px 12px !important;
+    font-size: 0.95rem !important;
+    white-space: normal;
+  }
+
+  .site-header #auth-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .site-header .topbar.wrap {
+    padding: 2px 10px !important;
+  }
+
+  .site-header .brand-subtitle {
+    display: none;
+  }
+
+  .site-header .brand img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+
+
+/* PraxisMaik Header Feinkorrektur */
+
+header.site-header {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+header.site-header .topbar.wrap {
+  padding: 2px 16px !important;
+  margin: 0 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  background: transparent !important;
+}
+
+header.site-header .brand {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+
+header.site-header .brand img {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+header.site-header .brand-title .brand-accent {
+  color: #F47712 !important;
+  font-style: italic !important;
+}
+
+header.site-header .menu-toggle {
+  background: #fffaf5 !important;
+  color: #18324a !important;
+  padding: 4px 10px !important;
+  border: 1px solid #d9c6b2 !important;
+  border-radius: 8px !important;
+  min-height: 36px !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 480px) {
+  header.site-header .topbar.wrap {
+    padding: 2px 10px !important;
   }
 }

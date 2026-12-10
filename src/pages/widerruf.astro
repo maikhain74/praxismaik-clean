@@ -1,38 +1,282 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const widerrufEnabled =
+  import.meta.env.PROD &&
+  import.meta.env.WIDERRUF_ENABLED === "true" &&
+  import.meta.env.SITE_URL === "https://www.praxismaik.de";
 ---
 
 <BaseLayout title="Widerrufsbelehrung" description="Widerrufsbelehrung von PraxisMaik">
+
   <section class="legal-page">
+
     <h1>Widerrufsbelehrung</h1>
 
     <h2>Widerrufsrecht</h2>
-    <p>
-      Verbraucher haben grundsätzlich das Recht, binnen 14 Tagen ohne Angabe von Gründen
-      einen Vertrag zu widerrufen.
-    </p>
 
-    <h2>Ausschluss bzw. vorzeitiges Erlöschen des Widerrufsrechts</h2>
     <p>
-      Bei digitalen Inhalten, die nicht auf einem körperlichen Datenträger geliefert werden,
-      erlischt das Widerrufsrecht vorzeitig, wenn der Nutzer ausdrücklich zustimmt,
-      dass der Zugriff auf die Inhalte vor Ablauf der Widerrufsfrist beginnt.
+      Sie haben das Recht, binnen vierzehn Tagen ohne Angabe
+      von Gründen diesen Vertrag zu widerrufen.
     </p>
 
     <p>
-      Mit dem Kauf und der Freischaltung der Premium-Inhalte erklärt sich der Nutzer damit einverstanden,
-      dass der Zugriff sofort erfolgt und das Widerrufsrecht dadurch erlischt.
+      Die Widerrufsfrist beträgt vierzehn Tage ab dem
+      Tag des Vertragsabschlusses.
+    </p>
+
+    <p>
+      Um Ihr Widerrufsrecht auszuüben, müssen Sie uns
+    </p>
+
+    <p>
+      Maik Hain (PraxisMaik)<br />
+      Weilbacher Str. 2<br />
+      85241 Hebertshausen<br />
+      Deutschland<br />
+      E-Mail: <a href="mailto:kontakt@praxismaik.de">kontakt@praxismaik.de</a>
+    </p>
+
+    <p>
+      mittels einer eindeutigen Erklärung, zum Beispiel
+      durch einen mit der Post versandten Brief oder
+      eine E-Mail, über Ihren Entschluss, diesen Vertrag
+      zu widerrufen, informieren.
+    </p>
+
+    <p>
+      Sie können dafür das nachstehende Muster-Widerrufsformular
+      verwenden, das jedoch nicht vorgeschrieben ist.
+    </p>
+
+    {widerrufEnabled && (
+      <p>
+        Sie können Ihr Widerrufsrecht auch online unter&nbsp;
+        <a href="/vertrag-widerrufen">
+          www.praxismaik.de/vertrag-widerrufen
+        </a>&nbsp;
+        ausüben. Wenn Sie diese Online-Funktion nutzen,
+        übermitteln wir Ihnen auf einem dauerhaften
+        Datenträger, beispielsweise per E-Mail,
+        unverzüglich eine Eingangsbestätigung mit
+        Informationen zum Inhalt der Widerrufserklärung
+        sowie dem Datum und der Uhrzeit ihres Eingangs.
+      </p>
+    )}
+
+    <p>
+      Zur Wahrung der Widerrufsfrist reicht es aus,
+      dass Sie die Mitteilung über die Ausübung
+      des Widerrufsrechts vor Ablauf der Widerrufsfrist
+      absenden.
     </p>
 
     <h2>Folgen des Widerrufs</h2>
+
     <p>
-      Wenn der Vertrag widerrufen wird, werden alle geleisteten Zahlungen unverzüglich
-      und spätestens binnen 14 Tagen zurückerstattet.
+      Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen
+      alle Zahlungen, die wir von Ihnen erhalten haben,
+      unverzüglich und spätestens binnen vierzehn Tagen
+      ab dem Tag zurückzuzahlen, an dem die Mitteilung
+      über Ihren Widerruf dieses Vertrags bei uns
+      eingegangen ist.
     </p>
+
+    <p>
+      Für diese Rückzahlung verwenden wir dasselbe
+      Zahlungsmittel, das Sie bei der ursprünglichen
+      Transaktion eingesetzt haben, es sei denn,
+      mit Ihnen wurde ausdrücklich etwas anderes
+      vereinbart. In keinem Fall werden Ihnen wegen
+      dieser Rückzahlung Entgelte berechnet.
+    </p>
+
+    <h2>Besondere Regelung für Premiumzugänge</h2>
+
+    <p>
+      Bei Verträgen über den Azubi-Premiumzugang und
+      den Praxisanleiter-Premiumzugang verzichten wir
+      zugunsten der Verbraucher auf das vorzeitige
+      Erlöschen des Widerrufsrechts aufgrund der
+      sofortigen Bereitstellung der Premiuminhalte.
+    </p>
+
+    <p>
+      Sie können Ihren Premiumkauf daher auch dann
+      innerhalb der Widerrufsfrist widerrufen, wenn
+      Ihr Zugang bereits aktiviert wurde oder Sie
+      Premiuminhalte genutzt haben.
+    </p>
+
+    <p>
+      Bei einem wirksamen Widerruf erstatten wir den
+      vollständigen Kaufpreis des widerrufenen
+      Premiumzugangs. Für die bisherige Nutzung
+      dieses Zugangs verlangen wir keinen Wertersatz.
+    </p>
+
+    <p>
+      Nach einem wirksamen Widerruf endet die
+      Berechtigung zur weiteren Nutzung des
+      widerrufenen Premiumzugangs. Andere unabhängig
+      erworbene Zugangsberechtigungen bleiben unberührt.
+    </p>
+
+    <p>
+      Weitergehende gesetzliche Verbraucherrechte
+      bleiben unberührt.
+    </p>
+
+    <h2>
+      Vorzeitiges Erlöschen bei digitalen Downloadprodukten
+    </h2>
+
+    <p>
+      Bei kostenpflichtigen digitalen Inhalten, die nicht
+      auf einem körperlichen Datenträger bereitgestellt
+      werden, insbesondere eigenständigen PDF-Kaufprodukten,
+      kann das Widerrufsrecht gemäß § 356 Abs. 6 BGB
+      vorzeitig erlöschen.
+    </p>
+
+    <p>
+      Dies setzt voraus, dass sämtliche nachfolgenden
+      Bedingungen erfüllt sind:
+    </p>
+
+    <p>
+      1. Wir haben mit der Vertragserfüllung begonnen.
+    </p>
+
+    <p>
+      2. Sie haben ausdrücklich zugestimmt, dass wir
+      vor Ablauf der Widerrufsfrist mit der
+      Vertragserfüllung beginnen.
+    </p>
+
+    <p>
+      3. Sie haben Ihre Kenntnis davon bestätigt,
+      dass Sie durch diese Zustimmung mit Beginn
+      der Vertragserfüllung Ihr Widerrufsrecht verlieren.
+    </p>
+
+    <p>
+      4. Wir haben Ihnen eine Vertragsbestätigung
+      gemäß § 312f BGB zur Verfügung gestellt.
+    </p>
+
+    <p>
+      Der Kauf oder die Zahlung allein führt nicht
+      zum Erlöschen des Widerrufsrechts.
+    </p>
+
+    <p>
+      Besteht das Widerrufsrecht weiterhin und wird
+      es wirksam ausgeübt, ist für die Bereitstellung
+      dieser digitalen Inhalte kein Wertersatz zu leisten.
+    </p>
+
+    <h2>Persönliche Lernberatung und Dienstleistungen</h2>
+
+    <p>
+      Bei kostenpflichtigen Dienstleistungen erlischt
+      das Widerrufsrecht unter den gesetzlichen
+      Voraussetzungen mit vollständiger Erbringung
+      der Dienstleistung, wenn Sie vor Beginn der
+      Leistung ausdrücklich zugestimmt haben, dass
+      wir vor Ablauf der Widerrufsfrist mit der
+      Leistung beginnen, und Ihre Kenntnis davon
+      bestätigt haben, dass Ihr Widerrufsrecht mit
+      vollständiger Vertragserfüllung erlischt.
+    </p>
+
+    <p>
+      Haben Sie ausdrücklich verlangt, dass die
+      Dienstleistung während der Widerrufsfrist beginnen
+      soll, so kann bei einem Widerruf unter den
+      gesetzlichen Voraussetzungen ein angemessener
+      Wertersatz für die bis dahin erbrachten
+      Dienstleistungen geschuldet sein.
+    </p>
+
+    <p>
+      Dieser Betrag entspricht grundsätzlich dem
+      Anteil der bereits erbrachten Dienstleistungen
+      im Vergleich zum Gesamtumfang der vertraglich
+      vorgesehenen Dienstleistungen. Ist der vereinbarte
+      Gesamtpreis unverhältnismäßig hoch, ist der
+      Marktwert der erbrachten Leistung maßgeblich.
+    </p>
+
+    <p>
+      Die Voraussetzungen des § 357a Abs. 2 BGB
+      müssen hierfür erfüllt sein. Die besondere
+      Regelung für Premiumzugänge bleibt unberührt.
+    </p>
+
+    <h2>Muster-Widerrufsformular</h2>
+
+    <p>
+      Wenn Sie den Vertrag widerrufen wollen, können
+      Sie dieses Formular ausfüllen und zurücksenden.
+    </p>
+
+    <p>
+      An:<br />
+      Maik Hain (PraxisMaik)<br />
+      Weilbacher Str. 2<br />
+      85241 Hebertshausen<br />
+      Deutschland<br />
+      E-Mail: <a href="mailto:kontakt@praxismaik.de">kontakt@praxismaik.de</a>
+    </p>
+
+    <p>
+      Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*)
+      abgeschlossenen Vertrag über den Kauf der folgenden
+      Waren (*) / die Erbringung der folgenden
+      Dienstleistung (*):
+    </p>
+
+    <p>
+      Produkt oder Dienstleistung:
+      __________________________________
+    </p>
+
+    <p>
+      Bestellt am (*) / erhalten am (*):
+      __________________________________
+    </p>
+
+    <p>
+      Name des/der Verbraucher(s):
+      __________________________________
+    </p>
+
+    <p>
+      Anschrift des/der Verbraucher(s):
+      __________________________________
+    </p>
+
+    <p>
+      Unterschrift des/der Verbraucher(s)
+      (nur bei Mitteilung auf Papier):
+      __________________________________
+    </p>
+
+    <p>
+      Datum: __________________________________
+    </p>
+
+    <p>
+      (*) Unzutreffendes streichen.
+    </p>
+
   </section>
+
 </BaseLayout>
 
 <style>
+
   .legal-page {
     max-width: 800px;
     margin: 0 auto;
@@ -53,4 +297,5 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     line-height: 1.7;
     color: #4b5563;
   }
+
 </style>

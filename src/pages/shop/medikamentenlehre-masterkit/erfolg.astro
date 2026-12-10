@@ -4,6 +4,21 @@ export const prerender = false;
 import Stripe from "stripe";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
+Astro.response.headers.set(
+  "Cache-Control",
+  "private, no-store"
+);
+
+Astro.response.headers.set(
+  "Referrer-Policy",
+  "no-referrer"
+);
+
+Astro.response.headers.set(
+  "X-Robots-Tag",
+  "noindex, nofollow"
+);
+
 const sessionId = Astro.url.searchParams.get("session_id");
 
 let paymentVerified = false;
@@ -108,15 +123,10 @@ if (!sessionId) {
       if (
         sessionId &&
         sessionId.startsWith("cs_live_") &&
-        typeof window.trackPraxisMaikEvent === "function"
+        typeof window.trackPraxisMaikPurchase === "function"
       ) {
-        const trackingKey = "praxismaik_ga4_purchase_" + sessionId;
-
-        try {
-          if (!localStorage.getItem(trackingKey)) {
-            window.trackPraxisMaikEvent("purchase", {
-              transaction_id: sessionId,
-              value: purchaseValue,
+        void window.trackPraxisMaikPurchase(sessionId, {
+          value: purchaseValue,
               currency: purchaseCurrency,
               items: [
                 {
@@ -126,13 +136,7 @@ if (!sessionId) {
                   quantity: 1
                 }
               ]
-            });
-
-            localStorage.setItem(trackingKey, "1");
-          }
-        } catch (error) {
-          console.error("GA4-Kauftracking fehlgeschlagen:", error);
-        }
+        });
       }
     </script>
   )}

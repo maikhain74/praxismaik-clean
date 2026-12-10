@@ -477,14 +477,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         "success"
       );
 
-      if (
-        typeof window !== "undefined" &&
-        typeof window.gtag === "function"
-      ) {
-        window.gtag(
-          "event",
-          "lernhilfe_interesse_submit"
-        );
+      try {
+        if (
+          typeof window !== "undefined" &&
+          typeof window.trackPraxisMaikEvent === "function"
+        ) {
+          window.trackPraxisMaikEvent(
+            "lernhilfe_interesse_submit"
+          );
+        }
+      } catch {
+        // Trackingfehler duerfen die Anfrage nicht beeintraechtigen.
       }
     } catch (error) {
       console.error(

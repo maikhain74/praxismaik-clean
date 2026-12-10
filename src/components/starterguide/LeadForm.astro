@@ -14,7 +14,7 @@
 
     <p class="lead-form__text">
       Trage deine E-Mail-Adresse ein und erhalte den StarterGuide
-      <strong>„Die 10 häufigsten Fehler im Praxisbesuch“</strong>
+      <strong>&nbsp;„Die 10 häufigsten Fehler im Praxisbesuch“&nbsp;</strong>
       kostenlos per E-Mail.
     </p>
 
@@ -36,7 +36,28 @@
     </div>
 
     <div class="lead-form__embed">
-      <div class="ml-embedded" data-form="UeK3hq"></div>
+      <div id="mailer-form-placeholder">
+        <button
+          type="button"
+          id="load-mailerlite-form"
+          class="lead-form__load-button"
+        >
+          Anmeldeformular öffnen
+        </button>
+
+        <p class="lead-form__privacy">
+          Beim Öffnen des Formulars wird eine Verbindung
+          zu unserem Newsletter-Dienstleister MailerLite
+          hergestellt. Dabei werden technische
+          Verbindungsdaten übertragen.
+          Weitere Informationen findest du in unserer
+          <a href="/datenschutz">&nbsp;Datenschutzerklärung</a>.
+        </p>
+
+        <p id="mailer-form-status" role="status"></p>
+      </div>
+
+      <div id="mailer-form-container" hidden></div>
     </div>
 
     <p class="lead-form__privacy">
@@ -46,28 +67,49 @@
 </section>
 
 <script is:inline>
-  (function (w, d, e, u, f, l, n) {
-    w[f] =
-      w[f] ||
-      function () {
-        (w[f].q = w[f].q || []).push(arguments);
+  (function () {
+    const button = document.getElementById("load-mailerlite-form");
+    const placeholder = document.getElementById("mailer-form-placeholder");
+    const container = document.getElementById("mailer-form-container");
+    const status = document.getElementById("mailer-form-status");
+
+    if (!button || !placeholder || !container || !status) return;
+
+    button.addEventListener("click", function () {
+      button.disabled = true;
+      status.textContent = "Anmeldeformular wird geladen …";
+
+      container.innerHTML =
+        '<div class="ml-embedded" data-form="UeK3hq"></div>';
+
+      container.hidden = false;
+
+      window.ml = window.ml || function () {
+        (window.ml.q = window.ml.q || []).push(arguments);
       };
 
-    l = d.createElement(e);
-    l.async = 1;
-    l.src = u;
+      window.ml("account", "2503547");
 
-    n = d.getElementsByTagName(e)[0];
-    n.parentNode.insertBefore(l, n);
-  })(
-    window,
-    document,
-    "script",
-    "https://assets.mailerlite.com/js/universal.js",
-    "ml"
-  );
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://assets.mailerlite.com/js/universal.js";
 
-  ml("account", "2503547");
+      script.onload = function () {
+        placeholder.hidden = true;
+      };
+
+      script.onerror = function () {
+        script.remove();
+        container.innerHTML = "";
+        container.hidden = true;
+        button.disabled = false;
+        status.textContent =
+          "Das Formular konnte nicht geladen werden. Bitte versuche es erneut.";
+      };
+
+      document.head.appendChild(script);
+    });
+  })();
 </script>
 
 <style>
@@ -229,4 +271,75 @@
       grid-template-columns: 1fr;
     }
   }
+
+  .lead-form__load-button {
+    display: block;
+    width: 100%;
+    min-height: 3.65rem;
+    padding: 0.95rem 1.25rem;
+    border: 0;
+    border-radius: 0.85rem;
+    background: #e67e22;
+    color: #ffffff;
+    font: inherit;
+    font-size: 1.02rem;
+    font-weight: 850;
+    cursor: pointer;
+    transition: background-color 160ms ease;
+  }
+
+  .lead-form__load-button:hover {
+    background: #d96f16;
+  }
+
+  .lead-form__load-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  #mailer-form-status {
+    color: #686868;
+    font-size: 0.9rem;
+  }
+
+  .lead-form__privacy a {
+    color: #b85e17;
+    text-decoration: underline;
+  }
+
+  #mailer-form-placeholder[hidden],
+  #mailer-form-container[hidden] {
+    display: none !important;
+  }
+
+
+  /* PraxisMaik StarterGuide Feinkorrektur */
+
+  .lead-form .lead-form__load-button,
+  .lead-form__embed :global(button.primary),
+  .lead-form__embed :global(button[type="submit"]),
+  .lead-form__embed :global(.ml-form-embedSubmit button) {
+    background: #e67e22 !important;
+    background-color: #e67e22 !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0.85rem !important;
+    box-shadow: none !important;
+    font-weight: 800 !important;
+  }
+
+  .lead-form .lead-form__load-button:hover,
+  .lead-form__embed :global(button.primary:hover),
+  .lead-form__embed :global(button[type="submit"]:hover),
+  .lead-form__embed :global(.ml-form-embedSubmit button:hover) {
+    background: #d96f16 !important;
+    background-color: #d96f16 !important;
+  }
+
+  .lead-form .lead-form__privacy a {
+    color: #b85e17 !important;
+    text-decoration: underline !important;
+    font-weight: 600 !important;
+  }
+
 </style>

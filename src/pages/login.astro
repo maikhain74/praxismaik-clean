@@ -246,10 +246,7 @@ const safeRedirect = getSafeRedirect(redirectParam);
       document.cookie =
         'praxismaik_premium_praxisanleiter=; path=/; max-age=0; SameSite=Lax';
 
-      localStorage.setItem(
-        'praxismaik_user_email',
-        user.email ?? email
-      );
+
 
       message.textContent =
         'Login erfolgreich.';

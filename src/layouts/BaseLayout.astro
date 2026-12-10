@@ -2,25 +2,14 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import CookieConsent from "../components/CookieConsent.astro";
 
 
 const { title, description } = Astro.props;
 
 const pathname = Astro.url.pathname;
 
-const sensitivePaths = [
-  "/premium-aktivieren",
-  "/passwort-neu",
-  "/login",
-  "/register",
-  "/passwort-vergessen",
-];
 
-const normalizedPath =
-  pathname.replace(/\/+$/, "") || "/";
-
-const disableAnalytics =
-  sensitivePaths.includes(normalizedPath);
 const canonicalUrl = new URL(pathname, "https://www.praxismaik.de");
 
 const navItems = [
@@ -84,56 +73,7 @@ const navItems = [
       content="https://www.praxismaik.de/og-image.jpg"
     />
 
-    {!disableAnalytics && (
-      <>
-<!-- Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-56E225FCSC"
-    ></script>
-
-    <script is:inline>
-  window.dataLayer = window.dataLayer || [];
-
-  function gtag() {
-    dataLayer.push(arguments);
-  }
-
-  gtag("js", new Date());
-  gtag("config", "G-56E225FCSC");
-
-  window.trackPraxisMaikEvent = function (eventName, eventParams = {}) {
-    if (typeof gtag !== "function") {
-      return;
-    }
-
-    gtag("event", eventName, {
-      page_path: window.location.pathname,
-      ...eventParams,
-    });
-  };
-
-  document.addEventListener("click", function (event) {
-    const trackedElement = event.target.closest("[data-ga-event]");
-
-    if (!trackedElement) {
-      return;
-    }
-
-    const eventName = trackedElement.getAttribute("data-ga-event");
-
-    if (!eventName) {
-      return;
-    }
-
-    window.trackPraxisMaikEvent(eventName, {
-      link_url: trackedElement.getAttribute("href") || "",
-      link_text: trackedElement.textContent.trim(),
-    });
-  });
-</script>
-      </>
-    )}
+    <script is:inline src="/scripts/cookie-consent.js"></script>
 
     <!-- Structured Data -->
     <script type="application/ld+json" is:inline>
@@ -175,5 +115,6 @@ const navItems = [
     </main>
 
     <Footer />
+    <CookieConsent />
   </body>
 </html>

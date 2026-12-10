@@ -1,3 +1,11 @@
+---
+const widerrufEnabled =
+  import.meta.env.PROD &&
+  import.meta.env.WIDERRUF_ENABLED === "true" &&
+  import.meta.env.SITE_URL ===
+    "https://www.praxismaik.de";
+---
+
 <footer class="site-footer">
   <div class="site-footer-inner">
     <p>© PraxisMaik</p>
@@ -5,8 +13,21 @@
     <nav class="site-footer-nav" aria-label="Footer Navigation">
       <a href="/impressum">Impressum</a>
       <a href="/datenschutz">Datenschutz</a>
+      <button
+        type="button"
+        class="cookie-settings-button"
+        data-cookie-settings
+        aria-controls="praxismaik-cookie-consent"
+      >
+        Cookie-Einstellungen
+      </button>
       <a href="/agb">AGB</a>
       <a href="/widerruf">Widerruf</a>
+      {widerrufEnabled && (
+        <a href="/vertrag-widerrufen">
+          Vertrag widerrufen
+        </a>
+      )}
       <a href="/medizinischer-hinweis">Medizinischer Hinweis</a>
     </nav>
   </div>
@@ -75,4 +96,32 @@
     font-size: 0.85rem;
     line-height: 1.6;
   }
+
+  footer .site-footer-nav .cookie-settings-button {
+    appearance: none;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    color: #18324a !important;
+    font: inherit;
+    font-weight: 600;
+    line-height: inherit;
+    cursor: pointer;
+    box-shadow: none !important;
+    text-decoration: none;
+    min-height: 0;
+    width: auto;
+  }
+
+  footer .site-footer-nav .cookie-settings-button:hover {
+    text-decoration: underline;
+  }
+
+  footer .site-footer-nav .cookie-settings-button:focus-visible {
+    outline: 2px solid #b45309;
+    outline-offset: 4px;
+  }
+
 </style>
