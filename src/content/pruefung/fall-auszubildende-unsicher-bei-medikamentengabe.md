@@ -7,9 +7,7 @@ premium: true
 preview: Medikamentengaben gehören zu den häufigsten Fehlerquellen in der Pflege. Dieser Fall zeigt, wie Praxisanleitende Unsicherheit erkennen und professionell begleiten.
 ---
 
-<div class="fall-progress">
-  Fall 1 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

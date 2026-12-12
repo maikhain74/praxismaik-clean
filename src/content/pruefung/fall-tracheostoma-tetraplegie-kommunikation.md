@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Bei beatmeten Patienten hat die Sicherung der Atmung höchste Priorität. Dieser Fall zeigt typische Prüfungsentscheidungen im Atemmanagement und der Versorgung.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

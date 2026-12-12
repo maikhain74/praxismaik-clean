@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Ein Asthmaanfall zeigt, wie entscheidend richtige Inhalationstechnik und Therapieadhärenz sind. Dieser Fall verbindet akute Gefahr mit typischen Prüfungsfehlern.
+einsatzbereich: "Pädiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

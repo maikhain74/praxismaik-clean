@@ -7,9 +7,7 @@ premium: true
 preview: Prüfungsangst gehört zu den häufigsten Belastungen in der Pflegeausbildung. Dieser Fall zeigt, wie Praxisanleitende Sicherheit vermitteln und Auszubildende professionell begleiten.
 ---
 
-<div class="fall-progress">
-  Fall 2 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

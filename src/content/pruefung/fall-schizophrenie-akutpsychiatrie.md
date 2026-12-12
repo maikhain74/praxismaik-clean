@@ -5,11 +5,10 @@ topic: ethik
 reihenfolge: 1
 premium: true
 preview: Psychotische Episoden erfordern eine stabile Beziehung und gezielte Deeskalation. Dieser Fall zeigt typische Prüfungsentscheidungen im Umgang mit herausforderndem Verhalten.
+einsatzbereich: "Psychiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

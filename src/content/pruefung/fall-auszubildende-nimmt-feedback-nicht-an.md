@@ -7,9 +7,7 @@ premium: true
 preview: Nicht jedes Feedback wird sofort angenommen. Dieser Fall zeigt, wie Praxisanleitende professionell mit Widerstand umgehen und Lernprozesse fördern.
 ---
 
-<div class="fall-progress">
-  Fall 7 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

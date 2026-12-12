@@ -5,11 +5,10 @@ topic: ethik
 reihenfolge: 1
 premium: true
 preview: Pflegeverweigerung nach Schlaganfall stellt Pflegefachpersonen vor schwierige Entscheidungen. Dieser Fall zeigt, wie professionell mit Ablehnung und Kommunikation umgegangen wird.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

@@ -5,11 +5,10 @@ topic: pflegeprozess
 reihenfolge: 1
 premium: true
 preview: Morbus Parkinson beeinflusst Mobilität und Selbstversorgung im Alltag erheblich. Dieser Fall zeigt typische Prüfungsentscheidungen zur Förderung von Selbstständigkeit und Sicherheit.
+einsatzbereich: "Stationäre Langzeitpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

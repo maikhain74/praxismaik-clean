@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Nach einer Darmoperation bei einem Kind sind Überwachung, Schmerzmanagement und richtige Pflege entscheidend. Dieser Fall zeigt typische Prüfungsentscheidungen in der postoperativen Versorgung.
+einsatzbereich: "Pädiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

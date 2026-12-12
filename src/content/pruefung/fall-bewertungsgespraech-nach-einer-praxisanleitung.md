@@ -7,9 +7,7 @@ premium: true
 preview: Bewertungsgespräche gehören zu den anspruchsvollsten Aufgaben von Praxisanleitenden. Dieser Fall zeigt, wie Leistungen fair, transparent und entwicklungsorientiert bewertet werden.
 ---
 
-<div class="fall-progress">
-  Fall 10 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

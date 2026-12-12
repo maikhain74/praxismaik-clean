@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Eine Fraktur im Jugendalter erfordert strukturierte Vorbereitung und sichere Versorgung. Dieser Fall zeigt typische Prüfungsentscheidungen in der präoperativen Pflege.
+einsatzbereich: "Pädiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

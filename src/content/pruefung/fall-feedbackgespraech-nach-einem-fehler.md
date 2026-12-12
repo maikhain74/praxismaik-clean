@@ -7,9 +7,7 @@ premium: true
 preview: Fehler gehören zur Ausbildung. Dieser Fall zeigt, wie Praxisanleitende konstruktive Feedbackgespräche führen und nachhaltiges Lernen fördern.
 ---
 
-<div class="fall-progress">
-  Fall 6 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Nach einer Kehlkopfoperation steht die Sicherung der Atemwege im Vordergrund. Dieser Fall zeigt typische Risiken, Pflegeprioritäten und Prüfungsentscheidungen.
+einsatzbereich: "Stationäre Akutpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Nach einer Tonsillektomie besteht ein relevantes Nachblutungsrisiko. Dieser Fall zeigt typische Prüfungsentscheidungen zur sicheren Überwachung und Versorgung.
+einsatzbereich: "Pädiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

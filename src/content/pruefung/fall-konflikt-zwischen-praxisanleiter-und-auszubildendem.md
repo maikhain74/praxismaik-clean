@@ -7,9 +7,7 @@ premium: true
 preview: Konflikte gehören zum Ausbildungsalltag. Dieser Fall zeigt, wie Praxisanleitende Konflikte frühzeitig erkennen und konstruktiv bearbeiten.
 ---
 
-<div class="fall-progress">
-  Fall 8 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

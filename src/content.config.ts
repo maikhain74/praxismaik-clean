@@ -28,6 +28,7 @@ const pruefung = defineCollection({
   loader: glob({ pattern: ['**/*.md', '!**/_*', '!**/_*/**'], base: './src/content/pruefung' }),
   schema: baseSchema.extend({
     topic: z.string().optional(),
+    einsatzbereich: z.string().optional(),
     premium: z.boolean().default(true),
   }),
 });

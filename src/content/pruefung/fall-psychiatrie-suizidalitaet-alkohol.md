@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Akute Suizidalität erfordert sofortiges, strukturiertes Handeln. Dieser Fall zeigt typische Prüfungsentscheidungen in der psychiatrischen Krisensituation.
+einsatzbereich: "Psychiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

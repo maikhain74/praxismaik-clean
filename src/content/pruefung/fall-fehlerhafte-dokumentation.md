@@ -7,9 +7,7 @@ premium: true
 preview: Dokumentationsfehler gehören zu den häufigsten Problemen in der Ausbildung. Dieser Fall zeigt, wie Praxisanleitende fachlich korrekt reagieren und Lernprozesse fördern.
 ---
 
-<div class="fall-progress">
-  Fall 3 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

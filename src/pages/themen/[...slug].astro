@@ -49,7 +49,10 @@ const [
 ] = await Promise.all([
   getCollection("themen"),
   getCollection("lernskripte"),
-  getCollection("pruefung"),
+  getCollection(
+    "pruefung",
+    (item) => item.data.topic !== "praxisanleitung"
+  ),
   getCollection("quiz"),
   getCollection("examQuiz"),
 ]);

@@ -5,11 +5,10 @@ topic: palliative-care
 reihenfolge: 1
 premium: true
 preview: Schmerz und Atemnot gehören zu den häufigsten Symptomen in der Palliativpflege. Dieser Fall zeigt, wie Symptomkontrolle und Begleitung professionell umgesetzt werden.
+einsatzbereich: "Palliative Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

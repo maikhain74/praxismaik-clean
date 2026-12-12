@@ -5,11 +5,10 @@ topic: palliative-care
 reihenfolge: 1
 premium: true
 preview: Hoffnungslosigkeit ist in der palliativen Pflege ein häufiges Thema. Dieser Fall zeigt, wie emotionale Unterstützung und professionelle Haltung in der Prüfung bewertet werden.
+einsatzbereich: "Palliative Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

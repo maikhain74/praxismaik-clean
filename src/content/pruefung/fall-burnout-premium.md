@@ -5,11 +5,10 @@ topic: ethik
 reihenfolge: 1
 premium: true
 preview: Herausforderndes Verhalten erfordert professionelle Kommunikation, Deeskalation und eine klare pflegerische Haltung. Dieser Fall zeigt typische Prüfungsentscheidungen.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

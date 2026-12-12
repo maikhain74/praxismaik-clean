@@ -5,11 +5,10 @@ topic: pflegeprozess
 reihenfolge: 1
 premium: true
 preview: Eine Patientin mit Multipler Sklerose und Sturzereignis zeigt, wie wichtig Risikoerkennung, Mobilitätsförderung und strukturierte Pflegeplanung sind.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

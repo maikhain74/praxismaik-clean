@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Ein Rückfall bei Alkoholabhängigkeit im häuslichen Umfeld ist kein Bagatellfall. In diesem Prüfungsfall geht es um akute Gefährdung, professionelles Handeln und sichere Entscheidungsfindung.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

@@ -5,11 +5,10 @@ topic: ethik
 reihenfolge: 1
 premium: true
 preview: Demenz und herausforderndes Verhalten erfordern eine klare pflegerische Haltung und strukturierte Kommunikation. Dieser Fall zeigt typische Prüfungsentscheidungen im Umgang mit komplexen Situationen.
+einsatzbereich: "Stationäre Langzeitpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

@@ -5,11 +5,10 @@ topic: pflegeprozess
 reihenfolge: 1
 premium: true
 preview: Der Einstieg in die Kurzzeitpflege bringt Unsicherheit und neue Anforderungen. Dieser Fall zeigt, wie Pflegebedarf eingeschätzt und professionell begleitet wird.
+einsatzbereich: "Stationäre Langzeitpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

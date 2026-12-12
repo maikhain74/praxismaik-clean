@@ -5,11 +5,10 @@ topic: wunden-schmerz-dekubitus
 reihenfolge: 1
 premium: true
 preview: Chronische Wunden erfordern konsequente Beobachtung und strukturierte Pflege. Dieser Fall zeigt typische Prüfungsentscheidungen in der Wundversorgung.
+einsatzbereich: "Stationäre Langzeitpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

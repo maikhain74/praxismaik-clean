@@ -5,11 +5,10 @@ topic: palliative-care
 reihenfolge: 1
 premium: true
 preview: Fortgeschrittene ALS stellt Pflegefachpersonen vor schwierige Entscheidungen zwischen Symptomkontrolle, Kommunikation und Haltung. Dieser Fall zeigt typische Prüfungsfragen in der palliativen Versorgung.
+einsatzbereich: "Palliative Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

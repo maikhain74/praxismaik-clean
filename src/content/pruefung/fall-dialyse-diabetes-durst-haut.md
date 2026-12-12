@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Dialysepatienten stehen vor komplexen Herausforderungen wie Flüssigkeitsrestriktion und Hautproblemen. Dieser Fall zeigt typische Prüfungsentscheidungen und häufige Fehler.
+einsatzbereich: "Stationäre Langzeitpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

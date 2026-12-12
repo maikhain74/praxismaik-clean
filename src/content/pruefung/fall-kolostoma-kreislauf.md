@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Nach einer Bauchoperation mit Stomaanlage stehen Kreislaufstabilität und sichere Mobilisation im Vordergrund. Dieser Fall zeigt typische Risiken und Prüfungsentscheidungen.
+einsatzbereich: "Stationäre Akutpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

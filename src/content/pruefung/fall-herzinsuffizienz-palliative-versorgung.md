@@ -5,11 +5,10 @@ topic: palliative-care
 reihenfolge: 1
 premium: true
 preview: Atemnot in der palliativen Situation erfordert ein anderes Denken als in der Akutpflege. Dieser Fall zeigt Symptomkontrolle, Prioritäten und typische Prüfungsentscheidungen.
+einsatzbereich: "Palliative Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

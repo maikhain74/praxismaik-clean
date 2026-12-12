@@ -15,7 +15,20 @@ if (!slug) {
 
 const pruefungen = await getCollection('pruefung');
 
-const sortiertePruefungen = [...pruefungen].sort((a, b) => {
+const ausgewaehlterFall = pruefungen.find(
+  (item) => item.slug === slug
+);
+
+const istPraxisanleiterZielgruppe =
+  ausgewaehlterFall?.data.topic === 'praxisanleitung';
+
+const zielgruppenFaelle = pruefungen.filter(
+  (item) =>
+    (item.data.topic === 'praxisanleitung') ===
+    istPraxisanleiterZielgruppe
+);
+
+const sortiertePruefungen = [...zielgruppenFaelle].sort((a, b) => {
   const topicCompare = (a.data.topic ?? '').localeCompare(b.data.topic ?? '');
   if (topicCompare !== 0) return topicCompare;
 
@@ -103,13 +116,14 @@ const showFullContent =
   devUnlock ||
   hasRequiredPremium;
 
-const referer = Astro.request.headers.get('referer') ?? '';
-const sameOriginReferer = referer.startsWith(Astro.url.origin) ? referer : '';
+const backHref = isPraxisanleiterFall
+  ? '/praxisanleitung/faelle/'
+  : '/pruefung/fallbeispiele/';
 
-const backHref = sameOriginReferer || '/pruefung';
-const backLabel = sameOriginReferer.includes('/themen/')
-  ? '← Zurück zum Thema'
-  : '← Zurück zu den Prüfungsfällen';
+const backLabel = isPraxisanleiterFall
+  ? '← Zurück zu den Praxisanleiter-Fällen'
+  : '← Zurück zu den Prüfungsfallbeispielen';
+
 ---
 
 <BaseLayout
@@ -166,6 +180,10 @@ const backLabel = sameOriginReferer.includes('/themen/')
   class="markdown-content"
   id="markdown-content"
 >
+  <div class="fall-progress">
+    Fall {aktuellerIndex + 1} von {sortiertePruefungen.length}
+  </div>
+
   <Content />
 </section>
 

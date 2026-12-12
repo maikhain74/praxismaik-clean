@@ -7,9 +7,7 @@ premium: true
 preview: Zeitdruck und viele Aufgaben führen bei Auszubildenden häufig zu Überforderung. Dieser Fall zeigt, wie Praxisanleitende Sicherheit, Struktur und Handlungskompetenz fördern.
 ---
 
-<div class="fall-progress">
-  Fall 5 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

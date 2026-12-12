@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Eine Unterzuckerung kann schnell lebensbedrohlich werden. Dieser Fall zeigt typische Prüfungsentscheidungen bei akuter Gefährdung und Sturzereignis.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

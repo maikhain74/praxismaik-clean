@@ -5,11 +5,10 @@ topic: wunden-schmerz-dekubitus
 reihenfolge: 1
 premium: true
 preview: Neurodermitis bei Säuglingen erfordert konsequente Hautpflege und gutes Juckreizmanagement. Dieser Fall zeigt typische Prüfungsentscheidungen und häufige Fehler.
+einsatzbereich: "Pädiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

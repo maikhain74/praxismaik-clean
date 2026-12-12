@@ -5,11 +5,10 @@ topic: pflegeprozess
 reihenfolge: 1
 premium: true
 preview: Eine ältere Patientin mit Sturzrisiko und überlasteten Angehörigen zeigt, wie wichtig Pflegeplanung, Risikoerkennung und Anpassung der Versorgung sind.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

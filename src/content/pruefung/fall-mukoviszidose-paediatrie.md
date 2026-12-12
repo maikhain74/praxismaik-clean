@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Mukoviszidose stellt hohe Anforderungen an Atemtherapie und Sekretmanagement. Dieser Fall zeigt typische Prüfungsentscheidungen und häufige Fehler in der Versorgung.
+einsatzbereich: "Pädiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

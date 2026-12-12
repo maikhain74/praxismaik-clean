@@ -2,7 +2,10 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCollection } from "../../../lib/content-kompatibilitaet";
 
-const pruefung = await getCollection("pruefung");
+const pruefung = await getCollection(
+  "pruefung",
+  (item) => item.data.topic !== "praxisanleitung"
+);
 
 const groupedPruefung = pruefung.reduce((groups, item) => {
   const einsatzbereich = item.data.einsatzbereich || "Sonstige";
@@ -18,7 +21,9 @@ const groupedPruefung = pruefung.reduce((groups, item) => {
 const einsatzbereiche = Object.entries(groupedPruefung)
   .map(([einsatzbereich, items]) => ({
     einsatzbereich,
-    items: items.sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999)),
+    items: items.sort((a, b) => (a.data.reihenfolge ?? 999) -
+      (b.data.reihenfolge ?? 999) ||
+      a.data.title.localeCompare(b.data.title, "de")),
   }))
   .sort((a, b) => a.einsatzbereich.localeCompare(b.einsatzbereich));
 

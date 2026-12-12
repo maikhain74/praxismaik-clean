@@ -7,9 +7,7 @@ premium: true
 preview: Hygienefehler gehören zu den häufigsten Risiken im Pflegealltag. Dieser Fall zeigt, wie Praxisanleitende fachlich korrekt reagieren und nachhaltige Lernprozesse fördern.
 ---
 
-<div class="fall-progress">
-  Fall 4 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

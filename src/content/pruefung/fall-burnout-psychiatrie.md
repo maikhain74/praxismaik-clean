@@ -5,11 +5,10 @@ topic: ethik
 reihenfolge: 1
 premium: true
 preview: Psychische Erschöpfung erfordert nicht nur Wissen, sondern vor allem die richtige Gesprächsführung und Haltung. Dieser Fall zeigt typische Prüfungsentscheidungen im Umgang mit belasteten Patienten.
+einsatzbereich: "Psychiatrische Versorgung"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

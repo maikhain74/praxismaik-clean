@@ -5,11 +5,10 @@ topic: pflegeprozess
 reihenfolge: 1
 premium: true
 preview: Nach einem Schlaganfall steht die Förderung der Selbstständigkeit im Mittelpunkt. Dieser Fall zeigt typische Prüfungsentscheidungen zur Pflegeplanung und Unterstützung im Alltag.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

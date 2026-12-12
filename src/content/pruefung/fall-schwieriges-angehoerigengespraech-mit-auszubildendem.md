@@ -7,9 +7,7 @@ premium: true
 preview: Angehörigengespräche gehören zu den anspruchsvollsten Situationen im Pflegealltag. Dieser Fall zeigt, wie Praxisanleitende Auszubildende professionell begleiten.
 ---
 
-<div class="fall-progress">
-  Fall 9 von 10
-</div>
+
 
 <div class="fall-block fall-situation">
 

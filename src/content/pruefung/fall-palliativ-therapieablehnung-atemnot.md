@@ -5,11 +5,10 @@ topic: palliative-care
 reihenfolge: 5
 premium: true
 preview: Eine Patientin mit fortgeschrittener Tumorerkrankung lehnt trotz zunehmender Atemnot eine Krankenhauseinweisung ab. Dieser Fall trainiert den Umgang mit Patientenwillen, akuter Symptomlast und Angehörigenkonflikten.
+einsatzbereich: "Palliative Versorgung"
 ---
 
-<div class="fall-progress">
-  Premium-Prüfungsfall · Palliative Care
-</div>
+
 
 <div class="fall-block fall-situation">
 

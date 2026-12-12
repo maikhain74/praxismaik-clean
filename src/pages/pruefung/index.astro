@@ -7,7 +7,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "../../lib/content-kompatibilitaet";
 import { createSupabaseServerClient } from "../../lib/supabase-server";
 
-const pruefungen = await getCollection("pruefung");
+const pruefungen = await getCollection(
+  "pruefung",
+  (item) => item.data.topic !== "praxisanleitung"
+);
 
 const sortedPruefungen = [...pruefungen].sort((a, b) => {
   const topicCompare = (a.data.topic ?? "").localeCompare(b.data.topic ?? "");

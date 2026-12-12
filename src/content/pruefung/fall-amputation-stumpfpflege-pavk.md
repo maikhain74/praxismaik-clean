@@ -5,11 +5,10 @@ topic: wunden-schmerz-dekubitus
 reihenfolge: 1
 premium: true
 preview: Nach einer Amputation entscheidet die richtige Wundversorgung über Heilung und Komplikationen. Dieser Fall zeigt typische Risiken, Pflegeentscheidungen und Prüfungslogik.
+einsatzbereich: "Ambulante Pflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

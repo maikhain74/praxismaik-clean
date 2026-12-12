@@ -5,11 +5,10 @@ topic: ethik
 reihenfolge: 1
 premium: true
 preview: Eingeschränkte Selbstbestimmung ist ein zentrales Thema in der Pflege. Dieser Fall zeigt, wie Autonomie und Sicherheit professionell abgewogen werden.
+einsatzbereich: "Stationäre Langzeitpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 

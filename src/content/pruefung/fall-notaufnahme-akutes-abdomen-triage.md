@@ -5,11 +5,10 @@ topic: behandlung
 reihenfolge: 1
 premium: true
 preview: Ein akutes Abdomen ist ein medizinischer Notfall, bei dem schnelle Einschätzung und Priorisierung entscheidend sind. Dieser Fall zeigt typische Prüfungsentscheidungen.
+einsatzbereich: "Stationäre Akutpflege"
 ---
 
-<div class="fall-progress">
-  Fall 1 von 35
-</div>
+
 
 <div class="fall-block fall-situation">
 
