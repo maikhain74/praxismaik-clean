@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "Kompetenzbereiche der generalistischen Pflegeausbildung einfach erklärt";
+const title = "5 Kompetenzbereiche der Pflege: Einfach erklärt mit Beispielen";
 const description =
-  "Die 5 Kompetenzbereiche der generalistischen Pflegeausbildung verständlich erklärt: Pflegeprozess, Kommunikation, Teamarbeit, Recht, Ethik und Reflexion für die Abschlussprüfung.";
+  "Die 5 Kompetenzbereiche der Pflegeausbildung nach PflAPrV einfach erklärt. Mit Praxisbeispielen, Prüfungsfragen und Fallbeispielen für dein Pflegeexamen.";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -19,6 +19,94 @@ const description =
         erkennst du schneller, was in Fallsituationen wirklich gefragt ist.
       </p>
     </header>
+
+    
+    <section class="competence-overview">
+
+      <h2>Die 5 Kompetenzbereiche auf einen Blick</h2>
+
+      <p>
+        Die Grundlage bildet Anlage 2 der
+        Pflegeberufe-Ausbildungs- und Prüfungsverordnung
+        (PflAPrV). Die folgende Übersicht fasst die
+        offiziellen Kompetenzbereiche verständlich zusammen.
+      </p>
+
+      <nav class="competence-quicklinks"
+           aria-label="Übersicht der fünf Kompetenzbereiche">
+
+        <a href="#kompetenzbereich-1">
+          <span class="competence-number">I</span>
+          <div>
+            <strong>Pflegeprozess und Pflegediagnostik</strong>
+            <small>Pflege planen, durchführen und evaluieren.</small>
+          </div>
+          <span aria-hidden="true">↓</span>
+        </a>
+
+        <a href="#kompetenzbereich-2">
+          <span class="competence-number">II</span>
+          <div>
+            <strong>Kommunikation und Beratung</strong>
+            <small>Menschen personen- und situationsgerecht begleiten.</small>
+          </div>
+          <span aria-hidden="true">↓</span>
+        </a>
+
+        <a href="#kompetenzbereich-3">
+          <span class="competence-number">III</span>
+          <div>
+            <strong>Intra- und interprofessionelles Handeln</strong>
+            <small>Im Pflegeteam und mit anderen Berufsgruppen zusammenarbeiten.</small>
+          </div>
+          <span aria-hidden="true">↓</span>
+        </a>
+
+        <a href="#kompetenzbereich-4">
+          <span class="competence-number">IV</span>
+          <div>
+            <strong>Recht, Ethik und Qualität</strong>
+            <small>Das eigene Handeln rechtlich und ethisch begründen.</small>
+          </div>
+          <span aria-hidden="true">↓</span>
+        </a>
+
+        <a href="#kompetenzbereich-5">
+          <span class="competence-number">V</span>
+          <div>
+            <strong>Pflegewissenschaft und berufliche Entwicklung</strong>
+            <small>Wissenschaftliche Erkenntnisse nutzen und das eigene Handeln reflektieren.</small>
+          </div>
+          <span aria-hidden="true">↓</span>
+        </a>
+
+      </nav>
+
+      <p class="competence-source">
+        Rechtsgrundlage:
+        <a href="https://www.gesetze-im-internet.de/pflaprv/anlage_2.html">
+          Anlage 2 der PflAPrV
+        </a>
+      </p>
+
+    </section>
+
+    <section class="competence-premium-intro">
+
+      <div>
+        <h2>Kompetenzbereiche verstehen und anwenden</h2>
+        <p>
+          Vertiefe dein Wissen mit Lernskripten,
+          Prüfungsfällen und weiteren Lernmaterialien
+          für deine Pflegeausbildung.
+        </p>
+      </div>
+
+      <a href="/premium/" class="competence-premium-button">
+        Premium entdecken
+      </a>
+
+    </section>
 
     <section class="competence-intro-box">
       <h2>Warum sind die Kompetenzbereiche wichtig?</h2>
@@ -37,7 +125,7 @@ const description =
     </section>
 
     <section class="competence-list">
-      <article class="competence-card">
+      <article class="competence-card" id="kompetenzbereich-1">
         <span>Kompetenzbereich I</span>
         <h2>Pflegeprozess und Pflegediagnostik</h2>
 
@@ -57,7 +145,22 @@ const description =
           <li>Evaluation</li>
         </ul>
 
-        <div class="competence-links">
+        
+          <p>Der Kompetenzbereich umfasst akute und dauerhafte
+          Pflegesituationen bei Menschen aller Altersstufen.
+          Dazu gehören auch Prävention, Gesundheitsförderung,
+          Notfallsituationen, Lebensgestaltung und die
+          Förderung von Selbstbestimmung.</p>
+
+          <div class="competence-example">
+            <h3>Beispiel aus der Pflegepraxis</h3>
+            <p>Eine Patientin benötigt nach einer Hüftoperation
+          Unterstützung bei der Mobilisation. Du erhebst
+          ihren Pflegebedarf, erkennst Risiken und Ressourcen,
+          planst geeignete Maßnahmen und überprüfst deren Wirkung.</p>
+          </div>
+
+          <div class="competence-links">
           <h3>Kompetenzbereich I vertiefen</h3>
           <a href="/themen/pflegeausbildung/kompetenzbereich-1/">Kompetenzbereich I einfach erklärt</a>
           <a href="/themen/pflegeausbildung/kompetenzbereich-1-pflegepruefung/">Kompetenzbereich I in der Pflegeprüfung</a>
@@ -70,7 +173,7 @@ const description =
         </p>
       </article>
 
-      <article class="competence-card">
+      <article class="competence-card" id="kompetenzbereich-2">
         <span>Kompetenzbereich II</span>
         <h2>Kommunikation und Beratung</h2>
 
@@ -90,7 +193,22 @@ const description =
           <li>Konfliktgespräche</li>
         </ul>
 
-        <div class="competence-links">
+        
+          <p>Kommunikation und Beratung müssen an die Person,
+          ihre Bedürfnisse und die jeweilige Situation
+          angepasst werden. Auch ethisch reflektiertes
+          Handeln und gemeinsame Entscheidungsfindung
+          gehören zu diesem Kompetenzbereich.</p>
+
+          <div class="competence-example">
+            <h3>Beispiel aus der Pflegepraxis</h3>
+            <p>Ein Bewohner mit Demenz lehnt die Körperpflege ab.
+          Du versuchst, seine Bedürfnisse zu verstehen,
+          passt deine Kommunikation an und suchst gemeinsam
+          mit ihm nach einer akzeptablen Lösung.</p>
+          </div>
+
+          <div class="competence-links">
           <h3>Kompetenzbereich II vertiefen</h3>
           <a href="/themen/pflegeausbildung/kompetenzbereich-2/">Kompetenzbereich II einfach erklärt</a>
           <a href="/themen/pflegeausbildung/kompetenzbereich-2-pflegepruefung/">Kompetenzbereich II in der Pflegeprüfung</a>
@@ -103,9 +221,9 @@ const description =
         </p>
       </article>
 
-      <article class="competence-card">
+      <article class="competence-card" id="kompetenzbereich-3">
         <span>Kompetenzbereich III</span>
-        <h2>Interprofessionelles Handeln</h2>
+        <h2>Intra- und interprofessionelles Handeln</h2>
 
         <p>
           Pflege findet nie allein statt. In diesem Bereich geht es um
@@ -123,7 +241,25 @@ const description =
           <li>Informationsweitergabe</li>
         </ul>
 
-        <div class="competence-links">
+        
+          <p>Intraprofessionelles Handeln bezeichnet die
+          Zusammenarbeit innerhalb der eigenen Berufsgruppe.
+          Interprofessionelles Handeln beschreibt die
+          Zusammenarbeit verschiedener Berufsgruppen.
+          Auch die verantwortliche Aufgabenverteilung und
+          die Durchführung ärztlich angeordneter Maßnahmen
+          gehören zu diesem Bereich.</p>
+
+          <div class="competence-example">
+            <h3>Beispiel aus der Pflegepraxis</h3>
+            <p>Bei einer Patientin verschlechtert sich der
+          Gesundheitszustand. Du gibst relevante Beobachtungen
+          strukturiert weiter, stimmst dich mit dem Pflegeteam
+          und dem ärztlichen Dienst ab und beachtest die
+          jeweiligen Verantwortungsbereiche.</p>
+          </div>
+
+          <div class="competence-links">
   <h3>Kompetenzbereich III vertiefen</h3>
   <a href="/themen/pflegeausbildung/kompetenzbereich-3/">Kompetenzbereich III einfach erklärt</a>
   <a href="/themen/pflegeausbildung/kompetenzbereich-3-pflegepruefung/">Kompetenzbereich III in der Pflegeprüfung</a>
@@ -136,7 +272,7 @@ const description =
         </p>
       </article>
 
-      <article class="competence-card">
+      <article class="competence-card" id="kompetenzbereich-4">
         <span>Kompetenzbereich IV</span>
         <h2>Recht, Ethik und Qualität</h2>
 
@@ -156,7 +292,23 @@ const description =
           <li>Qualitätssicherung</li>
         </ul>
 
-        <div class="competence-links">
+        
+          <p>Neben rechtlichen und ethischen Grundlagen
+          berücksichtigt dieser Kompetenzbereich die
+          Qualitätssicherung, institutionelle Rahmenbedingungen,
+          gesellschaftliche Entwicklungen sowie ökonomische
+          und ökologische Anforderungen.</p>
+
+          <div class="competence-example">
+            <h3>Beispiel aus der Pflegepraxis</h3>
+            <p>Angehörige verlangen ein Bettgitter, um einen
+          Bewohner vor Stürzen zu schützen. Du prüfst die
+          rechtlichen Voraussetzungen, berücksichtigst
+          seine Selbstbestimmung und suchst nach geeigneten
+          weniger einschränkenden Alternativen.</p>
+          </div>
+
+          <div class="competence-links">
   <h3>Kompetenzbereich IV vertiefen</h3>
   <a href="/themen/pflegeausbildung/kompetenzbereich-4/">Kompetenzbereich IV einfach erklärt</a>
   <a href="/themen/pflegeausbildung/kompetenzbereich-4-pflegepruefung/">Kompetenzbereich IV in der Pflegeprüfung</a>
@@ -169,9 +321,9 @@ const description =
         </p>
       </article>
 
-      <article class="competence-card">
+      <article class="competence-card" id="kompetenzbereich-5">
         <span>Kompetenzbereich V</span>
-        <h2>Reflexion und Weiterentwicklung</h2>
+        <h2>Pflegewissenschaft, Reflexion und Weiterentwicklung</h2>
 
         <p>
           Pflegefachpersonen müssen ihr eigenes Handeln reflektieren. Dazu gehört,
@@ -181,6 +333,9 @@ const description =
 
         <h3>Typische Prüfungsthemen</h3>
         <ul>
+          <li>Pflegewissenschaft</li>
+          <li>Evidenzbasiertes Pflegehandeln</li>
+          <li>Pflegetheorien und Pflegemodelle</li>
           <li>Selbstreflexion</li>
           <li>Fehlerkultur</li>
           <li>Stress und Belastung</li>
@@ -189,7 +344,24 @@ const description =
           <li>Umgang mit schwierigen Situationen</li>
         </ul>
 
-        <div class="competence-links">
+        
+          <p>Ein zentraler Bestandteil ist die Ausrichtung
+          des Pflegehandelns an wissenschaftlichen Erkenntnissen,
+          pflegewissenschaftlichen Forschungsergebnissen,
+          Theorien und Modellen. Hinzu kommen lebenslanges
+          Lernen, berufsethische Verantwortung und die
+          Entwicklung des professionellen Selbstverständnisses.</p>
+
+          <div class="competence-example">
+            <h3>Beispiel aus der Pflegepraxis</h3>
+            <p>Im Pflegeteam wird eine Maßnahme ausschließlich
+          damit begründet, dass sie schon immer so durchgeführt
+          wurde. Du hinterfragst diese Begründung, prüfst
+          aktuelle fachliche Erkenntnisse und leitest daraus
+          eine begründete Handlungsempfehlung ab.</p>
+          </div>
+
+          <div class="competence-links">
   <h3>Kompetenzbereich V vertiefen</h3>
   <a href="/themen/pflegeausbildung/kompetenzbereich-5/">Kompetenzbereich V einfach erklärt</a>
   <a href="/themen/pflegeausbildung/kompetenzbereich-5-pflegepruefung/">Kompetenzbereich V in der Pflegeprüfung</a>
@@ -198,9 +370,25 @@ const description =
 </div>
 
         <p class="competence-rule">
-          Merksatz: Kompetenzbereich V fragt, ob du aus Erfahrungen lernen kannst.
+          Merksatz: Kompetenzbereich V fragt, ob du dein Pflegehandeln wissenschaftlich und berufsethisch begründen, reflektieren und weiterentwickeln kannst.
         </p>
       </article>
+    </section>
+
+    <section class="competence-intro-box">
+      <h2>Wie hängen die Kompetenzbereiche zusammen?</h2>
+      <p>
+        In einer realen Pflegesituation greifen häufig mehrere
+        Kompetenzbereiche ineinander. Eine ethische Entscheidung
+        kann beispielsweise Kommunikation, rechtliche Abwägungen,
+        pflegerische Entscheidungen und wissenschaftliche
+        Begründungen erfordern.
+      </p>
+      <p>
+        Entscheidend ist deshalb nicht nur die Zuordnung zu
+        einem Kompetenzbereich, sondern die fachlich
+        nachvollziehbare Begründung deines Handelns.
+      </p>
     </section>
 
     <section class="competence-final">
@@ -214,9 +402,9 @@ const description =
       </p>
 
       <div class="competence-actions">
-        <a href="/pruefung/" class="btn">Prüfungsfälle ansehen</a>
+        <a href="/pruefung/fallbeispiele/" class="btn secondary">Prüfungsfälle ansehen</a>
         <a href="/visuelle-lernkarten" class="btn secondary">Lernkarten ansehen</a>
-        <a href="/premium/" class="btn secondary">Premium ansehen</a>
+        <a href="/premium/" class="competence-premium-button">Premium entdecken</a>
       </div>
     </section>
   </section>
@@ -264,8 +452,8 @@ const description =
     margin: 2rem 0;
     padding: 1.6rem;
     border-radius: 22px;
-    background: #f8fbff;
-    border: 1px solid #dbe7f5;
+    background: #fffaf4;
+    border: 1px solid #ead8c4;
   }
 
   .competence-intro-box h2,
@@ -328,8 +516,8 @@ const description =
     margin-top: 1.3rem;
     padding: 1rem;
     border-radius: 18px;
-    background: #f8fbff;
-    border: 1px solid #dbe7f5;
+    background: #fffaf4;
+    border: 1px solid #ead8c4;
   }
 
   .competence-links h3 {
@@ -379,4 +567,159 @@ const description =
       flex-direction: column;
     }
   }
+
+
+  .competence-hero {
+    max-width: none;
+  }
+
+  .competence-overview {
+    padding: 1.6rem;
+    background: #fffaf4;
+    border: 1px solid #ead8c4;
+    border-radius: 22px;
+  }
+
+  .competence-overview h2 {
+    margin-top: 0;
+    color: #18324a;
+  }
+
+  .competence-overview p {
+    line-height: 1.65;
+  }
+
+  .competence-quicklinks {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .competence-quicklinks a {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid #ead8c4;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #18324a;
+    text-decoration: none;
+  }
+
+  .competence-quicklinks a:hover {
+    background: #fff4e8;
+    border-color: #e67e22;
+  }
+
+  .competence-number {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    border-radius: 10px;
+    background: #f3e2d0;
+    color: #9a3412;
+    font-weight: 800;
+  }
+
+  .competence-quicklinks small {
+    display: block;
+    margin-top: 4px;
+    color: #556270;
+    line-height: 1.5;
+  }
+
+  .competence-source {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+  }
+
+  .competence-source a {
+    color: #9a3412;
+    text-decoration: underline;
+  }
+
+  .competence-premium-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid #ead8c4;
+    border-radius: 16px;
+    background: #fffaf4;
+  }
+
+  .competence-premium-intro h2 {
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+  }
+
+  .competence-premium-intro p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .competence-premium-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: #b85e17;
+    color: #ffffff !important;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+
+  .competence-premium-button:hover {
+    background: #9a4910;
+  }
+
+  .competence-premium-button:focus-visible,
+  .competence-quicklinks a:focus-visible {
+    outline: 3px solid #b85e17;
+    outline-offset: 3px;
+  }
+
+  .competence-example {
+    margin: 18px 0;
+    padding: 16px;
+    border-left: 4px solid #e67e22;
+    border-radius: 8px;
+    background: #fffaf4;
+  }
+
+  .competence-example h3 {
+    margin-top: 0;
+  }
+
+  .competence-example p {
+    margin-bottom: 0;
+  }
+
+  .competence-card {
+    scroll-margin-top: 90px;
+  }
+
+  @media (max-width: 640px) {
+
+    .competence-overview {
+      padding: 1rem;
+    }
+
+    .competence-premium-intro {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .competence-quicklinks a {
+      gap: 10px;
+    }
+
+  }
+
 </style>

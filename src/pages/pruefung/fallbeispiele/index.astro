@@ -30,8 +30,8 @@ const levelLabels = {
 ---
 
 <BaseLayout
-  title="Prüfungsfallbeispiele | PraxisMaik"
-  description="Prüfungsnahe Fallbeispiele für die generalistische Pflegeausbildung, geordnet nach Einsatzbereich."
+  title="Pflegeprüfung: Fallbeispiele für die Generalistik | PraxisMaik"
+  description="Bereite dich gezielt auf deine Zwischenprüfung und dein Pflegeexamen vor. Prüfungsnahe Fallbeispiele für die generalistische Pflegeausbildung."
 >
   <section class="pruefung-fall-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -43,13 +43,65 @@ const levelLabels = {
     </nav>
 
     <header class="pruefung-fall-hero">
-      <span class="pruefung-fall-eyebrow">Premium-Prüfungsbereich</span>
-      <h1>Prüfungsfallbeispiele</h1>
-      <p class="pruefung-fall-lead">
-        Trainiere typische Entscheidungssituationen für die generalistische Pflegeausbildung.
-        Die Fälle sind nach Einsatzbereich geordnet, damit du realitätsnah und strukturiert üben kannst.
-      </p>
+
+      <span class="pruefung-fall-eyebrow">
+        Deine Vorbereitung auf die Pflegeprüfung
+      </span>
+
+      <h1>
+        Prüfungsfallbeispiele für die generalistische Pflegeausbildung
+      </h1>
+
+      <div class="pruefung-fall-hero-columns">
+
+        <div class="pruefung-fall-hero-content">
+
+          <p class="pruefung-fall-lead">
+            Bereite dich gezielt auf deine Zwischenprüfung
+            und dein Pflegeexamen vor. Trainiere mit
+            praxisnahen Pflegesituationen und entwickle
+            dein klinisches Denken.
+          </p>
+
+          <ul class="pruefung-fall-benefits">
+            <li>Pflegerische Probleme erkennen</li>
+            <li>Prioritäten richtig setzen</li>
+            <li>Pflegerische Maßnahmen begründen</li>
+            <li>Prüfungsnahes Denken trainieren</li>
+          </ul>
+
+        </div>
+
+        <div class="pruefung-fall-premium-cta">
+
+          <h2>Bereite dich gezielt auf deine Prüfung vor</h2>
+
+          <p>
+            Entdecke den vollständigen Prüfungsbereich
+            und weitere Lernmaterialien mit PraxisMaik Premium.
+          </p>
+
+          <a href="/premium" class="pruefung-fall-premium-button">
+            Premium entdecken
+          </a>
+
+        </div>
+
+      </div>
+
     </header>
+
+    <div class="pruefung-fall-overview-heading">
+
+      <h2>Prüfungsfälle nach Einsatzbereich</h2>
+
+      <p>
+        Wähle einen Einsatzbereich und entdecke
+        die passenden Prüfungsfallbeispiele.
+        Kostenpflichtige Inhalte sind als Premium gekennzeichnet.
+      </p>
+
+    </div>
 
     {einsatzbereiche.length === 0 ? (
       <section class="pruefung-fall-empty">
@@ -108,3 +160,173 @@ const levelLabels = {
     )}
   </section>
 </BaseLayout>
+
+<style>
+
+  .pruefung-fall-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+  }
+
+  .pruefung-fall-benefits li {
+    position: relative;
+    padding-left: 28px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .pruefung-fall-benefits li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #b85e17;
+    font-weight: 700;
+  }
+
+  .pruefung-fall-premium-cta {
+    background: #fffaf4;
+    border: 1px solid #ead8c4;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+
+  .pruefung-fall-premium-cta h2 {
+    font-size: 1.3rem;
+    margin: 0 0 10px;
+  }
+
+  .pruefung-fall-premium-cta p {
+    margin: 0 0 18px;
+    line-height: 1.65;
+  }
+
+  .pruefung-fall-premium-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: #e67e22;
+    color: #ffffff !important;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background 0.2s ease;
+  }
+
+  .pruefung-fall-premium-button:hover {
+    background: #b85e17;
+  }
+
+  .pruefung-fall-premium-button:focus-visible {
+    outline: 3px solid #b85e17;
+    outline-offset: 4px;
+  }
+
+  .pruefung-fall-overview-heading {
+    margin: 32px 0 20px;
+  }
+
+  .pruefung-fall-overview-heading h2 {
+    margin-bottom: 8px;
+  }
+
+  .pruefung-fall-overview-heading p {
+    line-height: 1.65;
+  }
+
+  @media (max-width: 640px) {
+
+    .pruefung-fall-benefits {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .pruefung-fall-premium-cta {
+      padding: 18px;
+    }
+
+    .pruefung-fall-premium-button {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+  }
+
+
+
+  /* Kompakter zweispaltiger Seitenkopf */
+
+  .pruefung-fall-page .pruefung-fall-hero {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    background: transparent;
+    padding: 0;
+    margin-bottom: 24px;
+  }
+
+  .pruefung-fall-hero h1 {
+    max-width: none;
+    margin-bottom: 20px;
+  }
+
+  .pruefung-fall-hero .pruefung-fall-eyebrow {
+    background: #f3e2d0;
+    color: #a65312;
+  }
+
+  .pruefung-fall-hero-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .pruefung-fall-hero-content {
+    min-width: 0;
+  }
+
+  .pruefung-fall-hero-content .pruefung-fall-lead {
+    max-width: none;
+    margin: 0 0 16px;
+  }
+
+  .pruefung-fall-hero-content .pruefung-fall-benefits {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .pruefung-fall-hero-columns .pruefung-fall-premium-cta {
+    margin: 0;
+    padding: 22px;
+  }
+
+  .pruefung-fall-premium-cta h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .pruefung-fall-overview-heading {
+    margin-top: 24px;
+  }
+
+  @media (max-width: 850px) {
+
+    .pruefung-fall-hero-columns {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .pruefung-fall-hero-columns .pruefung-fall-premium-cta {
+      padding: 18px;
+    }
+
+  }
+
+</style>

@@ -1,10 +1,10 @@
 ---
-title: Pflegeprobleme und Ressourcen erkennen
-description: Analyse von Pflegeproblemen und vorhandenen Ressourcen im Pflegeprozess.
+title: 'Pflegeprobleme und Ressourcen: Beispiele für die Pflegeplanung'
+description: Pflegeprobleme und Ressourcen erkennen, unterscheiden und richtig formulieren. Mit konkreten Beispielen, Pflegeplanung und Prüfungsfragen für die Pflegeausbildung.
 level: grundlagen
 ---
 
-# Pflegeprobleme und Ressourcen erkennen
+## Grundlagen für eine sichere Pflegeplanung
 
 Nachdem alle wichtigen Informationen in der [Informationssammlung](/themen/pflegeausbildung/pflegeprozess/informationssammlung/) gesammelt wurden, folgt im [Pflegeprozess](/themen/pflegeausbildung/pflegeprozess/pflegeprozess-grundlagen/) die Analyse der Situation.
 
@@ -38,7 +38,12 @@ Pflegeprobleme können aktuell bestehen oder zukünftig entstehen.
 - Angst
 - Unsicherheit
 - depressive Stimmung
-- Orientierungslosigkeit
+
+### Kognitive Pflegeprobleme
+
+- eingeschränkte Orientierung
+- Schwierigkeiten beim Erinnern
+- eingeschränktes Situationsverständnis
 
 ### Soziale Pflegeprobleme
 
@@ -94,6 +99,40 @@ Professionelle Pflege konzentriert sich nicht nur auf Probleme, sondern auch auf
 - Freundeskreis
 - stabiles soziales Umfeld
 
+## Pflegeprobleme und Ressourcen: konkrete Beispiele
+
+Pflegeprobleme und Ressourcen sollten immer individuell aus der Informationssammlung abgeleitet werden. Die folgende Tabelle zeigt mögliche Kombinationen.
+
+| Pflegeproblem | Mögliche Ressource |
+| --- | --- |
+| Eingeschränkte Mobilität | Kann mit dem Rollator kurze Strecken zurücklegen |
+| Unterstützungsbedarf bei der Körperpflege | Kann Gesicht und Oberkörper selbstständig waschen |
+| Eingeschränkte Selbstversorgung beim Anziehen | Kann den Oberkörper selbstständig ankleiden |
+| Unterstützungsbedarf bei der Nahrungsaufnahme | Kann vorbereitete Speisen selbstständig essen |
+| Erhöhtes Sturzrisiko | Kann die Rufanlage selbstständig bedienen |
+
+Diese Ressourcen dürfen nur in die Pflegeplanung übernommen werden, wenn sie bei der jeweiligen Person tatsächlich festgestellt wurden.
+
+## Wie formuliert man Pflegeprobleme richtig?
+
+Ein Pflegeproblem sollte konkret, nachvollziehbar und personenbezogen beschrieben werden.
+
+**Ungenaue Formulierung:**
+
+Herr Müller ist immobil.
+
+**Konkrete Formulierung:**
+
+Herr Müller benötigt aufgrund bewegungsabhängiger Schmerzen personelle Unterstützung beim Aufstehen aus dem Bett.
+
+**Passende Ressource:**
+
+Herr Müller kann sich im Bett selbstständig aufsetzen, sofern dies bei der Informationssammlung tatsächlich festgestellt wurde.
+
+Bei bestehenden Pflegeproblemen können das Problem, seine Einflussfaktoren, beobachtbare Symptome und vorhandene Ressourcen nach dem PESR-Schema beschrieben werden.
+
+Bei potenziellen Pflegeproblemen werden vorhandene Risikofaktoren beschrieben. Symptome eines noch nicht eingetretenen Problems dürfen nicht erfunden werden.
+
 ## Warum sind Ressourcen so wichtig?
 
 Ressourcen helfen dabei:
@@ -131,7 +170,6 @@ Folgende Informationen wurden gesammelt:
 
 - motiviert zur Mitarbeit
 - selbstständige Nahrungsaufnahme
-- gute Orientierung
 
 ## Zusammenhang mit dem Pflegeprozess
 
@@ -205,21 +243,9 @@ Dies beschreibt eine vorhandene Fähigkeit und damit eine Ressource.
 
 ---
 
-## So geht es jetzt weiter
+## Vom Pflegeproblem zur sicheren Pflegeplanung
 
-Du kennst jetzt die Grundlagen von Pflegeproblemen und Ressourcen und weißt, warum beide für den Pflegeprozess unverzichtbar sind.
-
-Für die generalistische Pflegeausbildung reicht dieses Wissen jedoch nicht aus.
-
-Im Pflegealltag, in der Praxisanleitung und spätestens in der praktischen Abschlussprüfung musst du Pflegeprobleme sicher erkennen, Ressourcen gezielt fördern und daraus fachlich begründete Entscheidungen ableiten können.
-
-Genau diese Kompetenzen entwickelst du jetzt im Premiumbereich.
-
-👉 Gute Pflege beginnt nicht mit auswendig gelerntem Wissen.
-
-👉 Gute Pflege beginnt mit dem richtigen Denken.
-
----
+Im anschließenden Premium-Lernbereich trainierst du anhand konkreter Pflegesituationen, wie du Pflegeprobleme und Ressourcen sicher erkennst, voneinander unterscheidest und deine Einschätzung gegenüber Praxisanleitern und Prüfern fachlich begründest.
 
 <!-- PREMIUM_START -->
 
@@ -292,12 +318,13 @@ Er benötigt Hilfe beim Anziehen, kann aber selbstständig essen und ist motivie
 Pflegeprobleme:
 
 - eingeschränkte Selbstversorgung beim Anziehen
-- eingeschränkte Mobilität
 
 Ressourcen:
 
 - selbstständige Nahrungsaufnahme
 - Motivation zur Mitarbeit
+
+Eine eingeschränkte Mobilität lässt sich aus den vorliegenden Informationen noch nicht sicher ableiten. Dafür sind weitere Beobachtungen und Informationen erforderlich.
 
 Die Ressourcen werden bewusst in die Pflegeplanung einbezogen, um die Selbstständigkeit möglichst lange zu erhalten und zu fördern.
 

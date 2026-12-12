@@ -1,6 +1,6 @@
 ---
 title: "Diabetes Pflegeplanung: vollständiges Beispiel, Ziele & Maßnahmen"
-description: "Was gehört in einen vollständigen Diabetespflegeplan? Beispiel mit Pflegeproblemen, Ressourcen, Pflegezielen, Maßnahmen und Evaluation für Ausbildung und Prüfung."
+description: "Pflegeplanung bei Diabetes mellitus mit konkreten Beispielen, Pflegeproblemen, Ressourcen, Pflegezielen, Maßnahmen und Evaluation für deine Pflegeprüfung."
 tags:
   - diabetes
   - pflegeplanung
@@ -12,7 +12,7 @@ cluster: stoffwechsel
 order: 3
 ---
 
-# Diabetes Pflegeplanung: vollständiges Beispiel
+## Grundlagen der Pflegeplanung bei Diabetes mellitus
 
 Eine Pflegeplanung bei Diabetes mellitus verbindet Pflegeprobleme, Ressourcen, Pflegeziele, konkrete Pflegemaßnahmen und die Evaluation zu einem nachvollziehbaren Pflegeprozess.
 
@@ -73,7 +73,7 @@ Herr Becker ist 68 Jahre alt und lebt mit Diabetes mellitus Typ 2.
 
 Seit einer Umstellung seiner Therapie soll er seinen Blutzucker regelmäßig selbst messen. Dabei fühlt er sich noch unsicher. Er kann das Blutzuckermessgerät grundsätzlich bedienen, benötigt jedoch Unterstützung bei der korrekten Durchführung und bei der Einordnung der gemessenen Werte.
 
-Herr Becker kann seine Beschwerden verständlich äußern und ist motiviert, die Blutzuckermessung künftig selbstständig durchzuführen.
+Herr Becker ist orientiert und ansprechbar. Er versteht die Anleitungen der Pflegefachperson, hat jedoch bisher nur wenig praktische Erfahrung mit der selbstständigen Blutzuckermessung. Er kann seine Beschwerden verständlich äußern und ist motiviert, die Blutzuckermessung künftig selbstständig durchzuführen.
 
 ### Pflegeproblem
 
@@ -95,9 +95,9 @@ Herr Becker
 
 ### Pflegeziel
 
-Herr Becker führt innerhalb von drei Tagen die Blutzuckermessung nach Anleitung korrekt durch.
+Herr Becker führt innerhalb von drei Tagen die Blutzuckermessung unter Beobachtung der Pflegefachperson hygienisch und technisch korrekt durch. Er benötigt dabei höchstens eine verbale Erinnerung an einzelne Handlungsschritte.
 
-Er kann außerdem typische Warnzeichen einer Hypoglykämie und Hyperglykämie benennen und weiß, dass auffällige Werte oder Beschwerden entsprechend der individuellen Therapievereinbarung weitergegeben beziehungsweise behandelt werden müssen.
+Innerhalb dieser drei Tage benennt Herr Becker jeweils mindestens zwei typische Warnzeichen einer Hypoglykämie und Hyperglykämie. Er erklärt anhand seines individuellen Therapieplans, wie er bei auffälligen Messwerten oder Beschwerden handeln und wann er Unterstützung anfordern muss.
 
 ### Pflegemaßnahmen
 
@@ -115,13 +115,31 @@ Er kann außerdem typische Warnzeichen einer Hypoglykämie und Hyperglykämie be
 
 Nach drei Tagen wird überprüft:
 
-- Führt Herr Becker die Blutzuckermessung korrekt durch?
-- Benötigt er weiterhin Anleitung oder Unterstützung?
-- Kann er typische Warnzeichen einer Hypoglykämie und Hyperglykämie benennen?
+- Führt Herr Becker die Blutzuckermessung hygienisch und technisch korrekt durch?
+- Benötigt er höchstens eine verbale Erinnerung an einzelne Handlungsschritte oder weiterhin umfangreichere Unterstützung?
+- Kann er jeweils mindestens zwei typische Warnzeichen einer Hypoglykämie und Hyperglykämie benennen?
 - Kann er erklären, wie er bei auffälligen Werten entsprechend seiner individuellen Vereinbarungen handeln soll?
 - Wurde das formulierte Pflegeziel erreicht?
 
 Wurde das Ziel nicht erreicht, werden Pflegeziel und Maßnahmen überprüft und angepasst.
+
+## Diabetes-Pflegeplanung als Tabelle
+
+Die folgende Tabelle fasst das Beispiel von Herrn Becker zusammen. Sie zeigt, wie die einzelnen Bestandteile einer Pflegeplanung logisch miteinander verbunden werden.
+
+| Bestandteil | Konkretes Formulierungsbeispiel |
+| --- | --- |
+| Pflegeproblem (P) | Herr Becker ist bei der selbstständigen Blutzuckermessung und der Einordnung seiner Messwerte unsicher. |
+| Einflussfaktoren (E) | Kürzlich erfolgte Therapieumstellung und geringe praktische Erfahrung. |
+| Symptome (S) | Herr Becker äußert Unsicherheit und benötigt Unterstützung bei der Durchführung und Beurteilung der Messung. |
+| Ressourcen (R) | Er versteht Anleitungen, kann das Messgerät grundsätzlich bedienen und ist lernmotiviert. |
+| Pflegeziel | Innerhalb von drei Tagen führt Herr Becker die Messung hygienisch und technisch korrekt durch und benötigt höchstens eine verbale Erinnerung. |
+| Pflegemaßnahmen | Messung demonstrieren, angeleitet üben, Handlungsschritte überprüfen und die Selbstständigkeit gezielt fördern. |
+| Evaluation | Nach drei Tagen die praktische Durchführung, den Unterstützungsbedarf und das Verständnis überprüfen. |
+
+Die ersten vier Bestandteile orientieren sich am PESR-Schema. Pflegeziele, Maßnahmen und Evaluation ergänzen die Pflegeproblemformulierung zur vollständigen Pflegeplanung.
+
+Die Formulierungen sind ein Lernbeispiel und müssen bei realen pflegebedürftigen Personen an deren individuellen Pflegebedarf angepasst werden.
 
 ## Zweites Beispiel: Risiko für Haut- und Fußprobleme
 
@@ -129,7 +147,7 @@ Bei Menschen mit Diabetes können je nach individueller Situation Veränderungen
 
 ### Pflegeziel
 
-Haut und Füße bleiben intakt. Auffälligkeiten werden frühzeitig erkannt und weitergegeben.
+Bei einer Person mit zunächst intakter Haut und erhöhtem Fußverletzungsrisiko kann ein Pflegeziel beispielsweise lauten: Bis zur nächsten Evaluation nach sieben Tagen treten keine neuen Hautverletzungen oder Druckstellen an den Füßen auf. Festgestellte Auffälligkeiten werden zeitnah dokumentiert und entsprechend ihrer Dringlichkeit weitergegeben.
 
 ### Pflegemaßnahmen
 
@@ -157,6 +175,12 @@ Mögliche weitere Schwerpunkte sind:
 ## Praxisbeispiel: erhöhte Blutzuckerwerte bei verminderter Nahrungsaufnahme
 
 Eine 75-jährige Bewohnerin eines Pflegeheims erhält eine blutzuckersenkende Therapie. In den vergangenen Tagen wurden wiederholt auffällige Blutzuckerwerte dokumentiert. Gleichzeitig isst und trinkt sie aufgrund eines akuten Infekts deutlich weniger als gewöhnlich.
+
+Ein akuter Infekt kann durch die körperliche Stressreaktion zu erhöhten Blutzuckerwerten führen. Gleichzeitig kann eine verminderte Nahrungsaufnahme insbesondere bei einer Behandlung mit Insulin oder Sulfonylharnstoffen das Risiko einer Hypoglykämie erhöhen.
+
+Deshalb müssen sowohl erhöhte als auch erniedrigte Blutzuckerwerte berücksichtigt werden. Die Pflegefachperson beurteilt die Gesamtsituation und veranlasst bei Bedarf eine zeitnahe ärztliche Rücksprache. Therapieänderungen erfolgen entsprechend der ärztlichen Anordnung beziehungsweise einem verbindlichen individuellen Therapieplan.
+
+Bei akuten Warnzeichen wie Bewusstseinsstörungen, ausgeprägter Atemveränderung oder einer erheblichen Verschlechterung des Allgemeinzustands ist unverzüglich entsprechend der Notfallsituation zu handeln.
 
 Jetzt reicht es nicht aus, lediglich die Blutzuckerwerte zu dokumentieren.
 
@@ -186,6 +210,10 @@ Ungünstig:
 **Der Blutzucker soll besser werden.**
 
 Besser ist ein konkretes und überprüfbares Ziel, das sich an der individuellen Situation und den vereinbarten Zielwerten orientiert.
+
+**Beispiel:** Herr Becker führt innerhalb von drei Tagen die Blutzuckermessung hygienisch und technisch korrekt durch und benötigt dabei höchstens eine verbale Erinnerung.
+
+Blutzuckerzielwerte müssen individuell festgelegt werden. Allgemeingültige Zielwerte ohne Berücksichtigung der Therapie, des Alters, der Begleiterkrankungen und des Hypoglykämierisikos sind für eine individuelle Pflegeplanung nicht geeignet.
 
 ### Fehler 3: Nur Maßnahmen auflisten
 
@@ -275,3 +303,13 @@ Entscheidend ist der Zusammenhang:
 **Pflegeproblem erkennen → Ressourcen berücksichtigen → Pflegeziel festlegen → passende Maßnahmen durchführen → Ergebnis evaluieren.**
 
 Wer diesen Zusammenhang versteht und fachlich begründen kann, kann eine Diabetes-Pflegeplanung auch auf neue Fallbeispiele in Ausbildung und Prüfung übertragen.
+
+## Diabetes-Pflegeplanung für die Pflegeprüfung vertiefen
+
+Du möchtest das Gelernte auf weitere Pflegesituationen übertragen und deine Entscheidungen in der Prüfung sicher begründen? Nutze dafür diese weiterführenden Lernangebote:
+
+- [Diabetes mellitus: Fallbeispiel mit Lösung](/themen/krankheitslehre/diabetes-fallbeispiel-mit-loesung/)
+- [Pflegeprobleme und Ressourcen erkennen und formulieren](/themen/pflegeausbildung/pflegeprozess/pflegeprobleme-ressourcen/)
+- [Prüfungsfallbeispiele für die generalistische Pflegeausbildung](/pruefung/fallbeispiele/)
+
+Mit [PraxisMaik Premium](/premium/) kannst du dein Wissen anhand weiterer Lernskripte, Prüfungsfälle und prüfungsnaher Aufgaben vertiefen.
