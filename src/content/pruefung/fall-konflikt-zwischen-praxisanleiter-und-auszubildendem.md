@@ -122,7 +122,7 @@ Meine Denkstruktur ist:
 
 Wie reagieren Sie als Praxisanleiter fachlich korrekt?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) Autorität betonen und Diskussion beenden</div>
   <div class="fall-answer-card">B) Konflikt ignorieren</div>
   <div class="fall-answer-card">C) Konfliktgespräch führen und Erwartungen klären</div>

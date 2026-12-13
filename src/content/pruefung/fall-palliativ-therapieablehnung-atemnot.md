@@ -236,7 +236,7 @@ Frau Berger lehnt eine Krankenhauseinweisung ausdrücklich ab. Gleichzeitig leid
 
 Welche Reaktion ist unter den beschriebenen Umständen **am ehesten fachlich richtig**?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) Dem Wunsch der Tochter folgen und die Patientin ohne weitere Klärung gegen ihren Willen einweisen lassen.</div>
   <div class="fall-answer-card">B) Die Ablehnung akzeptieren und deshalb auf weitere Einschätzung und Symptomlinderung verzichten.</div>
   <div class="fall-answer-card">C) Atemnot unmittelbar einschätzen und lindern, den Patientenwillen klären und unverzüglich das zuständige ärztliche Team einbeziehen.</div>

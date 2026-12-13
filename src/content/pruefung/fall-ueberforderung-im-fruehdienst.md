@@ -135,7 +135,7 @@ Meine Denkstruktur ist:
 
 Wie reagieren Sie als Praxisanleiter fachlich korrekt?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) Alle Aufgaben übernehmen</div>
   <div class="fall-answer-card">B) Die Auszubildende allein weiterarbeiten lassen</div>
   <div class="fall-answer-card">C) Gemeinsam priorisieren und strukturieren</div>

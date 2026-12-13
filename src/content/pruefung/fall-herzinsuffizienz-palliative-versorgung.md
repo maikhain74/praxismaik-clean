@@ -138,7 +138,7 @@ Frau Lehmann sitzt kurzatmig im Sessel und wirkt angespannt.
 
 Was ist Ihre **erste pflegerische Maßnahme**?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="B">
   <div class="fall-answer-card">A) Vitalzeichen messen</div>
   <div class="fall-answer-card">B) atemerleichternde Position einnehmen lassen</div>
   <div class="fall-answer-card">C) Gespräch über Krankheitsverlauf beginnen</div>

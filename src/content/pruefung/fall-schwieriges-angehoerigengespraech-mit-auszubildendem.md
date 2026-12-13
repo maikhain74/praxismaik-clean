@@ -127,7 +127,7 @@ Meine Denkstruktur ist:
 
 Wie reagieren Sie als Praxisanleiter fachlich korrekt?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) Angehörige als übertrieben darstellen</div>
   <div class="fall-answer-card">B) Gespräch nicht nachbesprechen</div>
   <div class="fall-answer-card">C) Gespräch gemeinsam reflektieren und Kommunikationsstrategien entwickeln</div>

@@ -382,53 +382,252 @@ const backLabel = isPraxisanleiterFall
 
   const answerGroups = document.querySelectorAll('.fall-answers');
 
+const learningModeButton = document.getElementById('learning-mode-button');
+const examModeButton = document.getElementById('exam-mode-button');
+
+let isExamMode = false;
+
+function updateAnswerFeedback() {
+  answerGroups.forEach((group) => {
+    const correctAnswer = group.getAttribute('data-correct-answer');
+    const cards = group.querySelectorAll('.fall-answer-card');
+
+    cards.forEach((card) => {
+      card.classList.remove('correct', 'wrong', 'disabled');
+
+      const selected = card.classList.contains('selected');
+
+      card.setAttribute('aria-pressed', String(selected));
+
+      if (isExamMode || !selected) {
+        return;
+      }
+
+      if (!correctAnswer || !/^[A-D]$/.test(correctAnswer)) {
+        return;
+      }
+
+      const answer = card.textContent?.trim().match(/^([A-D])\)/)?.[1];
+
+      if (!answer) {
+        return;
+      }
+
+      card.classList.add(
+        answer === correctAnswer ? 'correct' : 'wrong'
+      );
+    });
+
+    const feedback = group.querySelector('.answer-feedback');
+
+    if (feedback) {
+      const selected = group.querySelector('.fall-answer-card.selected');
+
+      if (isExamMode || !selected) {
+        feedback.textContent = '';
+      } else if (selected.classList.contains('correct')) {
+        feedback.textContent = 'Richtig! Deine Antwort ist korrekt.';
+      } else if (selected.classList.contains('wrong')) {
+        feedback.textContent = 'Noch nicht richtig. Versuche es erneut.';
+      } else {
+        feedback.textContent = 'Keine eindeutige Antwortbewertung verfügbar.';
+      }
+    }
+  });
+}
+
 answerGroups.forEach((group) => {
   const cards = group.querySelectorAll('.fall-answer-card');
   const checkButton = group.querySelector('.answer-check-button');
 
-  let selectedCard = null;
+  if (checkButton instanceof HTMLElement) {
+    checkButton.hidden = true;
+    checkButton.style.display = 'none';
+  }
+
+  const feedback = document.createElement('p');
+  feedback.className = 'answer-feedback';
+  feedback.setAttribute('role', 'status');
+  feedback.setAttribute('aria-live', 'polite');
+  group.appendChild(feedback);
 
   cards.forEach((card) => {
-    card.addEventListener('click', () => {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-pressed', 'false');
+
+    function selectAnswer() {
       cards.forEach((item) => {
-        item.classList.remove('selected');
+        item.classList.remove('selected', 'correct', 'wrong', 'disabled');
       });
 
-      selectedCard = card;
       card.classList.add('selected');
+      updateAnswerFeedback();
+    }
+
+    card.addEventListener('click', selectAnswer);
+
+    card.addEventListener('keydown', (event) => {
+      if (
+        event instanceof KeyboardEvent &&
+        (event.key === 'Enter' || event.key === ' ')
+      ) {
+        event.preventDefault();
+        selectAnswer();
+      }
     });
   });
+});
 
-  checkButton?.addEventListener('click', () => {
-    if (!selectedCard) {
-      alert('Bitte zuerst eine Antwort auswählen.');
+
+// PraxisMaik Inhaltsstruktur V2
+
+function prepareCaseContentStructure() {
+  const root = document.getElementById('markdown-content');
+
+  if (!root) return;
+
+  const blocks = root.querySelectorAll('details.fall-block');
+
+  blocks.forEach((detail) => {
+    const summary = detail.querySelector(':scope > summary');
+
+    if (!summary) return;
+
+    const label = (summary.textContent ?? '').trim();
+    const text = label.toLowerCase();
+
+    const isSolution =
+      detail.classList.contains('fall-bewertung') ||
+      detail.classList.contains('fall-loesung') ||
+      /lösung|loesung|begründung|bewertung|antwort anzeigen/.test(text);
+
+    if (isSolution) {
+      detail.classList.add('case-solution-panel');
       return;
     }
 
-    cards.forEach((item) => {
-      item.classList.add('disabled');
+    let sectionType = '';
+    let category = '';
 
-      const text = item.textContent?.trim() ?? '';
+    if (/^(dynamischer fallverlauf|dynamische fallentwicklung|dynamische fallsituation|fallverlauf)/.test(text)) {
+      sectionType = 'case-dynamic-section';
+      category = 'Dynamischer Fallverlauf';
+    } else if (
+      detail.classList.contains('fall-fragen') ||
+      /^(?:\d+\s+)?prüfungs(?:fragen|aufgaben|training)/.test(text) ||
+      /^(?:\d+\s+)?arbeitsaufträge/.test(text)
+    ) {
+      sectionType = 'case-question-section';
+      category = 'Prüfungstraining';
+    } else if (
+      /^(rechentraining|rechenaufgaben|rechenübungen)/.test(text)
+    ) {
+      sectionType = 'case-calculation-section';
+      category = 'Rechentraining';
+    } else if (
+      /^(pflegeplanung|ambulante sis|strukturierte informationssammlung|sis und|sis,)/.test(text)
+    ) {
+      sectionType = 'case-planning-section';
+      category = 'Pflegeprozess';
+    }
 
-      if (text.startsWith('C)')) {
-        item.classList.add('correct');
+    if (!sectionType) {
+      detail.classList.add('case-knowledge-panel');
+      return;
+    }
+
+    const section = document.createElement('section');
+
+    detail.getAttributeNames().forEach((name) => {
+      if (name !== 'open' && name !== 'name') {
+        const value = detail.getAttribute(name);
+
+        if (value !== null) {
+          section.setAttribute(name, value);
+        }
       }
     });
 
-    const selectedText = selectedCard.textContent?.trim() ?? '';
+    section.classList.add('case-open-section', sectionType);
 
-    if (selectedText.startsWith('C)')) {
-      selectedCard.classList.add('correct');
-    } else {
-      selectedCard.classList.add('wrong');
+    const header = document.createElement('header');
+    header.className = 'case-section-header';
+
+    const eyebrow = document.createElement('p');
+    eyebrow.className = 'case-section-category';
+    eyebrow.textContent = category;
+
+    const heading = document.createElement('h2');
+    heading.className = 'case-section-title';
+
+    heading.textContent = label
+      .replace(/\s+anzeigen$/i, '')
+      .trim();
+
+    header.appendChild(eyebrow);
+    header.appendChild(heading);
+
+    const content = document.createElement('div');
+    content.className = 'case-section-content';
+
+    Array.from(detail.childNodes).forEach((node) => {
+      if (node !== summary) {
+        content.appendChild(node);
+      }
+    });
+
+    const firstHeading = content.querySelector(':scope > h2');
+
+    if (firstHeading) {
+      const firstText = (firstHeading.textContent ?? '')
+        .trim()
+        .toLowerCase();
+
+      const titleText = (heading.textContent ?? '')
+        .trim()
+        .toLowerCase();
+
+      const isDuplicate =
+        firstText === titleText ||
+        (
+          sectionType === 'case-dynamic-section' &&
+          /^dynamischer fallverlauf\s+\d+$/.test(firstText) &&
+          titleText.startsWith(firstText)
+        ) ||
+        (
+          sectionType === 'case-question-section' &&
+          /^(prüfungsfragen|prüfungsaufgaben)$/.test(firstText)
+        ) ||
+        (
+          sectionType === 'case-calculation-section' &&
+          /^(?:\d+\.\s*)?rechenaufgaben$/.test(firstText)
+        );
+
+      if (isDuplicate && !firstHeading.id) {
+        firstHeading.remove();
+      }
     }
 
-    checkButton.disabled = true;
-    checkButton.textContent = 'Antwort geprüft';
+    section.appendChild(header);
+    section.appendChild(content);
+
+    detail.replaceWith(section);
   });
-});
-const learningModeButton = document.getElementById('learning-mode-button');
-const examModeButton = document.getElementById('exam-mode-button');
+
+  root.querySelectorAll(
+    '.case-question-section h3, .case-calculation-section h3'
+  ).forEach((heading) => {
+    const text = (heading.textContent ?? '').trim();
+
+    if (/^(aufgabe|rechenaufgabe)\s+\d+/i.test(text)) {
+      heading.classList.add('case-task-heading');
+    }
+  });
+}
+
+prepareCaseContentStructure();
+
 
 const allDetails = document.querySelectorAll('details');
 
@@ -436,23 +635,30 @@ const examHiddenElements = Array.from(allDetails).filter((detail) => {
   const summaryText = detail.querySelector('summary')?.textContent ?? '';
 
   return (
+    detail.classList.contains('fall-bewertung') ||
+    detail.classList.contains('fall-loesung') ||
     summaryText.includes('Antwort und Begründung') ||
-    summaryText.includes('Lösung anzeigen')
+    summaryText.includes('Lösung anzeigen') ||
+    summaryText.includes('Musterlösungen anzeigen')
   );
 });
 
-console.log('[exam mode elements found]', examHiddenElements.length);
-
 function activateLearningMode() {
+  isExamMode = false;
+
   learningModeButton?.classList.add('active');
   examModeButton?.classList.remove('active');
 
   examHiddenElements.forEach((element) => {
     element.classList.remove('exam-hidden');
   });
+
+  updateAnswerFeedback();
 }
 
 function activateExamMode() {
+  isExamMode = true;
+
   examModeButton?.classList.add('active');
   learningModeButton?.classList.remove('active');
 
@@ -460,6 +666,8 @@ function activateExamMode() {
     element.removeAttribute('open');
     element.classList.add('exam-hidden');
   });
+
+  updateAnswerFeedback();
 }
 
 learningModeButton?.addEventListener('click', () => {
@@ -471,6 +679,90 @@ examModeButton?.addEventListener('click', () => {
 });
 
 activateLearningMode();
+
+
+// PraxisMaik Mobile Optimierung V1
+
+function prepareResponsiveCaseTables() {
+  const tables = document.querySelectorAll(
+    '#markdown-content table'
+  );
+
+  tables.forEach((table) => {
+    if (!(table instanceof HTMLTableElement)) return;
+
+    const headerRow = table.tHead?.rows[0];
+
+    if (!headerRow) return;
+
+    const headers = Array.from(headerRow.cells).map(
+      (cell) => (cell.textContent ?? '').trim()
+    );
+
+    const normalizedHeaders = headers.map(
+      (header) => header.toLowerCase().replace(/[^a-z]/g, '')
+    );
+
+    const expectedHeaders = [
+      'wer', 'was', 'wie', 'wann', 'warum'
+    ];
+
+    const isFiveWTable =
+      normalizedHeaders.length === 5 &&
+      expectedHeaders.every(
+        (header, index) =>
+          normalizedHeaders[index] === header
+      );
+
+    if (!isFiveWTable) return;
+
+    const rows = Array.from(table.tBodies).flatMap(
+      (body) => Array.from(body.rows)
+    );
+
+    const validRows = rows.length > 0 && rows.every(
+      (row) =>
+        row.cells.length === 5 &&
+        Array.from(row.cells).every(
+          (cell) =>
+            cell.colSpan === 1 &&
+            cell.rowSpan === 1
+        )
+    );
+
+    if (!validRows) return;
+
+    table.classList.add('mobile-five-w-table');
+    table.setAttribute('role', 'table');
+
+    if (table.tHead) {
+      table.tHead.setAttribute('role', 'rowgroup');
+    }
+
+    headerRow.setAttribute('role', 'row');
+
+    Array.from(headerRow.cells).forEach((cell) => {
+      cell.setAttribute('role', 'columnheader');
+      cell.setAttribute('scope', 'col');
+    });
+
+    Array.from(table.tBodies).forEach((body) => {
+      body.setAttribute('role', 'rowgroup');
+    });
+
+    rows.forEach((row) => {
+      row.setAttribute('role', 'row');
+
+      Array.from(row.cells).forEach((cell, index) => {
+        cell.setAttribute('data-mobile-label', headers[index]);
+        cell.setAttribute('role', 'cell');
+      });
+    });
+  });
+}
+
+prepareResponsiveCaseTables();
+
 
 </script>
  </BaseLayout>
@@ -484,7 +776,7 @@ activateLearningMode();
   }
 
   .container {
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 2rem 1rem 4rem;
   }
@@ -502,6 +794,9 @@ activateLearningMode();
   }
 
   .content-card {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
     background: #ffffff;
     border-radius: 18px;
     padding: 2rem;
@@ -1113,4 +1408,506 @@ activateLearningMode();
   background: #E67E22;
   color: #ffffff;
 }
+
+  /* Responsive Tabellen der Prüfungsfälle */
+
+  .markdown-content :global(th) {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+
+  .markdown-content :global(table) {
+    display: table;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+  }
+
+  .markdown-content :global(th) {
+    background: #f0e3d4;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid #e3d5c6;
+    padding: 0.9rem 1rem;
+  }
+
+  .markdown-content :global(td) {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    border: 1px solid #e3d5c6;
+    line-height: 1.65;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .markdown-content :global(tr:nth-child(even)) {
+    background: #fffaf5;
+  }
+
+  @media (max-width: 768px) {
+    .markdown-content :global(table) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .markdown-content :global(th),
+    .markdown-content :global(td) {
+      padding: 0.75rem;
+    }
+  }
+
+
+/* Interaktive Antwortbewertung */
+
+.markdown-content :global(.fall-answer-card.selected.correct) {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.markdown-content :global(.fall-answer-card.selected.wrong) {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.markdown-content :global(.fall-answer-card:focus-visible) {
+  outline: 2px solid #E67E22;
+  outline-offset: 3px;
+}
+
+.markdown-content :global(.answer-feedback) {
+  font-weight: 700;
+  margin-top: 0.75rem;
+}
+
+.markdown-content :global(.answer-feedback:empty) {
+  display: none;
+}
+
+
+/* PraxisMaik Mobile Optimierung V1 */
+
+@media (max-width: 768px) {
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 1rem 0.5rem 2rem;
+  }
+
+  .content-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border-radius: 14px;
+  }
+
+  .content-header {
+    margin-bottom: 1.25rem;
+  }
+
+  h1 {
+    font-size: clamp(1.35rem, 5vw, 1.8rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: auto;
+  }
+
+  .content-description {
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+  }
+
+  .markdown-content :global(h2),
+  .markdown-content :global(h3),
+  .markdown-content :global(h4) {
+    max-width: 100%;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .markdown-content :global(h2) {
+    font-size: clamp(1.2rem, 4.8vw, 1.45rem);
+  }
+
+  .markdown-content :global(h3) {
+    font-size: 1.12rem;
+  }
+
+  .markdown-content :global(h4) {
+    font-size: 1.05rem;
+  }
+
+  .markdown-content :global(.fall-block) {
+    max-width: 100%;
+    min-width: 0;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border-radius: 14px;
+    margin: 0.9rem 0;
+  }
+
+  .markdown-content :global(details.fall-block) {
+    padding: 0;
+  }
+
+  .markdown-content :global(details.fall-block > summary) {
+    padding: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-content :global(details.fall-block > *:not(summary)) {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem;
+  }
+
+  .markdown-content :global(.denk-stop) {
+    padding: 0.75rem;
+  }
+
+  .markdown-content :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .markdown-content :global(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .markdown-content :global(ul),
+  .markdown-content :global(ol) {
+    padding-left: 1.15rem;
+  }
+
+  .mode-switch-box {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .mode-button {
+    flex: 1 1 120px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.65rem 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .markdown-content :global(.fall-answers) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .markdown-content :global(.fall-answer-card) {
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  .case-progress-box {
+    padding: 0.85rem;
+  }
+
+  .case-complete-button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Klassische Tabellen */
+
+  .markdown-content :global(table:not(.mobile-five-w-table)) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .markdown-content :global(table:not(.mobile-five-w-table) th),
+  .markdown-content :global(table:not(.mobile-five-w-table) td) {
+    min-width: 110px;
+    padding: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: auto;
+  }
+
+  /* Mobile Karten fuer das 5-W-System */
+
+  .markdown-content :global(table.mobile-five-w-table) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: visible;
+    border: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .markdown-content :global(table.mobile-five-w-table thead) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .markdown-content :global(table.mobile-five-w-table tbody) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  .markdown-content :global(table.mobile-five-w-table tbody tr) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0.85rem;
+    border: 1px solid #e3d5c6;
+    border-radius: 12px;
+    background: #fffaf5;
+    box-sizing: border-box;
+  }
+
+  .markdown-content :global(table.mobile-five-w-table td) {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.55rem 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: auto;
+    box-sizing: border-box;
+  }
+
+  .markdown-content :global(table.mobile-five-w-table td::before) {
+    content: attr(data-mobile-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    color: #87501f;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .markdown-content :global(table.mobile-five-w-table td:nth-child(2)) {
+    order: -1;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #18324a;
+    border-bottom: 1px solid #e3d5c6;
+    padding-top: 0;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .markdown-content :global(table.mobile-five-w-table td:nth-child(2)::before) {
+    display: none;
+  }
+
+}
+
+
+
+/* PraxisMaik Inhaltsstruktur V2 */
+
+.markdown-content :global(details.case-knowledge-panel) {
+  background: #fffdf9;
+  border: 1px solid #e8dfd3;
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+.markdown-content :global(details.case-knowledge-panel > summary),
+.markdown-content :global(details.case-solution-panel > summary) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.markdown-content :global(details.case-knowledge-panel > summary::after),
+.markdown-content :global(details.case-solution-panel > summary::after) {
+  content: '';
+  display: block;
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #87501f;
+  border-bottom: 2px solid #87501f;
+  transform: rotate(45deg);
+  margin-right: 0.25rem;
+}
+
+.markdown-content :global(details.case-knowledge-panel[open] > summary::after),
+.markdown-content :global(details.case-solution-panel[open] > summary::after) {
+  transform: rotate(225deg);
+}
+
+.markdown-content :global(details.case-knowledge-panel[open] > summary) {
+  border-bottom: 1px solid #e8dfd3;
+  background: #faf5ed;
+}
+
+.markdown-content :global(details.case-knowledge-panel > summary:focus-visible),
+.markdown-content :global(details.case-solution-panel > summary:focus-visible) {
+  outline: 2px solid #E67E22;
+  outline-offset: -3px;
+}
+
+.markdown-content :global(details.case-solution-panel) {
+  background: #fffaf5;
+  border: 1px dashed #c9a47e;
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+.markdown-content :global(details.case-solution-panel > summary) {
+  color: #87501f;
+}
+
+.markdown-content :global(.case-open-section) {
+  margin: 2rem 0;
+  padding: 1.4rem;
+  border-radius: 16px;
+  border: 1px solid #e8dfd3;
+  background: #ffffff;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.markdown-content :global(.case-section-header) {
+  padding: 0 0 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e8dfd3;
+}
+
+.markdown-content :global(.case-section-category) {
+  margin: 0 0 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: #995019;
+}
+
+.markdown-content :global(.case-section-title) {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.35;
+  color: #18324a;
+}
+
+.markdown-content :global(.case-section-content) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.markdown-content :global(.case-dynamic-section) {
+  background: #fff7ed;
+  border: 1px solid #edc69f;
+  border-left: 5px solid #E67E22;
+}
+
+.markdown-content :global(.case-dynamic-section .case-section-header) {
+  border-bottom-color: #edc69f;
+}
+
+.markdown-content :global(.case-question-section) {
+  background: #ffffff;
+  border-top: 4px solid #E67E22;
+}
+
+.markdown-content :global(.case-calculation-section) {
+  background: #fffdf8;
+  border-top: 4px solid #bd884c;
+}
+
+.markdown-content :global(.case-planning-section) {
+  background: #ffffff;
+  border-left: 4px solid #d4b28e;
+}
+
+.markdown-content :global(.case-task-heading) {
+  margin-top: 1.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e8dfd3;
+  color: #995019;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .markdown-content :global(.case-open-section) {
+    padding: 0.85rem;
+    margin: 1.4rem 0;
+    border-radius: 12px;
+  }
+
+  .markdown-content :global(.case-section-title) {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-content :global(.case-section-category) {
+    font-size: 0.72rem;
+  }
+
+  .markdown-content :global(.case-task-heading) {
+    font-size: 1.05rem;
+    margin-top: 1.25rem;
+  }
+}
+
+
 </style>

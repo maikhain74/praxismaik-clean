@@ -153,7 +153,7 @@ Die Ehefrau äußert den Wunsch, die künstliche Ernährung zu beenden.
 
 Wie reagieren Sie **fachlich korrekt**?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) Ernährung sofort einstellen</div>
   <div class="fall-answer-card">B) Zustimmung geben, um die Situation zu erleichtern</div>
   <div class="fall-answer-card">C) auf ärztliche, ethische und rechtliche Klärung verweisen</div>

@@ -137,7 +137,7 @@ Meine Denkstruktur ist:
 
 Wie reagieren Sie als Praxisanleiter fachlich korrekt?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) „Stellen Sie sich nicht so an.“</div>
   <div class="fall-answer-card">B) „Das wird schon irgendwie klappen.“</div>
   <div class="fall-answer-card">C) Gemeinsam die Ängste analysieren und gezielt vorbereiten</div>

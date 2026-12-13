@@ -144,7 +144,7 @@ Herr Krüger äußert:
 
 Wie reagieren Sie **fachlich korrekt**?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) Thema vermeiden</div>
   <div class="fall-answer-card">B) ihn beruhigen ohne einzugehen</div>
   <div class="fall-answer-card">C) Gefühle ernst nehmen und Gespräch anbieten</div>

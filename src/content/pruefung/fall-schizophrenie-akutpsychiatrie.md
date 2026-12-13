@@ -123,7 +123,7 @@ Herr Weber sagt:
 
 Wie reagieren Sie **fachlich korrekt**?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) „Nein, das stimmt nicht. Das bilden Sie sich ein.“</div>
   <div class="fall-answer-card">B) „Ja, ich höre das auch.“</div>
   <div class="fall-answer-card">C) „Ich höre die Stimmen nicht, aber ich sehe, dass Sie das belastet.“</div>

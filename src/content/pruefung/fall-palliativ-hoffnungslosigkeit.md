@@ -147,7 +147,7 @@ Frau Wagner sagt:
 
 Wie reagieren Sie **fachlich korrekt**?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) „Sie müssen positiv denken.“</div>
   <div class="fall-answer-card">B) „Das wird schon wieder besser.“</div>
   <div class="fall-answer-card">C) „Möchten Sie mir sagen, was Ihnen gerade besonders schwerfällt?“</div>

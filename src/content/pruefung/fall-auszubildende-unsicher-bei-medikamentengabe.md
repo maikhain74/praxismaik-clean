@@ -132,7 +132,7 @@ Meine Denkstruktur ist:
 
 Wie reagieren Sie als Praxisanleiter fachlich korrekt?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) Medikament selbst verabreichen</div>
   <div class="fall-answer-card">B) Auszubildende trotz Unsicherheit weitermachen lassen</div>
   <div class="fall-answer-card">C) Unsicherheit aufgreifen und gemeinsam prüfen</div>

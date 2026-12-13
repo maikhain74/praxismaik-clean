@@ -123,7 +123,7 @@ Meine Denkstruktur ist:
 
 Wie reagieren Sie als Praxisanleiter fachlich korrekt?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="B">
   <div class="fall-answer-card">A) Fehler ignorieren und später ansprechen</div>
   <div class="fall-answer-card">B) Versorgung sofort stoppen, Hygienemaßnahme durchführen und später reflektieren</div>
   <div class="fall-answer-card">C) Auszubildende vor dem Patienten kritisieren</div>

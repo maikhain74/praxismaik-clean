@@ -131,7 +131,7 @@ Meine Denkstruktur ist:
 
 Wie reagieren Sie als Praxisanleiter fachlich korrekt?
 
-<div class="fall-answers">
+<div class="fall-answers" data-correct-answer="C">
   <div class="fall-answer-card">A) Vor dem Team kritisieren</div>
   <div class="fall-answer-card">B) Fehler ignorieren</div>
   <div class="fall-answer-card">C) Konstruktives Feedbackgespräch führen</div>
