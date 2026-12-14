@@ -3755,8 +3755,8 @@ Erwartet werden eine differenzierte wissenschaftliche Beurteilung der Fallsituat
 ### 1. Medizinische und psychiatrische Grundlagen
 
 - World Health Organization (WHO): Burn-out an occupational phenomenon. International Classification of Diseases, ICD-11, QD85. [WHO](https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases)
-- Bundesärztekammer, Kassenärztliche Bundesvereinigung und AWMF: Nationale VersorgungsLeitlinie Unipolare Depression, Version 3.2, insbesondere Diagnostik, Therapieplanung, psychosoziale Maßnahmen, Suizidalität und Versorgungskoordination. [NVL Unipolare Depression](https://www.leitlinien.de/themen/depression)
-- AWMF und Deutsche Gesellschaft für Schlafforschung und Schlafmedizin: S3-Leitlinie Insomnie bei Erwachsenen, Version 2.0, Registernummer 063-003, insbesondere Empfehlungen D1, D2 und T1. [S3-Leitlinie Insomnie](https://register.awmf.org/de/leitlinien/detail/063-003)
+- Bundesärztekammer, Kassenärztliche Bundesvereinigung und AWMF: Nationale VersorgungsLeitlinie Unipolare Depression, insbesondere Diagnostik, Therapieplanung, psychosoziale Maßnahmen, Suizidalität und Versorgungskoordination. [NVL Unipolare Depression](https://www.leitlinien.de/themen/depression)
+- AWMF und Deutsche Gesellschaft für Schlafforschung und Schlafmedizin: S3-Leitlinie Insomnie bei Erwachsenen, Registernummer 063-003. Die aktuelle Fassung und die einschlägigen Empfehlungen sind vor der fachlichen Freigabe zu prüfen. [S3-Leitlinie Insomnie](https://register.awmf.org/de/leitlinien/detail/063-003)
 
 ### 2. Assessment und Gesundheitskompetenz
 
@@ -3815,6 +3815,6 @@ Die zehn Prüfungsaufgaben orientieren sich an den fünf Kompetenzbereichen der 
 
 Individuelle Behandlungsentscheidungen, Arzneimittelanordnungen und Schutzmaßnahmen erfordern stets eine situationsbezogene fachliche und rechtliche Beurteilung.
 
-Medizinischer Kernquellenabgleich: 13.12.2026.
+Redaktioneller Bearbeitungsstand: 13.12.2026. Die aufgeführten medizinischen Quellen dienen als Fachreferenzen. Eine dokumentierte vollständige Aktualitäts- und Inhaltsprüfung sowie die abschließende fachliche Freigabe stehen noch aus.
 
 </details>
