@@ -971,6 +971,38 @@ Sie beginnt zu weinen.
 
 Die Absage allein begründet keine akute Gefährdung. Die Kombination aus Rückzug, Selbstvorwürfen und verschlechtertem Befinden erfordert jedoch eine erneute Einschätzung.
 
+## Zusätzliches Entscheidungstraining
+
+Frau Schneider lehnt die Ergotherapie ab, weint und äußert ausgeprägte Selbstvorwuerfe. Welche pflegerische Handlung hat jetzt Vorrang?
+
+<div class="denk-stop">STOP. Erst denken, dann entscheiden.</div>
+
+<div class="fall-answers" data-correct-answer="C">
+
+<div class="fall-answer-card">A) Die Tagesstruktur gemeinsam besprechen und ein weniger belastendes Aktivierungsangebot vereinbaren.</div>
+
+<div class="fall-answer-card">B) Eine Ruhephase vereinbaren und die Ursachen der aktuellen Belastung beim nächsten Bezugspflegegespraech vertiefen.</div>
+
+<div class="fall-answer-card">C) Die aktuelle Überforderung und psychische Sicherheit klären und anschließend die Tagesstruktur gemeinsam anpassen.</div>
+
+<div class="fall-answer-card">D) Die bisherigen Belastungsausloeser dokumentieren und vor einer Anpassung der Tagesstruktur die interprofessionelle Besprechung abwarten.</div>
+
+</div>
+
+<details class="fall-block fall-bewertung">
+
+<summary>Antwort und fachliche Begründung anzeigen</summary>
+
+**Richtige Antwort: C**
+
+**Antwort A:** Eine angepasste Aktivierung kann sinnvoll sein. Zunächst muss jedoch die aktuelle psychische Veränderung eingeordnet werden.
+
+**Antwort B:** Erholung kann entlasten. Die Einschätzung der psychischen Sicherheit darf jedoch nicht verschoben werden.
+
+**Antwort C:** Verbindet therapeutische Beziehung, individuelle Gefährdungseinschaetzung und Selbstbestimmung.
+
+**Antwort D:** Interprofessionelle Abstimmung ist sinnvoll, ersetzt aber nicht die unmittelbar erforderliche pflegerische Einschätzung.
+
 ## Klinischer Denkprozess
 
 ### 1. Veränderung und Ursachen erfassen
@@ -1046,34 +1078,6 @@ Eine erneute Einschätzung nach der Ruhephase wird vereinbart. Der Spaziergang b
 | Pflegefachperson | Verlauf dokumentieren | Aussagen, Beobachtungen, Einschätzung und Maßnahmen getrennt erfassen | Zeitnah | Nachvollziehbarkeit sichern |
 | Pflegefachperson | Behandlungsteam informieren | Veränderungen und Maßnahmen strukturiert weitergeben | Zeitnah | Versorgung abstimmen |
 
-## Zusätzliches Entscheidungstraining
-
-Frau Schneider lehnt das ergotherapeutische Angebot ab und äußert ausgeprägte Selbstvorwürfe.
-
-Welche Handlung ist am besten geeignet?
-
-**A)** Auf der Teilnahme bestehen, weil Aktivierung bei depressiven Beschwerden grundsätzlich notwendig sei.
-
-**B)** Die Absage akzeptieren und für den restlichen Tag auf weitere Kontakte verzichten.
-
-**C)** Ursachen der Überforderung erfassen, psychische Sicherheit beurteilen und die Tagesstruktur gemeinsam anpassen.
-
-**D)** Die vollständige Tagesplanung übernehmen, damit die Patientin keine Entscheidungen treffen muss.
-
-<details>
-
-<summary>Fachliche Auswertung anzeigen</summary>
-
-**Richtige Antwort: C**
-
-Antwort C verbindet individuelle Einschätzung, therapeutische Beziehung, Sicherheit und Selbstbestimmung.
-
-Antwort A berücksichtigt die aktuelle Belastbarkeit nicht ausreichend und kann Leistungsdruck verstärken.
-
-Antwort B lässt die erkennbare psychische Veränderung ungeklärt.
-
-Antwort D schränkt vorhandene Entscheidungskompetenzen ohne ausreichende Notwendigkeit ein.
-
 </details>
 
 ## Evaluation im weiteren Tagesverlauf
@@ -1134,6 +1138,38 @@ Nach einer Gesprächspause ergänzt sie:
 | Psychische Sicherheit | Unverzügliche Einschätzung erforderlich |
 
 Die Äußerung darf weder verharmlost noch ohne weitere Einschätzung mit einer unmittelbar bevorstehenden suizidalen Handlung gleichgesetzt werden.
+
+## Zusätzliches Entscheidungstraining
+
+Nach der Nachricht ihres Arbeitgebers äußert Frau Schneider wiederkehrende passive Todeswünsche und zeigt körperliche Stresssymptome. Welche Handlung hat jetzt Vorrang?
+
+<div class="denk-stop">STOP. Erst denken, dann entscheiden.</div>
+
+<div class="fall-answers" data-correct-answer="A">
+
+<div class="fall-answer-card">A) Bei der Patientin bleiben, die Todeswünsche direkt abklären, das körperliche Befinden beurteilen und unverzüglich das Behandlungsteam einbeziehen.</div>
+
+<div class="fall-answer-card">B) Bei der Patientin bleiben, zunaechst die körperlichen Beschwerden beurteilen und die psychische Gefährdung erst nach deren Rückgang vertiefen.</div>
+
+<div class="fall-answer-card">C) Die Patientin emotional entlasten, gemeinsam den beruflichen Auslöser besprechen und danach den weiteren Unterstützungsbedarf einschaetzen.</div>
+
+<div class="fall-answer-card">D) Eine engmaschige Beobachtung organisieren und die weitere Gefährdungseinschaetzung dem ärztlichen Gespraech ueberlassen.</div>
+
+</div>
+
+<details class="fall-block fall-bewertung">
+
+<summary>Antwort und fachliche Begründung anzeigen</summary>
+
+**Richtige Antwort: A**
+
+**Antwort A:** Psychische Sicherheit und körperliche Beschwerden werden gemeinsam berücksichtigt. Die pflegerische Einschätzung und interprofessionelle Mitbeurteilung erfolgen ohne vermeidbare Verzögerung.
+
+**Antwort B:** Die körperliche Einschätzung ist wichtig. Die Klärung der Todeswünsche darf jedoch nicht bis zur körperlichen Beruhigung warten.
+
+**Antwort C:** Die Bearbeitung des beruflichen Auslösers ist sinnvoll, hat aber gegenueber der unmittelbaren Sicherheit nachrangige Bedeutung.
+
+**Antwort D:** Beobachtung und ärztliche Mitbeurteilung sind wichtig, ersetzen jedoch nicht die eigene pflegerische Gefährdungseinschaetzung.
 
 ## Klinischer Denkprozess
 
@@ -1232,34 +1268,6 @@ Die Übergabe unterscheidet subjektive Angaben, objektive Befunde und fachliche 
 | Pflegefachperson | Behandlungsteam informieren | Strukturierte ISBAR-Übergabe | Unverzüglich | Mitbeurteilung ermöglichen |
 | Behandlungsteam und Patientin | Schutzkonzept abstimmen | Individuelle und verhältnismäßige Maßnahmen festlegen | Nach aktueller Einschätzung | Sicherheit und Selbstbestimmung fördern |
 | Pflegefachperson | Verlauf dokumentieren | Aussagen, Befunde, Maßnahmen und Verantwortungsübergabe erfassen | Zeitnah | Versorgungskontinuität sichern |
-
-## Zusätzliches Entscheidungstraining
-
-Frau Schneider äußert wiederkehrende passive Todeswünsche.
-
-Welche Handlung ist fachlich am besten geeignet?
-
-**A)** Bei der Patientin bleiben, die Äußerung abklären, körperliches Befinden beurteilen und unverzüglich das Behandlungsteam einbeziehen.
-
-**B)** Die Patientin beruhigen und ihr empfehlen, die Nachricht zu löschen.
-
-**C)** Die Patientin allein lassen, damit sie sich erholen kann.
-
-**D)** Ohne individuelle Gefährdungseinschätzung sofort eine freiheitsbeschränkende Maßnahme veranlassen.
-
-<details>
-
-<summary>Fachliche Auswertung anzeigen</summary>
-
-**Richtige Antwort: A**
-
-Antwort A verbindet Sicherheit, therapeutische Beziehung, körperliche Beobachtung und interprofessionelle Zusammenarbeit.
-
-Antwort B reduziert die Krise auf ihren Auslöser.
-
-Antwort C lässt die psychische Sicherheit ungeklärt.
-
-Antwort D missachtet die erforderliche individuelle fachliche und rechtliche Beurteilung.
 
 </details>
 
