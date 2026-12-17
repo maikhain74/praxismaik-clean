@@ -132,6 +132,10 @@ Solange Identität, Wirkstärke, Dosierung oder Gültigkeit der Verordnung nicht
 
 Die bereits vorbereitete Tablette muss so behandelt werden, dass eine versehentliche Verabreichung oder Verwechslung ausgeschlossen ist.
 
+Ist eine ausgepackte Tablette nicht mehr eindeutig und zuverlässig identifizierbar, darf sie nicht verabreicht oder in den Arzneimittelbestand zurückgelegt werden. Sie wird entsprechend den einrichtungsinternen Vorgaben gesichert und gegebenenfalls fachgerecht entsorgt.
+
+Parallel zur Klärung der Verordnung wird eingeschätzt, ob eine Verzögerung der Medikamentengabe ein relevantes Risiko für den Patienten darstellt.
+
 Dabei sind die einrichtungsinternen Vorgaben zur sicheren Aufbewahrung beziehungsweise Entsorgung zu beachten.
 
 ### 2. Verhalten der Auszubildenden einordnen
@@ -335,6 +339,8 @@ Die Anzahl und Benennung der R-Regeln unterscheiden sich zwischen Lehrwerken und
 
 Weitere wichtige Sicherheitsaspekte sind beispielsweise Allergien, Gegenanzeigen, Wechselwirkungen, Patienteninformation, Beobachtung und das Recht des Patienten, eine Behandlung abzulehnen.
 
+Bei oraler Medikamentengabe sind außerdem die aktuelle Schluckfähigkeit und die Eignung der Arzneiform zu berücksichtigen. Tabletten dürfen nicht ohne Prüfung ihrer konkreten Teilbarkeit oder Zerkleinerbarkeit geteilt oder gemörsert werden. Bei Unklarheiten sind die produktspezifischen Informationen und gegebenenfalls ärztliche oder pharmazeutische Rücksprache erforderlich.
+
 Die R-Regeln sind keine abschließende gesetzliche Checkliste.
 
 ### Ergänzung: Hygienische Vorbereitung
@@ -371,7 +377,7 @@ Die Auszubildende soll erkennen, wann zusätzliche Informationen erforderlich si
 
 Vor der Verabreichung muss eine eindeutige Zuordnung zum vorgesehenen Patienten erfolgen.
 
-Geeignete Verfahren sind beispielsweise die aktive Abfrage von Name und Geburtsdatum sowie der Abgleich mit den vorgesehenen Identifikationsmitteln der Einrichtung.
+Geeignete Verfahren sind beispielsweise die aktive Abfrage von Vorname, Nachname und Geburtsdatum sowie der Abgleich mit den vorgesehenen Identifikationsmitteln der Einrichtung.
 
 Zimmer- oder Bettnummern allein reichen nicht aus.
 
@@ -397,7 +403,7 @@ Welche Arzneimittel und Prozessschritte einer zusätzlichen Kontrolle unterliege
 
 Die Praxisanleitung darf eine notwendige Klärung der ärztlichen Verordnung nicht durch eine zweite pflegerische Meinung ersetzen.
 
-Die wissenschaftliche Evidenz zur Wirksamkeit unterschiedlicher Doppelkontrollen ist begrenzt. Doppelkontrollen sind deshalb risikoorientiert zu gestalten und dürfen andere notwendige Sicherheitsmaßnahmen nicht ersetzen. Fachliche Handlungsempfehlungen sind von gesetzlichen Verpflichtungen und verbindlichen einrichtungsinternen Regelungen zu unterscheiden.
+Die Wirksamkeit einer Doppelkontrolle darf nicht pauschal vorausgesetzt werden. Doppelkontrollen sind deshalb risikoorientiert zu gestalten und dürfen andere notwendige Sicherheitsmaßnahmen nicht ersetzen. Fachliche Handlungsempfehlungen sind von gesetzlichen Verpflichtungen und verbindlichen einrichtungsinternen Regelungen zu unterscheiden.
 
 ### 9. Unterbrechungen und Zeitdruck
 
@@ -897,7 +903,7 @@ Erforderliche Unterstützung wird dokumentiert.
 
 #### Lernziel 2: Umgang mit Unsicherheit
 
-Frau Weber erkennt in zwei vorbereiteten Übungssituationen eine sicherheitsrelevante Unklarheit, unterbricht den betreffenden Handlungsschritt und benennt die geeignete zuständige Ansprechperson.
+Frau Weber erkennt bis zum Abschluss der Anleitung in zwei vorbereiteten Übungssituationen eine sicherheitsrelevante Unklarheit, unterbricht jeweils den betreffenden Handlungsschritt und benennt die zuständige Ansprechperson sowie den erforderlichen Klärungsweg. Sind geeignete Lernbedingungen nicht gegeben, wird die Überprüfung neu terminiert.
 
 #### Lernziel 3: Fachliche Begründung
 
@@ -907,7 +913,7 @@ Sie erläutert, weshalb eine unklare Verordnung nicht eigenmächtig verändert w
 
 #### Lernziel 4: Patientenkommunikation
 
-Frau Weber formuliert während der Anleitung oder in einer anschließenden Simulation eine verständliche Information für den Patienten, ohne eine noch ungeklärte medizinische Aussage als gesichert darzustellen.
+Frau Weber formuliert bis zum Abschluss der Anleitung in einer realen oder simulierten Gesprächssituation eine verständliche Patienteninformation. Sie benennt den Grund der Überprüfung, erläutert das weitere Vorgehen und stellt ungeklärte medizinische Informationen nicht als gesichert dar. Bei fehlender Lerngelegenheit wird die Überprüfung neu terminiert.
 
 #### Lernziel 5: Reflexion
 
@@ -915,7 +921,7 @@ Frau Weber benennt am Ende der Anleitung mindestens zwei bereits sicher beherrsc
 
 #### Lernziel 6: Transfer
 
-Innerhalb der nächsten fünf geeigneten Praxistage überprüft Frau Weber in zwei weiteren begleiteten Lernsituationen ihre Sicherheitsstrategie.
+Innerhalb der nächsten fünf geeigneten Praxistage wendet Frau Weber ihre Sicherheitsstrategie in zwei weiteren begleiteten Lernsituationen mit unterschiedlichen Anforderungen an und begründet ihre Entscheidungen. Die Praxisanleitung dokumentiert die Einhaltung der Sicherheitskriterien und den erforderlichen Unterstützungsbedarf.
 
 Die Praxisanleitung beurteilt, ob die erforderliche pädagogische Unterstützung reduziert werden kann.
 
@@ -1778,7 +1784,7 @@ Die zentrale Herausforderung besteht darin, Patientensicherheit und Lernförderu
 
 - Mindestanforderung: Alle vier Handlungsebenen erkennen und miteinander verbinden.
 - Vertiefte Leistung: Wechselwirkungen zwischen Zeitdruck, Unsicherheit und Versorgung begründen.
-- Wesentlicher Fehlansatz: Patientensicherheit nicht zugunsten des Lernprozesses zurückstellen.
+- Wesentlicher Fehlansatz: Patientensicherheit zugunsten des Lernprozesses zurückstellen.
 
 ### Musterlösung 02: Patientensicherheit und Priorisierung
 
@@ -1806,7 +1812,7 @@ Eine vollständige Beendigung der Anleitung ist nicht automatisch erforderlich.
 
 - Mindestanforderung: Gabe stoppen, Arzneimittel sichern, Verordnung klären und Patienten informieren.
 - Vertiefte Leistung: Dringlichkeit, Eskalationswege und weitere Versorgung berücksichtigen.
-- Wesentlicher Fehlansatz: Keine Gabe aufgrund einer ungeklärten Vermutung.
+- Wesentlicher Fehlansatz: Ein Arzneimittel aufgrund einer ungeklärten Vermutung verabreichen.
 
 ### Musterlösung 03: Ressourcenorientierung
 
@@ -1834,7 +1840,7 @@ Dabei darf Selbstständigkeit nicht mit dem Wegfall notwendiger Aufsicht verwech
 
 - Mindestanforderung: Fünf tatsächlich erkennbare Ressourcen benennen.
 - Vertiefte Leistung: Für die Ressourcen konkrete pädagogische Entwicklungsmöglichkeiten ableiten.
-- Wesentlicher Fehlansatz: Motivation oder theoretisches Wissen nicht mit sicherer Durchführung gleichsetzen.
+- Wesentlicher Fehlansatz: Motivation oder theoretisches Wissen mit sicherer Durchführung gleichsetzen.
 
 ### Musterlösung 04: Individuelle Lernbedarfsanalyse
 
@@ -1857,7 +1863,7 @@ Erst daraus werden konkrete pädagogische Maßnahmen abgeleitet.
 
 - Mindestanforderung: Vier Ursachendimensionen mit jeweils einer diagnostischen Frage darstellen.
 - Vertiefte Leistung: Hypothesen durch Beobachtung und Gespräch überprüfen.
-- Wesentlicher Fehlansatz: Keine unbegründeten persönlichen Zuschreibungen.
+- Wesentlicher Fehlansatz: Unbegründete persönliche Zuschreibungen vornehmen.
 
 ### Musterlösung 05: Rechtliche Verantwortungsbereiche
 
@@ -1893,7 +1899,7 @@ Die Verantwortung für eine sichere Organisation der Ausbildung darf nicht auf d
 
 - Mindestanforderung: Ärztliche, pflegerische, pädagogische und organisatorische Verantwortung unterscheiden.
 - Vertiefte Leistung: Ausbildungspflichten und Grenzen der Aufgabenübertragung berücksichtigen.
-- Wesentlicher Fehlansatz: Keine pauschale Übertragung der Gesamtverantwortung auf die Auszubildende.
+- Wesentlicher Fehlansatz: Die Gesamtverantwortung pauschal auf die Auszubildende übertragen.
 
 ### Musterlösung 06: Ausbildungsstand und Aufgabenübertragung
 
@@ -1921,7 +1927,7 @@ Eine spätere Reduzierung pädagogischer Hilfen setzt geeignete Beobachtungen vo
 
 - Mindestanforderung: Die pauschale Aussage zum zweiten Ausbildungsjahr begründet zurückweisen.
 - Vertiefte Leistung: Kompetenzstand, Risiko und notwendige Aufsicht individuell beurteilen.
-- Wesentlicher Fehlansatz: Keine automatische Freigabe aufgrund des Ausbildungsjahres.
+- Wesentlicher Fehlansatz: Die Medikamentengabe allein aufgrund des Ausbildungsjahres freigeben.
 
 ### Musterlösung 07: Arzneimitteltherapiesicherheit
 
@@ -1949,7 +1955,7 @@ Die R-Regeln dürfen deshalb nicht als vollständiger Ersatz für fachliches Den
 
 - Mindestanforderung: Mindestens fünf ergänzende Sicherheitsaspekte benennen.
 - Vertiefte Leistung: Den gesamten Medikationsprozess und patientenbezogene Risiken berücksichtigen.
-- Wesentlicher Fehlansatz: Die R-Regeln nicht als vollständiges Sicherheitskonzept behandeln.
+- Wesentlicher Fehlansatz: Die R-Regeln als vollständiges Sicherheitskonzept behandeln.
 
 ### Musterlösung 08: Cognitive Apprenticeship
 
@@ -1977,7 +1983,7 @@ Die notwendige fachliche Aufsicht bleibt unabhängig von der Reduzierung pädago
 
 - Mindestanforderung: Modeling, Coaching, Scaffolding mit Fading, Articulation, Reflection und Exploration erläutern.
 - Vertiefte Leistung: Die Methoden anhand konkreter Lernhandlungen veranschaulichen.
-- Wesentlicher Fehlansatz: Pädagogische Hilfen und fachliche Aufsicht nicht gleichsetzen.
+- Wesentlicher Fehlansatz: Pädagogische Hilfen und fachliche Aufsicht gleichsetzen.
 
 ### Musterlösung 09: Vergleich von Anleitungsmethoden
 
@@ -2001,7 +2007,7 @@ Die Methodenwahl muss sich am Lernbedarf orientieren und darf nicht zu einem sta
 
 - Mindestanforderung: Beide Anleitungsmethoden nachvollziehbar vergleichen.
 - Vertiefte Leistung: Die Methodenkombination aus dem individuellen Lernbedarf ableiten.
-- Wesentlicher Fehlansatz: Komplexe Entscheidungen nicht auf bloße Nachahmung reduzieren.
+- Wesentlicher Fehlansatz: Komplexe Entscheidungen auf bloße Nachahmung reduzieren.
 
 ### Musterlösung 10: Kompetenzorientierte Lernziele
 
@@ -2011,7 +2017,7 @@ Frau Weber erklärt bis zum Abschluss der Anleitung anhand eines geeigneten Beis
 
 **Methodische Kompetenz**
 
-Frau Weber erkennt in zwei vorbereiteten Übungssituationen eine widersprüchliche Verordnung, unterbricht den betreffenden Handlungsschritt und beschreibt einen geeigneten Klärungsweg.
+Frau Weber erkennt bis zum Abschluss der Anleitung in zwei vorbereiteten Übungssituationen eine widersprüchliche Verordnung, unterbricht jeweils den betreffenden Handlungsschritt und beschreibt einen geeigneten Klärungsweg.
 
 **Kommunikative Kompetenz**
 
@@ -2049,7 +2055,7 @@ Die Durchführung realer Medikamentengaben erfolgt ausschließlich innerhalb der
 
 - Mindestanforderung: Vier überprüfbare und zeitlich eingeordnete Lernziele formulieren.
 - Vertiefte Leistung: Messbare Kriterien, Abstimmung und erforderliche Unterstützung berücksichtigen.
-- Wesentlicher Fehlansatz: Keine Lernziele formulieren, die notwendige Aufsicht ausschließen.
+- Wesentlicher Fehlansatz: Lernziele formulieren, die notwendige Aufsicht ausschließen.
 
 ### Musterlösung 11: Anleitungskonzept
 
@@ -2092,7 +2098,7 @@ Eine ungeklärte Verordnung oder notwendige Patientenversorgung kann eine Unterb
 
 - Mindestanforderung: Einen vollständigen Ablauf mit insgesamt 60 Minuten entwickeln.
 - Vertiefte Leistung: Vorbereitung, Methoden, Evaluation und Alternativplanung begründen.
-- Wesentlicher Fehlansatz: Zeitplanung niemals über Patientensicherheit stellen.
+- Wesentlicher Fehlansatz: Zeitplanung über Patientensicherheit stellen.
 
 ### Musterlösung 12: Professionelle Gesprächsführung
 
@@ -2118,7 +2124,7 @@ Bei einer unmittelbar drohenden Gefährdung muss die Praxisanleitung zunächst d
 
 - Mindestanforderung: Eine wertschätzende und fachlich eindeutige Reaktion formulieren.
 - Vertiefte Leistung: Die Sicherheitsintervention und anschließende Lernförderung begründen.
-- Wesentlicher Fehlansatz: Keine verzögerte Intervention bei unmittelbar drohender Gefährdung.
+- Wesentlicher Fehlansatz: Bei unmittelbar drohender Gefährdung verspätet eingreifen.
 
 ### Musterlösung 13: Patientenorientierung
 
@@ -2152,7 +2158,7 @@ Die erforderliche Einwilligung in medizinische Maßnahmen und die gesetzlichen A
 
 - Mindestanforderung: Den Patienten verständlich und sachlich informieren.
 - Vertiefte Leistung: Transparenz, Selbstbestimmung und Schutz der Lernbeziehung verbinden.
-- Wesentlicher Fehlansatz: Keine Verschleierung tatsächlich relevanter Fehler.
+- Wesentlicher Fehlansatz: Tatsächlich relevante Fehler verschleiern.
 
 ### Musterlösung 14: Widersprüchliche Verordnung
 
@@ -2178,7 +2184,7 @@ Nach der Klärung kann die weitere Anleitung angepasst fortgesetzt werden.
 
 - Mindestanforderung: Die widersprüchlichen Angaben als unzureichende Handlungsgrundlage erkennen.
 - Vertiefte Leistung: Ärztliche Klärung und Risiken einer Verzögerung berücksichtigen.
-- Wesentlicher Fehlansatz: Keine eigenmächtige Auswahl oder Veränderung der Verordnung.
+- Wesentlicher Fehlansatz: Eine Verordnung eigenmächtig auswählen oder verändern.
 
 ### Musterlösung 15: Beinahefehler und Sicherheitskultur
 
@@ -2228,7 +2234,7 @@ Eine konstruktive Fehlerkultur verbindet Lernorientierung mit klarer Verantwortu
 
 - Mindestanforderung: Sofortmaßnahmen, individuelle und organisatorische Einflussfaktoren darstellen.
 - Vertiefte Leistung: Prävention, Aufsicht und unterschiedliche Dokumentationswege begründen.
-- Wesentlicher Fehlansatz: Keine Geheimhaltung notwendiger Meldungen oder Fortsetzung ohne Neubewertung.
+- Wesentlicher Fehlansatz: Notwendige Meldungen unterlassen oder ohne Neubewertung fortfahren.
 
 ### Musterlösung 16: Kompetenzorientierte Beobachtung
 
@@ -2255,7 +2261,7 @@ Dadurch werden vorhandene Ressourcen und weiterer Lernbedarf sichtbar.
 
 - Mindestanforderung: Sechs beobachtbare Kriterien formulieren und Sicherheitskriterien kennzeichnen.
 - Vertiefte Leistung: Konkrete Beobachtung von persönlicher Interpretation unterscheiden.
-- Wesentlicher Fehlansatz: Nicht erfüllte Sicherheitskriterien nicht durch andere Leistungen ausgleichen.
+- Wesentlicher Fehlansatz: Nicht erfüllte Sicherheitskriterien durch andere Leistungen ausgleichen.
 
 ### Musterlösung 17: Formative Leistungsbeurteilung
 
@@ -2277,7 +2283,7 @@ Eine formale Benotung muss nach den dafür geltenden Kriterien erfolgen und darf
 
 - Mindestanforderung: Ressourcen, Lernbedarf und nächsten Entwicklungsschritt benennen.
 - Vertiefte Leistung: Eine nachvollziehbare formative Beurteilung formulieren.
-- Wesentlicher Fehlansatz: Keine unbegründete Gesamtbenotung aus einem einzelnen Ereignis ableiten.
+- Wesentlicher Fehlansatz: Eine unbegründete Gesamtbenotung aus einem einzelnen Ereignis ableiten.
 
 ### Musterlösung 18: Reflexionsgespräch
 
@@ -2302,7 +2308,7 @@ Eine ausschließlich emotionale Entlastung ohne fachliche Aufarbeitung wäre ebe
 
 - Mindestanforderung: Alle sechs Gibbs-Phasen mit geeigneten Fragen darstellen.
 - Vertiefte Leistung: Die Reflexion mit einer überprüfbaren Lernvereinbarung abschließen.
-- Wesentlicher Fehlansatz: Akute Versorgung nicht durch ein Reflexionsgespräch verzögern.
+- Wesentlicher Fehlansatz: Akute Versorgung durch ein Reflexionsgespräch verzögern.
 
 ### Musterlösung 19: Lerntransfer und Evaluation
 
@@ -2340,7 +2346,7 @@ Der Lerntransfer ist erst dann ausreichend belegt, wenn die Strategie auch unter
 
 - Mindestanforderung: Konkrete Lerngelegenheiten, Zeitpunkte und Erfolgskriterien festlegen.
 - Vertiefte Leistung: Transfer unter veränderten Bedingungen und Konsequenzen bei Nichterreichen erläutern.
-- Wesentlicher Fehlansatz: Notwendige Aufsicht nicht allein wegen eines gelungenen Gesprächs reduzieren.
+- Wesentlicher Fehlansatz: Notwendige Aufsicht allein wegen eines gelungenen Gesprächs reduzieren.
 
 ### Musterlösung 20: Professionelle Selbstreflexion
 
@@ -2382,7 +2388,7 @@ Professionelles pädagogisches Handeln beinhaltet die Bereitschaft, die eigene V
 
 - Mindestanforderung: Fachliche, didaktische, kommunikative und organisatorische Qualitätskriterien benennen.
 - Vertiefte Leistung: Konkrete Verbesserungsmöglichkeiten für die Praxisanleitung ableiten.
-- Wesentlicher Fehlansatz: Organisatorische Sicherheitsprobleme nicht ausschließlich der Auszubildenden zuschreiben.
+- Wesentlicher Fehlansatz: Organisatorische Sicherheitsprobleme ausschließlich der Auszubildenden zuschreiben.
 
 </details>
 
@@ -2508,7 +2514,8 @@ Zeitpunkt der erneuten Überprüfung:
 - [ ] Die erforderliche fachliche Aufsicht ist gewährleistet.
 - [ ] Die übrige Patientenversorgung ist organisiert.
 - [ ] Die erforderlichen Verordnungen und Informationen liegen vor.
-- [ ] Der Patient wurde angemessen informiert.
+- [ ] Der Patient wurde angemessen informiert und stimmt der Beteiligung der auszubildenden Person zu.
+- [ ] Die erforderliche Einwilligung in die medizinische Maßnahme liegt vor.
 - [ ] Die notwendigen Materialien stehen zur Verfügung.
 - [ ] Zuständigkeiten und Eskalationswege sind bekannt.
 - [ ] Kriterien für eine Unterbrechung der Anleitung wurden festgelegt.
@@ -2589,6 +2596,10 @@ Formale Leistungsbewertungen erfolgen nach den jeweils geltenden rechtlichen, sc
 | Eindeutige Patientenidentifikation | □ | □ | □ |
 | Einhaltung notwendiger Aufsicht | □ | □ | □ |
 | Keine eigenmächtige Therapieänderung | □ | □ | □ |
+| Korrekter Abgleich von Arzneimittel, Wirkstärke und verordneter Dosis | □ | □ | □ |
+| Korrekter Verabreichungszeitpunkt und Applikationsart | □ | □ | □ |
+| Rechtzeitiges Anfordern notwendiger Unterstützung | □ | □ | □ |
+| Nachvollziehbare Dokumentation der tatsächlichen Durchführung | □ | □ | □ |
 | Angemessene Reaktion auf kritische Ereignisse | □ | □ | □ |
 
 Pro Kriterium wird genau eine Kategorie ausgewählt.
@@ -2774,6 +2785,8 @@ Sie ersetzt weder den vorgeschriebenen Ausbildungsnachweis noch die patientenbez
 | Lernziel 2 | □ | □ | □ | □ |
 | Lernziel 3 | □ | □ | □ | □ |
 | Lernziel 4 | □ | □ | □ | □ |
+| Lernziel 5 | □ | □ | □ | □ |
+| Lernziel 6 | □ | □ | □ | □ |
 
 Die jeweilige Einstufung wird durch konkrete Beobachtungen begründet. Nicht überprüfte Lernziele werden neu terminiert.
 
@@ -2982,7 +2995,7 @@ Gesetzliche Anforderungen, fachliche Empfehlungen und selbst entwickelte didakti
 
 Die Aufnahme einer Veröffentlichung in das Quellenverzeichnis bedeutet nicht, dass sämtliche Aussagen des Falls durch diese Veröffentlichung unmittelbar belegt werden.
 
-Eine vollständige unabhängige fachliche, wissenschaftliche und rechtliche Begutachtung des gesamten Falls ist bislang nicht erfolgt.
+Die redaktionelle und didaktische Überarbeitung ersetzt keine unabhängige fachliche Begutachtung. Eine vollständige Überprüfung der medizinisch-pflegerischen, wissenschaftlichen und rechtlichen Aussagen anhand der jeweils einschlägigen Originalquellen steht weiterhin aus. Die aufgeführten Literaturangaben und Links sind nicht als Nachweis eines vollständig abgeschlossenen Quellenabgleichs zu verstehen.
 
 ### Geltungsbereich
 
@@ -2994,3 +3007,50 @@ Der Fall dient der berufspädagogischen Weiterbildung und ersetzt keine individu
 
 </details>
 
+## Dokumentierter Stand der risikoorientierten Quellenprüfung
+
+**Prüfdatum: 17.12.2026**
+
+Im Rahmen der redaktionellen Überarbeitung wurden folgende
+Rechtsnormen im Originalwortlaut abgerufen und hinsichtlich
+der einschlägigen Regelungen ausgewertet:
+
+- § 4 PflBG: https://www.gesetze-im-internet.de/pflbg/__4.html
+- § 6 PflBG: https://www.gesetze-im-internet.de/pflbg/__6.html
+- § 17 PflBG: https://www.gesetze-im-internet.de/pflbg/__17.html
+- § 18 PflBG: https://www.gesetze-im-internet.de/pflbg/__18.html
+- § 4 PflAPrV: https://www.gesetze-im-internet.de/pflaprv/__4.html
+- § 630c BGB: https://www.gesetze-im-internet.de/bgb/__630c.html
+- § 630d BGB: https://www.gesetze-im-internet.de/bgb/__630d.html
+- § 630f BGB: https://www.gesetze-im-internet.de/bgb/__630f.html
+- § 630h BGB: https://www.gesetze-im-internet.de/bgb/__630h.html
+
+Die jeweils fallbezogene Bedeutung dieser Vorschriften
+ist von einer umfassenden juristischen Einzelfallprüfung
+zu unterscheiden.
+
+Für Cognitive Apprenticeship wurde die Veröffentlichung
+von Collins, Brown und Holum (1991) ausgewertet:
+
+https://www.aft.org/ae/winter1991/collins_brown_holum
+
+Die übrigen berufspädagogischen Modelle wurden redaktionell
+eingeordnet. Ein systematischer Abgleich sämtlicher
+pädagogischer Originalpublikationen steht weiterhin aus.
+
+Die selbst entwickelten Beobachtungsbögen, Bewertungsraster
+und Arbeitshilfen sind didaktische Lerninstrumente.
+Sie stellen keine wissenschaftlich validierten
+Messinstrumente oder amtlichen Prüfungsmaßstäbe dar.
+
+Die sicherheitsrelevanten Aussagen zur Medikamentengabe
+wurden gezielt redaktionell überprüft. Die Übersichtsseite
+der APS-Handlungsempfehlungen wurde abgerufen. Die dort
+aufgeführten Einzelpublikationen zur Arzneimitteltherapiesicherheit
+und zu Doppelkontrollen konnten nicht im Volltext
+ausgewertet werden.
+
+Die Prüfung war bewusst risikoorientiert und begrenzt.
+Sie ersetzt keine vollständige unabhängige medizinische,
+pflegerische, juristische oder berufspädagogische
+Fachprüfung und keine externe Fachfreigabe.

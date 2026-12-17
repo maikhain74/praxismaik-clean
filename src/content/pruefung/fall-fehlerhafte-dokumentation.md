@@ -4146,3 +4146,51 @@ Eine unabhängige fachliche oder juristische Begutachtung des gesamten Falls ist
 Der Fall dient der berufspädagogischen Aus- und Weiterbildung. Er ersetzt keine individuelle klinische Beurteilung, keine verbindliche Verfahrensanweisung und keine rechtliche Einzelfallberatung.
 
 </details>
+
+## Dokumentierter Stand der risikoorientierten Quellenprüfung
+
+**Prüfdatum: 17.12.2026**
+
+Im Rahmen der redaktionellen Überarbeitung wurden folgende
+Rechtsnormen im Originalwortlaut abgerufen und hinsichtlich
+der einschlägigen Regelungen ausgewertet:
+
+- § 4 PflBG: https://www.gesetze-im-internet.de/pflbg/__4.html
+- § 6 PflBG: https://www.gesetze-im-internet.de/pflbg/__6.html
+- § 17 PflBG: https://www.gesetze-im-internet.de/pflbg/__17.html
+- § 18 PflBG: https://www.gesetze-im-internet.de/pflbg/__18.html
+- § 4 PflAPrV: https://www.gesetze-im-internet.de/pflaprv/__4.html
+- § 630c BGB: https://www.gesetze-im-internet.de/bgb/__630c.html
+- § 630d BGB: https://www.gesetze-im-internet.de/bgb/__630d.html
+- § 630f BGB: https://www.gesetze-im-internet.de/bgb/__630f.html
+- § 630h BGB: https://www.gesetze-im-internet.de/bgb/__630h.html
+
+Die jeweils fallbezogene Bedeutung dieser Vorschriften
+ist von einer umfassenden juristischen Einzelfallprüfung
+zu unterscheiden.
+
+Für Cognitive Apprenticeship wurde die Veröffentlichung
+von Collins, Brown und Holum (1991) ausgewertet:
+
+https://www.aft.org/ae/winter1991/collins_brown_holum
+
+Die übrigen berufspädagogischen Modelle wurden redaktionell
+eingeordnet. Ein systematischer Abgleich sämtlicher
+pädagogischer Originalpublikationen steht weiterhin aus.
+
+Die selbst entwickelten Beobachtungsbögen, Bewertungsraster
+und Arbeitshilfen sind didaktische Lerninstrumente.
+Sie stellen keine wissenschaftlich validierten
+Messinstrumente oder amtlichen Prüfungsmaßstäbe dar.
+
+Die zentralen Regelungen zur Behandlungsdokumentation
+und zur Beweislast wurden anhand der genannten
+BGB-Vorschriften abgeglichen. Der Abruf der Artikel
+5, 9 und 32 DSGVO über EUR-Lex lieferte keinen
+auswertbaren Gesetzestext. Der entsprechende
+Originalquellenabgleich bleibt offen.
+
+Die Prüfung war bewusst risikoorientiert und begrenzt.
+Sie ersetzt keine vollständige unabhängige medizinische,
+pflegerische, juristische oder berufspädagogische
+Fachprüfung und keine externe Fachfreigabe.

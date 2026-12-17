@@ -918,6 +918,10 @@ Die individuelle Prüfungsvorbereitung ist in diesen Ausbildungsauftrag einzuord
 
 Sie ist nicht lediglich eine freiwillige Gefälligkeit gegenüber einer belasteten Auszubildenden.
 
+Nach § 18 Abs. 1 Nr. 5 PflBG muss der Träger der praktischen Ausbildung bei der Gestaltung der Ausbildung die erforderlichen Lern- und Vorbereitungszeiten berücksichtigen. Außerdem muss er Auszubildende für schulische Ausbildungsveranstaltungen und Prüfungen freistellen.
+
+Die Prüfungsvorbereitung ist deshalb auch eine organisatorische Verantwortung des Ausbildungsträgers. Daraus ergibt sich jedoch keine pauschale gesetzliche Anzahl zusätzlicher freier Vorbereitungstage.
+
 ### 2. Aufgabenübertragung nach Ausbildungsstand
 
 Nach § 18 Abs. 2 PflBG dürfen Auszubildenden nur Aufgaben übertragen werden, die dem Ausbildungszweck und dem Ausbildungsstand entsprechen.
@@ -988,6 +992,17 @@ Für die Vorbereitung sind insbesondere relevant:
 
 Die konkrete Prüfungsorganisation richtet sich nach den geltenden rechtlichen Vorgaben und den zuständigen Prüfungsstellen.
 
+Nach § 16 PflAPrV gelten insbesondere folgende Anforderungen:
+
+- Reale, komplexe Pflegesituationen mit mindestens zwei zu pflegenden Menschen, davon mindestens einer mit erhöhtem Pflegebedarf.
+- Schriftliche oder elektronische Pflegeplanung in einem Vorbereitungsteil unter Aufsicht.
+- Fallvorstellung und Reflexionsgespräch mit jeweils höchstens 20 Minuten.
+- Prüfungsdauer ohne Vorbereitungsteil einschließlich Reflexionsgespräch grundsätzlich nicht über 240 Minuten als gesetzliche Soll-Vorgabe.
+- Abnahme und Benotung durch zwei Fachprüfende.
+- Einwilligung der zu pflegenden Menschen und des jeweils verantwortlichen Fachpersonals bei der Festlegung der Prüfungsaufgabe.
+
+Die Prüfungsaufgabe wird auf Vorschlag der Pflegeschule durch die Fachprüfenden bestimmt. Der Versorgungsbereich des Vertiefungseinsatzes soll besonders berücksichtigt werden.
+
 Die nachfolgend beschriebenen Übungszeiten und Simulationen sind selbst entwickelte Lernangebote. Sie bilden keine verbindliche staatliche Prüfungsdauer oder amtliche Prüfungsorganisation ab.
 
 ### 6. Rolle der Praxisanleitung bei der Prüfung
@@ -1010,7 +1025,11 @@ Frau Neumann erhält transparente Informationen darüber, ob eine konkrete Situa
 
 § 12 PflAPrV enthält Regelungen zum Nachteilsausgleich.
 
-Ein Nachteilsausgleich kann unter den gesetzlichen Voraussetzungen dazu dienen, behinderungsbedingte Nachteile bei der Prüfung angemessen auszugleichen.
+Ein individueller Nachteilsausgleich berücksichtigt die besonderen Belange von zu prüfenden Personen mit Behinderung oder Beeinträchtigung und dient der Chancengleichheit.
+
+Der Antrag ist nach § 12 Abs. 2 PflAPrV spätestens zusammen mit dem Antrag auf Prüfungszulassung schriftlich oder elektronisch bei der zuständigen Behörde einzureichen.
+
+Die Behörde entscheidet über erforderliche Nachweise und die angepasste Form einer gleichwertigen Prüfungsleistung. Bei Frau Neumann muss wegen des nahen Prüfungstermins unverzüglich geklärt werden, welche Möglichkeiten im konkreten Einzelfall bestehen.
 
 Er bedeutet nicht, dass die nachzuweisenden beruflichen Kompetenzen entfallen.
 
@@ -1043,7 +1062,13 @@ Die Antworten dürfen nicht pauschal durch die Praxisanleitung festgelegt werden
 
 Maßgeblich sind die geltende Rechtslage, die zuständige Prüfungsstelle und der konkrete Einzelfall.
 
-Ein eigenmächtiges Fernbleiben von der Prüfung kann prüfungsrechtliche Folgen haben.
+Nach § 20 PflAPrV muss ein Rücktritt nach erfolgter Prüfungszulassung unverzüglich schriftlich oder elektronisch gegenüber dem Vorsitz des Prüfungsausschusses begründet werden.
+
+Bei Krankheit ist ein qualifiziertes Attest erforderlich. Wird der Rücktritt aus wichtigem Grund genehmigt, gilt die Prüfung als nicht begonnen. Ohne Genehmigung oder bei nicht unverzüglicher Mitteilung des Rücktrittsgrundes gilt die Prüfung beziehungsweise der betroffene Prüfungsteil als nicht bestanden.
+
+§ 21 PflAPrV regelt insbesondere das Versäumen eines Prüfungstermins und die Unterbrechung einer Prüfung. Ohne wichtigen Grund gilt die Prüfung beziehungsweise der betreffende Prüfungsteil als nicht bestanden. Bei anerkanntem wichtigem Grund gilt sie beziehungsweise er als nicht begonnen.
+
+Über das Vorliegen eines wichtigen Grundes entscheidet der Vorsitz des Prüfungsausschusses. Die Praxisanleitung kann diese Entscheidung nicht vorwegnehmen.
 
 Deshalb soll Frau Neumann frühzeitig verlässliche Informationen erhalten.
 
@@ -1108,7 +1133,15 @@ Die dargestellten Rechtsgrundlagen dienen der Orientierung für die berufspädag
 
 Sie ersetzen keine verbindliche Auskunft der zuständigen Prüfungsbehörde oder eine rechtliche Beratung im Einzelfall.
 
-Die aktuelle Gesetzesfassung und die konkreten prüfungsorganisatorischen Anforderungen müssen vor einer verbindlichen Anwendung überprüft werden.
+Die dargestellten Aussagen zu § 18 PflBG sowie §§ 12, 16, 20 und 21 PflAPrV wurden am 17.12.2026 anhand der abgerufenen amtlichen Originaltexte überprüft.
+
+- https://www.gesetze-im-internet.de/pflbg/__18.html
+- https://www.gesetze-im-internet.de/pflaprv/__12.html
+- https://www.gesetze-im-internet.de/pflaprv/__16.html
+- https://www.gesetze-im-internet.de/pflaprv/__20.html
+- https://www.gesetze-im-internet.de/pflaprv/__21.html
+
+Dieser dokumentierte Teilabgleich stellt keine vollständige rechtliche, medizinische oder wissenschaftliche Fachfreigabe des gesamten Falls dar. Weitere Rechtsgrundlagen und konkrete prüfungsorganisatorische Anforderungen bleiben gesondert zu überprüfen.
 
 </details>
 
@@ -2834,6 +2867,14 @@ Pädagogische Prüfungsvorbereitung dient der Entwicklung und Festigung beruflic
 
 Eine formale Leistungsbewertung erfolgt dagegen innerhalb der jeweils geltenden rechtlichen und organisatorischen Zuständigkeiten.
 
+#### Verantwortung des Trägers der praktischen Ausbildung
+
+Nach § 18 Abs. 1 Nr. 5 PflBG sind die erforderlichen Lern- und Vorbereitungszeiten bei der Ausbildungsorganisation zu berücksichtigen. Auszubildende sind für schulische Ausbildungsveranstaltungen und Prüfungen freizustellen.
+
+Nach § 18 Abs. 2 PflBG müssen übertragene Aufgaben dem Ausbildungszweck, dem Ausbildungsstand sowie der körperlichen und psychischen Belastbarkeit entsprechen.
+
+Die Vorbereitung von Frau Neumann ist daher nicht ausschließlich ihre persönliche Verantwortung. Auch der Ausbildungsträger muss geeignete organisatorische Voraussetzungen berücksichtigen.
+
 #### Nachteilsausgleich nach § 12 PflAPrV
 
 Ein individueller Nachteilsausgleich kann Nachteile aufgrund einer Behinderung oder Beeinträchtigung ausgleichen und dadurch die Chancengleichheit bei der Prüfung unterstützen.
@@ -2850,6 +2891,8 @@ Prüfungsangst allein begründet keinen automatischen Anspruch. Da die Prüfung 
 
 Die staatliche praktische Prüfung umfasst die Kompetenzbereiche I bis V der Anlage 2 PflAPrV.
 
+Ein wesentliches Prüfungselement sind die vorbehaltenen Tätigkeiten nach § 4 PflBG. Die zu prüfenden Personen werden einzeln geprüft.
+
 Sie findet in tatsächlichen, komplexen Versorgungssituationen statt und umfasst mindestens zwei pflegebedürftige Menschen. Bei mindestens einer dieser Personen besteht ein erhöhter Pflegebedarf.
 
 Zum Prüfungsablauf gehören:
@@ -2859,9 +2902,13 @@ Zum Prüfungsablauf gehören:
 - Die geplanten und aufgrund der Situation zusätzlich notwendigen pflegerischen Maßnahmen.
 - Ein abschließendes Reflexionsgespräch von maximal 20 Minuten.
 
-Ohne den Vorbereitungsteil soll die Prüfung einschließlich Reflexionsgespräch insgesamt höchstens 240 Minuten dauern.
+Ohne den Vorbereitungsteil soll die Prüfung einschließlich Reflexionsgespräch insgesamt höchstens 240 Minuten dauern. Eine organisatorische Unterbrechung von maximal einem Werktag ist zulässig.
 
 Die Abnahme und Benotung erfolgen durch zwei Fachprüfende.
+
+Die Prüfungsaufgabe wird auf Vorschlag der Pflegeschule durch die Fachprüfenden festgelegt. Hierfür ist die Einwilligung der zu pflegenden Menschen und des jeweils verantwortlichen Fachpersonals erforderlich.
+
+Der Versorgungsbereich des Vertiefungseinsatzes soll besonders berücksichtigt werden. Der Vorbereitungsteil erfolgt unter Aufsicht.
 
 Die 45-minütige Anleitung und die Prüfungssimulationen dieses Lernfalls sind pädagogische Vorbereitungseinheiten. Sie bilden nicht den vollständigen staatlichen Prüfungsablauf ab.
 
@@ -2881,6 +2928,8 @@ Auch das Versäumen eines Prüfungstermins oder die Unterbrechung einer Prüfung
 
 Liegt ein anerkannter wichtiger Grund vor, wird die Prüfung beziehungsweise der betreffende Prüfungsteil als noch nicht begonnen behandelt.
 
+Nach § 21 Abs. 2 PflAPrV gelten die unverzügliche schriftliche oder elektronische Mitteilung des Grundes und die Pflicht zur Vorlage eines qualifizierten Attests bei Krankheit entsprechend.
+
 Die Praxisanleitung kann bei der organisatorischen Orientierung unterstützen. Sie entscheidet jedoch nicht über die Anerkennung eines Rücktritts, eines Versäumnisses oder eines Nachteilsausgleichs.
 
 Für Frau Neumann bedeutet dies:
@@ -2896,7 +2945,7 @@ Sie darf keine verbindlichen behördlichen Entscheidungen vorwegnehmen.
 
 **Didaktischer Erwartungshorizont**
 
-- Mindestanforderung: Die vier Bereiche voneinander unterscheiden.
+- Mindestanforderung: Nachteilsausgleich, Prüfungsablauf, Rücktritt und Versäumnis unterscheiden sowie die Verantwortung des Ausbildungsträgers berücksichtigen.
 - Vertiefung: Konkrete Zuständigkeiten und Grenzen der eigenen Befugnis erläutern.
 - Kritischer Fehlansatz: Einen automatischen Nachteilsausgleich oder folgenlosen Rücktritt versprechen.
 
@@ -3494,7 +3543,24 @@ Ergänzende amtliche Einzelnachweise:
 
   https://www.gesetze-im-internet.de/pflaprv/__21.html
 
-Die vier genannten Einzelnormen bilden die rechtliche Orientierungsgrundlage. Ein nachvollziehbar dokumentierter Abgleich mit dem aktuellen amtlichen Gesetzeswortlaut steht noch aus.
+Ergänzender Einzelnachweis:
+
+- § 18 PflBG: Pflichten des Trägers der praktischen Ausbildung.
+
+  https://www.gesetze-im-internet.de/pflbg/__18.html
+
+Dokumentierter Teilabgleich vom 17.12.2026:
+
+- § 18 Abs. 1 Nr. 5 und Abs. 2 PflBG: Lern- und Vorbereitungszeiten sowie angemessene Aufgabenübertragung.
+- § 16 Abs. 1 bis 6 PflAPrV: Kompetenzbereiche, Prüfungsaufgabe, Einwilligung, Prüfungsstruktur, Zeitvorgaben und Fachprüfende.
+
+- § 12 PflAPrV: Nachteilsausgleich, Antragsfrist, Nachweise, behördliche Entscheidung und unveränderte fachliche Prüfungsanforderungen.
+- § 20 PflAPrV: Rücktritt, Mitteilungspflicht, wichtiger Grund, qualifiziertes Attest und Rechtsfolgen.
+- § 21 PflAPrV: Versäumnis, Prüfungsunterbrechung, Zuständigkeit und Rechtsfolgen.
+
+Alle fünf amtlichen Einzelnormen wurden am 17.12.2026 über Gesetze im Internet erfolgreich abgerufen und anhand der vorliegenden Originaltexte ausgewertet.
+
+Weitere Rechtsgrundlagen bleiben Gegenstand der Quellenprüfung.
 
 Redaktioneller Bearbeitungsstand: 17.12.2026.
 
@@ -3556,6 +3622,56 @@ Für die ergänzende Prüfung der medizinischen, pflegerischen und psychologisch
 
 Die genannten Internetangebote dienen als Ausgangspunkte für die vertiefende Quellenprüfung. Sie sind nicht als bereits vollständig ausgewertete Einzelnachweise zu verstehen.
 
+### Dokumentierter fachlicher Teilabgleich vom 17.12.2026
+
+Die folgenden drei Veröffentlichungen wurden erfolgreich abgerufen und hinsichtlich ausgewählter fallbezogener Aussagen ausgewertet.
+
+#### Psychische Krisen und Suizidalität
+
+Nationale VersorgungsLeitlinie Unipolare Depression (2022), Kapitel 12: Management bei Suizidalität und anderen Notfallsituationen.
+
+https://www.leitlinien.de/themen/depression/version-3/kapitel-12
+
+Ausgewertete Bereiche: Gesprächs- und Beziehungsangebot, Einschätzung von Suizidalität, professionelle Krisenintervention und sichernde Fürsorge.
+
+Die Empfehlungen dieses Kapitels beziehen sich ausdrücklich auf Suizidalität im Zusammenhang mit schweren depressiven Erkrankungen. Sie sind deshalb nicht uneingeschränkt auf Prüfungsangst übertragbar.
+
+Für den vorliegenden Lernfall dienen sie als ergänzende fachliche Orientierung für das Ernstnehmen von Warnzeichen und die Vermittlung professioneller Hilfe. Die Praxisanleitung übernimmt keine eigenständige psychiatrische Diagnostik oder Behandlung.
+
+#### Cognitive Apprenticeship
+
+Collins, A., Brown, J. S., Holum, A. (1991): Cognitive Apprenticeship: Making Thinking Visible. American Educator.
+
+https://www.aft.org/ae/winter1991/collins_brown_holum
+
+Die Veröffentlichung beschreibt Modeling, Coaching, Scaffolding, Articulation, Reflection und Exploration. Fading bezeichnet die schrittweise Rücknahme der Unterstützung.
+
+Die Anwendung auf die praktische Pflegeausbildung ist eine berufspädagogische Übertragung. Die Veröffentlichung belegt nicht unmittelbar die Wirksamkeit des für diesen Lernfall entwickelten Vorbereitungskonzepts.
+
+Die Reduktion pädagogischer Unterstützung bedeutet nicht den automatischen Wegfall erforderlicher fachlicher Aufsicht.
+
+#### Postoperative Frühmobilisation
+
+Willner et al. (2023): Effects of early postoperative mobilization following gastrointestinal surgery: systematic review and meta-analysis. BJS Open.
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10580147/
+
+Die Übersichtsarbeit berücksichtigt 15 Studien mit insgesamt 3538 Patientinnen und Patienten, darunter acht randomisierte kontrollierte Studien.
+
+Die Ergebnisse sprechen für eine beschleunigte gastrointestinale Erholung. In den randomisierten Studien konnte jedoch keine statistisch signifikante Verringerung der Morbidität oder Krankenhausverweildauer nachgewiesen werden.
+
+Aufgrund unterschiedlicher Patientengruppen, Operationsverfahren und Mobilisationskonzepte lässt sich daraus kein allgemeingültiges Mobilisationsprotokoll ableiten.
+
+Die Mobilisation im Lernfall muss sich weiterhin am individuellen Gesundheitszustand, den medizinischen Vorgaben und den pflegerischen Sicherheitsanforderungen orientieren.
+
+Die Veröffentlichung stellt keinen vollständigen Einzelnachweis für sämtliche im Lernfall beschriebenen pflegerischen Sicherheitsmaßnahmen dar.
+
+#### Grenzen des dokumentierten Teilabgleichs
+
+Der Abgleich dieser drei Veröffentlichungen ersetzt keine vollständige medizinische, psychologische oder berufspädagogische Fachprüfung.
+
+Die Aktualität weiterer Leitlinien, die übrigen wissenschaftlichen Modelle und die konkreten medizinisch-pflegerischen Einzelaussagen sind weiterhin gesondert zu überprüfen.
+
 ### 5. Einordnung der didaktischen Arbeitshilfen
 
 Die STOP-Orientierungsstrategie, der individuelle Vorbereitungskalender, die Beobachtungsskala, die Erwartungshorizonte und die fünf Arbeitshilfen wurden für PraxisMaik als berufspädagogische Lerninstrumente entwickelt.
@@ -3572,7 +3688,7 @@ Die aufgeführten Rechtsgrundlagen und Veröffentlichungen bilden die vorgesehen
 
 Eine vollständige externe Überprüfung sämtlicher Aussagen anhand der aktuellen Originalquellen steht noch aus.
 
-Die dargestellten Aussagen zu den §§ 12, 16, 20 und 21 PflAPrV bedürfen noch eines nachvollziehbar dokumentierten Abgleichs mit den amtlichen Originaltexten.
+Für § 18 PflBG sowie §§ 12, 16, 20 und 21 PflAPrV liegt der oben dokumentierte Originalquellenabgleich vor. Dieser umfasst die im Lernfall dargestellten rechtlichen Aussagen zu diesen fünf Vorschriften.
 
 Die vollständige Überprüfung weiterer Rechtsgrundlagen, der medizinischen Sicherheitsanforderungen, der psychologischen und berufspädagogischen Originalliteratur sowie der Aussagen zum Umgang mit psychischen Warnzeichen steht weiterhin aus.
 
@@ -3582,3 +3698,49 @@ Eine unabhängige medizinische, psychologische, berufspädagogische oder rechtli
 
 </details>
 
+## Dokumentierter Stand der risikoorientierten Quellenprüfung
+
+**Prüfdatum: 17.12.2026**
+
+Im Rahmen der redaktionellen Überarbeitung wurden folgende
+Rechtsnormen im Originalwortlaut abgerufen und hinsichtlich
+der einschlägigen Regelungen ausgewertet:
+
+- § 4 PflBG: https://www.gesetze-im-internet.de/pflbg/__4.html
+- § 6 PflBG: https://www.gesetze-im-internet.de/pflbg/__6.html
+- § 17 PflBG: https://www.gesetze-im-internet.de/pflbg/__17.html
+- § 18 PflBG: https://www.gesetze-im-internet.de/pflbg/__18.html
+- § 4 PflAPrV: https://www.gesetze-im-internet.de/pflaprv/__4.html
+- § 630c BGB: https://www.gesetze-im-internet.de/bgb/__630c.html
+- § 630d BGB: https://www.gesetze-im-internet.de/bgb/__630d.html
+- § 630f BGB: https://www.gesetze-im-internet.de/bgb/__630f.html
+- § 630h BGB: https://www.gesetze-im-internet.de/bgb/__630h.html
+
+Die jeweils fallbezogene Bedeutung dieser Vorschriften
+ist von einer umfassenden juristischen Einzelfallprüfung
+zu unterscheiden.
+
+Für Cognitive Apprenticeship wurde die Veröffentlichung
+von Collins, Brown und Holum (1991) ausgewertet:
+
+https://www.aft.org/ae/winter1991/collins_brown_holum
+
+Die übrigen berufspädagogischen Modelle wurden redaktionell
+eingeordnet. Ein systematischer Abgleich sämtlicher
+pädagogischer Originalpublikationen steht weiterhin aus.
+
+Die selbst entwickelten Beobachtungsbögen, Bewertungsraster
+und Arbeitshilfen sind didaktische Lerninstrumente.
+Sie stellen keine wissenschaftlich validierten
+Messinstrumente oder amtlichen Prüfungsmaßstäbe dar.
+
+Die bereits dokumentierten Abgleiche zum Prüfungsrecht,
+zur Krisenintervention, zur postoperativen Mobilisation
+und zu Cognitive Apprenticeship bleiben bestehen.
+Die dort beschriebenen Grenzen der Quellenübertragbarkeit
+sind weiterhin zu beachten.
+
+Die Prüfung war bewusst risikoorientiert und begrenzt.
+Sie ersetzt keine vollständige unabhängige medizinische,
+pflegerische, juristische oder berufspädagogische
+Fachprüfung und keine externe Fachfreigabe.
